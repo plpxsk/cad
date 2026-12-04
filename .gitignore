@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.DS_Store
+
+# local data (keep folder only)
+data/*
+!data/.gitkeep
+*.egg-info/
+.pytest_cache/
+.env

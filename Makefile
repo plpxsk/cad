@@ -1,0 +1,16 @@
+.PHONY: setup data report test
+
+setup:
+	python3 -m venv .venv
+	.venv/bin/pip install -e '.[test]'
+
+data:
+	.venv/bin/python scripts/data/build.py
+	.venv/bin/python scripts/data/tables.py
+	.venv/bin/python scripts/data/index.py
+
+report:
+	.venv/bin/python scripts/data/report.py
+
+test:
+	.venv/bin/python -m pytest
