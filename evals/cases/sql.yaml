@@ -1,0 +1,50 @@
+# Questions with a reference query. A case passes when the agent's last successful SQL returns the same rows.
+cases:
+  - name: conversations
+    inputs: How many conversations are there?
+    metadata:
+      reference: SELECT count(*) FROM RAW_CONVERSATIONS
+  - name: more_than_4_messages
+    inputs: How many conversations have more than 4 messages?
+    metadata:
+      reference: SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) > 4)
+  - name: human_messages
+    inputs: How many human messages are there?
+    metadata:
+      reference: SELECT count(*) FROM MESSAGES WHERE role = 'human'
+  - name: average_answer_length
+    inputs: What is the average answer length in characters?
+    metadata:
+      reference: SELECT avg(length(answer)) FROM QA_PAIRS
+  - name: non_empty_system_prompt
+    inputs: How many conversations have a non-empty system prompt?
+    metadata:
+      reference: SELECT count(DISTINCT conversation_id) FROM MESSAGES WHERE role = 'system' AND text <> ''
+  - name: longest_conversation
+    inputs: What is the largest number of messages in a single conversation?
+    metadata:
+      reference: SELECT max(n) FROM (SELECT count(*) AS n FROM MESSAGES GROUP BY conversation_id)
+  - name: long_answers
+    inputs: How many QA pairs have an answer longer than 2000 characters?
+    metadata:
+      reference: SELECT count(*) FROM QA_PAIRS WHERE length(answer) > 2000
+  - name: exactly_2_messages
+    inputs: How many conversations have exactly 2 messages?
+    metadata:
+      reference: SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) = 2)
+  - name: python_questions
+    inputs: How many questions mention python, ignoring case?
+    metadata:
+      reference: SELECT count(*) FROM QA_PAIRS WHERE question ILIKE '%python%'
+  - name: distinct_system_prompts
+    inputs: How many distinct system prompts are there?
+    metadata:
+      reference: SELECT count(DISTINCT text) FROM MESSAGES WHERE role = 'system'
+  - name: multi_question_conversations
+    inputs: How many conversations have more than one human question?
+    metadata:
+      reference: SELECT count(*) FROM (SELECT conversation_id FROM QA_PAIRS GROUP BY 1 HAVING count(*) > 1)
+  - name: shortest_question
+    inputs: What is the shortest non-empty question length in characters?
+    metadata:
+      reference: SELECT min(length(question)) FROM QA_PAIRS WHERE question <> ''

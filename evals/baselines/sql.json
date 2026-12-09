@@ -1,0 +1,808 @@
+{
+  "name": "gpt-6-luna low",
+  "cases": [
+    {
+      "name": "conversations",
+      "inputs": "How many conversations are there?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM RAW_CONVERSATIONS"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "There are **958,829 conversations**.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversations\\nFROM MESSAGES\"}",
+            "result": "[{\"conversations\": 958829}]"
+          }
+        ],
+        "input_tokens": 1211,
+        "output_tokens": 44
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1211,
+        "output_tokens": 44
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "got [[958829]], expected [[958829]]",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.4134087919956073,
+      "total_duration": 2.436636209487915,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "more_than_4_messages",
+      "inputs": "How many conversations have more than 4 messages?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) > 4)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "11,081 conversations have more than 4 messages.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_more_than_4_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING count(*) > 4\\n)\"}",
+            "result": "[{\"conversations_more_than_4_messages\": 11081}]"
+          }
+        ],
+        "input_tokens": 1250,
+        "output_tokens": 72
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1250,
+        "output_tokens": 72
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "got [[11081]], expected [[11081]]",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.936900000087917,
+      "total_duration": 2.9871160984039307,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "human_messages",
+      "inputs": "How many human messages are there?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM MESSAGES WHERE role = 'human'"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "There are **1,011,846 human messages**.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS human_messages\\nFROM MESSAGES\\nWHERE role = 'human';\"}",
+            "result": "[{\"human_messages\": 1011846}]"
+          }
+        ],
+        "input_tokens": 1217,
+        "output_tokens": 50
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1217,
+        "output_tokens": 50
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "got [[1011846]], expected [[1011846]]",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.2593397500459105,
+      "total_duration": 2.270353078842163,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "average_answer_length",
+      "inputs": "What is the average answer length in characters?",
+      "metadata": {
+        "reference": "SELECT avg(length(answer)) FROM QA_PAIRS"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "The average answer length is **1,073.97 characters** (counting non-NULL answers).",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT\\n  ROUND(AVG(length(answer)), 2) AS average_answer_length_characters\\nFROM QA_PAIRS\\nWHERE answer IS NOT NULL;\" }",
+            "result": "[{\"average_answer_length_characters\": 1073.97}]"
+          }
+        ],
+        "input_tokens": 1238,
+        "output_tokens": 72
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1238,
+        "output_tokens": 72
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "got [[1073.97]], expected [[1073.9658683238358]]",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.4630448749521747,
+      "total_duration": 2.6305699348449707,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "non_empty_system_prompt",
+      "inputs": "How many conversations have a non-empty system prompt?",
+      "metadata": {
+        "reference": "SELECT count(DISTINCT conversation_id) FROM MESSAGES WHERE role = 'system' AND text <> ''"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "309,170 conversations have a non-empty system prompt.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversations_with_nonempty_system\\nFROM QA_PAIRS\\nWHERE system IS NOT NULL\\nAND length(system) > 0\"}",
+            "result": "[{\"conversations_with_nonempty_system\": 309170}]"
+          }
+        ],
+        "input_tokens": 1242,
+        "output_tokens": 65
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1242,
+        "output_tokens": 65
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "got [[309170]], expected [[309170]]",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.079519125050865,
+      "total_duration": 2.2353861331939697,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "longest_conversation",
+      "inputs": "What is the largest number of messages in a single conversation?",
+      "metadata": {
+        "reference": "SELECT max(n) FROM (SELECT count(*) AS n FROM MESSAGES GROUP BY conversation_id)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "The largest conversation contains **59 messages**.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT max(message_count) AS largest_message_count\\nFROM (\\n  SELECT conversation_id, count(*) AS message_count\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n)\"}",
+            "result": "[{\"largest_message_count\": 59}]"
+          }
+        ],
+        "input_tokens": 1245,
+        "output_tokens": 66
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1245,
+        "output_tokens": 66
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "got [[59]], expected [[59]]",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.6826203749515116,
+      "total_duration": 1.7374272346496582,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "long_answers",
+      "inputs": "How many QA pairs have an answer longer than 2000 characters?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM QA_PAIRS WHERE length(answer) > 2000"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "151,711 QA pairs have answers longer than 2,000 characters.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS qa_pairs_over_2000_chars\\nFROM QA_PAIRS\\nWHERE length(answer) > 2000\"}",
+            "result": "[{\"qa_pairs_over_2000_chars\": 151711}]"
+          }
+        ],
+        "input_tokens": 1243,
+        "output_tokens": 61
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1243,
+        "output_tokens": 61
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "got [[151711]], expected [[151711]]",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.875084500061348,
+      "total_duration": 2.048102855682373,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "exactly_2_messages",
+      "inputs": "How many conversations have exactly 2 messages?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) = 2)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "235,345 conversations have exactly 2 messages.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_exactly_2_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING count(*) = 2\\n)\"}",
+            "result": "[{\"conversations_exactly_2_messages\": 235345}]"
+          }
+        ],
+        "input_tokens": 1248,
+        "output_tokens": 71
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1248,
+        "output_tokens": 71
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "got [[235345]], expected [[235345]]",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.0929767499910668,
+      "total_duration": 2.1756160259246826,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "python_questions",
+      "inputs": "How many questions mention python, ignoring case?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM QA_PAIRS WHERE question ILIKE '%python%'"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "36,671 questions mention “python,” ignoring case.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT\\n  count(*) AS question_count\\nFROM QA_PAIRS\\nWHERE lower(question) LIKE '%python%'\"}",
+            "result": "[{\"question_count\": 36671}]"
+          }
+        ],
+        "input_tokens": 1225,
+        "output_tokens": 54
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1225,
+        "output_tokens": 54
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "got [[36671]], expected [[36671]]",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.7209187080152333,
+      "total_duration": 1.9631078243255615,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "distinct_system_prompts",
+      "inputs": "How many distinct system prompts are there?",
+      "metadata": {
+        "reference": "SELECT count(DISTINCT text) FROM MESSAGES WHERE role = 'system'"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "There are **6,992 distinct system prompts** in the QA pairs.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT system) AS distinct_system_prompts\\nFROM QA_PAIRS\"}",
+            "result": "[{\"distinct_system_prompts\": 6992}]"
+          }
+        ],
+        "input_tokens": 1220,
+        "output_tokens": 53
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1220,
+        "output_tokens": 53
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "got [[6992]], expected [[6992]]",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.9881400000303984,
+      "total_duration": 2.051642894744873,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "multi_question_conversations",
+      "inputs": "How many conversations have more than one human question?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM QA_PAIRS GROUP BY 1 HAVING count(*) > 1)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "13,610 conversations have more than one human question.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_with_multiple_human_questions\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  WHERE role = 'human'\\n  GROUP BY conversation_id\\n  HAVING count(*) > 1\\n)\"}",
+            "result": "[{\"conversations_with_multiple_human_questions\": 13610}]"
+          }
+        ],
+        "input_tokens": 1258,
+        "output_tokens": 80
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1258,
+        "output_tokens": 80
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "got [[13610]], expected [[13610]]",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.7387882079929113,
+      "total_duration": 1.7834079265594482,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "shortest_question",
+      "inputs": "What is the shortest non-empty question length in characters?",
+      "metadata": {
+        "reference": "SELECT min(length(question)) FROM QA_PAIRS WHERE question <> ''"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "The shortest non-empty question is **1 character** long.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT min(length(question)) AS shortest_nonempty_question_length\\nFROM QA_PAIRS\\nWHERE question <> ''\"}",
+            "result": "[{\"shortest_nonempty_question_length\": 1}]"
+          }
+        ],
+        "input_tokens": 1231,
+        "output_tokens": 54
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1231,
+        "output_tokens": 54
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "got [[1]], expected [[1]]",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.6281558750197291,
+      "total_duration": 1.6989240646362305,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    }
+  ],
+  "failures": [],
+  "analyses": [],
+  "report_evaluator_failures": [],
+  "experiment_metadata": {
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "repeat": 1
+  },
+  "trace_id": null,
+  "span_id": null,
+  "dataset_name": "sql"
+}

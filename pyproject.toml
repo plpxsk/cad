@@ -10,9 +10,14 @@ dependencies = ["duckdb", "openai", "python-dotenv", "rich", "typer"]
 
 [project.optional-dependencies]
 test = ["pytest"]
+eval = ["pydantic-evals"]
 
 [project.scripts]
 cad = "cad.cli:app"
 
 [tool.setuptools]
 packages = ["cad"]
+
+[tool.pytest.ini_options]
+# Lets tests import the evals/ directory from the repo root.
+pythonpath = ["."]

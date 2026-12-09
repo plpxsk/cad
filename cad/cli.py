@@ -17,13 +17,7 @@ def main() -> None:
 @app.command("agent")
 def ask(question: str) -> None:
     """Answer a question about the data with SQL and search."""
-    steps = []
-
-    def on_step(name: str, arguments: str, result: str) -> None:
-        steps.append(name)
-        display.show_step(name, arguments, result)
-
     started = time.monotonic()
     with db.connect() as conn, display.console.status("[dim]thinking[/]"):
-        text = agent.answer(conn, question, on_step=on_step)
-    display.show_answer(text, len(steps), time.monotonic() - started)
+        run = agent.answer(conn, question, on_step=display.show_step)
+    display.show_answer(run.answer, len(run.steps), time.monotonic() - started)

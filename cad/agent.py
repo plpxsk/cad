@@ -1,5 +1,6 @@
 import json
 from collections.abc import Callable
+from dataclasses import dataclass, field
 
 import duckdb
 from openai import OpenAI
@@ -60,28 +61,56 @@ TOOL_SPECS = [
 OnStep = Callable[[str, str, str], None]
 
 
-def answer(conn: duckdb.DuckDBPyConnection, question: str, on_step: OnStep | None = None) -> str:
+@dataclass
+class Step:
+    name: str
+    arguments: str
+    result: str
+
+
+@dataclass
+class Run:
+    answer: str = ""
+    steps: list[Step] = field(default_factory=list)
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+
+def answer(
+    conn: duckdb.DuckDBPyConnection,
+    question: str,
+    on_step: OnStep | None = None,
+    model: str = MODEL,
+    effort: str = EFFORT,
+) -> Run:
     client = OpenAI()
     request = {
-        "model": MODEL,
-        "reasoning": {"effort": EFFORT},
+        "model": model,
+        "reasoning": {"effort": effort},
         "instructions": INSTRUCTIONS.format(max_calls=MAX_TOOL_CALLS, schema=tools.describe_schema(conn)),
         "tools": TOOL_SPECS,
     }
-    response = client.responses.create(**request, input=question)
-    tool_calls = 0
+    run = Run()
+
+    def respond(**kwargs):
+        response = client.responses.create(**request, **kwargs)
+        run.input_tokens += response.usage.input_tokens
+        run.output_tokens += response.usage.output_tokens
+        return response
+
+    response = respond(input=question)
     while calls := [item for item in response.output if item.type == "function_call"]:
         outputs = []
         for call in calls:
             result = tools.run_tool(conn, call.name, json.loads(call.arguments))
-            tool_calls += 1
+            run.steps.append(Step(call.name, call.arguments, result))
             if on_step:
                 on_step(call.name, call.arguments, result)
             outputs.append({"type": "function_call_output", "call_id": call.call_id, "output": result})
-        response = client.responses.create(
-            **request,
+        response = respond(
             previous_response_id=response.id,
             input=outputs,
-            tool_choice="none" if tool_calls >= MAX_TOOL_CALLS else "auto",
+            tool_choice="none" if len(run.steps) >= MAX_TOOL_CALLS else "auto",
         )
-    return response.output_text
+    run.answer = response.output_text
+    return run

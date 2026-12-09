@@ -1,8 +1,8 @@
-.PHONY: setup data report test
+.PHONY: setup data report test eval
 
 setup:
 	python3 -m venv .venv
-	.venv/bin/pip install -e '.[test]'
+	.venv/bin/pip install -e '.[test,eval]'
 
 data:
 	.venv/bin/python scripts/data/build.py
@@ -14,3 +14,6 @@ report:
 
 test:
 	.venv/bin/python -m pytest
+
+eval:
+	.venv/bin/python -m evals.run
