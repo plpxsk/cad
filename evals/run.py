@@ -28,12 +28,18 @@ FULL_REPEAT = 3
 # A fixed judge, so changing the agent's model doesn't also change who grades it.
 JUDGE_MODEL = "openai-responses:gpt-6-luna"
 JUDGE_RUBRIC = """\
-The output is an agent's run: its tool calls with their results (steps), then its answer.
+The output is an agent's run: its answer, and the tool calls it made (steps) with their results.
+Judge the content only; the order of fields in the output doesn't matter.
+
+Judge the answer against the tool results, not the SQL. Other checks compare the agent's queries with
+reference queries, so treat each tool result as correct for the query that produced it.
+
 Pass only if all of these hold:
 - The answer addresses every part of the question.
-- Every number and example in the answer comes from the tool results in the steps.
+- Every number, example and claim in the answer is supported by the tool results in the steps.
 - Examples fit the question and are cited by pair_id or conversation_id.
-- The answer is short and doesn't pad with things the question didn't ask for.
+- The answer is short. A brief supporting number from the results, like the count behind an average, is fine:
+  the agent is told to cite the numbers it found.
 """
 
 

@@ -15,14 +15,15 @@
         "0000-092315-001",
         "0000-215547-001",
         "0001-111971-001",
-        "0000-212897-001"
+        "0000-212897-001",
+        "0000-091955-001"
       ],
       "metrics": {},
       "attributes": {},
       "scores": {
         "precision": {
           "name": "precision",
-          "value": 0.875,
+          "value": 1.0,
           "reason": null,
           "source": {
             "name": "SearchRanking",
@@ -43,8 +44,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 2.459176749922335,
-      "total_duration": 2.7890970706939697,
+      "task_duration": 1.48641404195223,
+      "total_duration": 1.7380187511444092,
       "source_case_name": "linked_list",
       "trace_id": null,
       "span_id": null,
@@ -52,55 +53,6 @@
     },
     {
       "name": "linked_list [2/3]",
-      "inputs": "reverse linked list",
-      "metadata": {
-        "relevant": "question ILIKE '%linked list%' AND question ILIKE '%revers%'"
-      },
-      "expected_output": null,
-      "output": [
-        "0001-080458-001",
-        "0001-155030-001",
-        "0000-028236-001",
-        "0000-092315-001",
-        "0000-215547-001",
-        "0001-111971-001",
-        "0000-212897-001"
-      ],
-      "metrics": {},
-      "attributes": {},
-      "scores": {
-        "precision": {
-          "name": "precision",
-          "value": 0.875,
-          "reason": null,
-          "source": {
-            "name": "SearchRanking",
-            "arguments": null
-          },
-          "evaluator_version": null
-        },
-        "reciprocal_rank": {
-          "name": "reciprocal_rank",
-          "value": 1.0,
-          "reason": null,
-          "source": {
-            "name": "SearchRanking",
-            "arguments": null
-          },
-          "evaluator_version": null
-        }
-      },
-      "labels": {},
-      "assertions": {},
-      "task_duration": 2.259558834019117,
-      "total_duration": 2.459261894226074,
-      "source_case_name": "linked_list",
-      "trace_id": null,
-      "span_id": null,
-      "evaluator_failures": []
-    },
-    {
-      "name": "linked_list [3/3]",
       "inputs": "reverse linked list",
       "metadata": {
         "relevant": "question ILIKE '%linked list%' AND question ILIKE '%revers%'"
@@ -141,8 +93,57 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 1.7720524580217898,
-      "total_duration": 2.26021409034729,
+      "task_duration": 1.4865253339521587,
+      "total_duration": 1.7380270957946777,
+      "source_case_name": "linked_list",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "linked_list [3/3]",
+      "inputs": "reverse linked list",
+      "metadata": {
+        "relevant": "question ILIKE '%linked list%' AND question ILIKE '%revers%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0001-080458-001",
+        "0001-155030-001",
+        "0000-028236-001",
+        "0000-092315-001",
+        "0000-215547-001",
+        "0001-111971-001",
+        "0000-212897-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.875,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 1.1704212500480935,
+      "total_duration": 1.4866020679473877,
       "source_case_name": "linked_list",
       "trace_id": null,
       "span_id": null,
@@ -190,8 +191,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 2.4589576250873506,
-      "total_duration": 2.78895902633667,
+      "task_duration": 1.486452417098917,
+      "total_duration": 1.7379741668701172,
       "source_case_name": "capital_of_france",
       "trace_id": null,
       "span_id": null,
@@ -239,8 +240,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.36328191694337875,
-      "total_duration": 0.5804901123046875,
+      "task_duration": 0.945648041088134,
+      "total_duration": 1.1274890899658203,
       "source_case_name": "capital_of_france",
       "trace_id": null,
       "span_id": null,
@@ -288,8 +289,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.8177945829229429,
-      "total_duration": 0.9637820720672607,
+      "task_duration": 0.7518692499725148,
+      "total_duration": 0.9457461833953857,
       "source_case_name": "capital_of_france",
       "trace_id": null,
       "span_id": null,
@@ -336,8 +337,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.35988424997776747,
-      "total_duration": 0.45590782165527344,
+      "task_duration": 0.49389720894396305,
+      "total_duration": 0.6072132587432861,
       "source_case_name": "haiku",
       "trace_id": null,
       "span_id": null,
@@ -384,8 +385,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.9628850420704111,
-      "total_duration": 1.1085150241851807,
+      "task_duration": 0.6643464580411091,
+      "total_duration": 0.7485408782958984,
       "source_case_name": "haiku",
       "trace_id": null,
       "span_id": null,
@@ -432,8 +433,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.7126497909193859,
-      "total_duration": 0.8581387996673584,
+      "task_duration": 0.3381158330012113,
+      "total_duration": 0.5197582244873047,
       "source_case_name": "haiku",
       "trace_id": null,
       "span_id": null,
@@ -441,55 +442,6 @@
     },
     {
       "name": "sql_join [1/3]",
-      "inputs": "SQL join tables",
-      "metadata": {
-        "relevant": "question ILIKE '%join%' AND question ILIKE '%sql%'"
-      },
-      "expected_output": null,
-      "output": [
-        "0000-215865-001",
-        "0000-215577-001",
-        "0000-192455-001",
-        "0000-211567-001",
-        "0000-199177-001",
-        "0000-188739-001",
-        "0000-188603-001"
-      ],
-      "metrics": {},
-      "attributes": {},
-      "scores": {
-        "precision": {
-          "name": "precision",
-          "value": 0.75,
-          "reason": null,
-          "source": {
-            "name": "SearchRanking",
-            "arguments": null
-          },
-          "evaluator_version": null
-        },
-        "reciprocal_rank": {
-          "name": "reciprocal_rank",
-          "value": 1.0,
-          "reason": null,
-          "source": {
-            "name": "SearchRanking",
-            "arguments": null
-          },
-          "evaluator_version": null
-        }
-      },
-      "labels": {},
-      "assertions": {},
-      "task_duration": 0.6514324580784887,
-      "total_duration": 0.8274948596954346,
-      "source_case_name": "sql_join",
-      "trace_id": null,
-      "span_id": null,
-      "evaluator_failures": []
-    },
-    {
-      "name": "sql_join [2/3]",
       "inputs": "SQL join tables",
       "metadata": {
         "relevant": "question ILIKE '%join%' AND question ILIKE '%sql%'"
@@ -530,8 +482,57 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.17650633305311203,
-      "total_duration": 0.29322385787963867,
+      "task_duration": 0.3771245829993859,
+      "total_duration": 0.4724149703979492,
+      "source_case_name": "sql_join",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "sql_join [2/3]",
+      "inputs": "SQL join tables",
+      "metadata": {
+        "relevant": "question ILIKE '%join%' AND question ILIKE '%sql%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-215865-001",
+        "0000-215577-001",
+        "0000-211567-001",
+        "0000-192455-001",
+        "0000-199177-001",
+        "0000-188739-001",
+        "0000-189362-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.75,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.48987524991389364,
+      "total_duration": 0.5927290916442871,
       "source_case_name": "sql_join",
       "trace_id": null,
       "span_id": null,
@@ -547,10 +548,10 @@
       "output": [
         "0000-215865-001",
         "0000-215577-001",
-        "0000-211567-001",
         "0000-192455-001",
-        "0000-199177-001",
+        "0000-211567-001",
         "0000-188739-001",
+        "0000-199177-001",
         "0000-188603-001"
       ],
       "metrics": {},
@@ -579,8 +580,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 1.3634497909806669,
-      "total_duration": 1.5597469806671143,
+      "task_duration": 0.7661256670253351,
+      "total_duration": 0.8862888813018799,
       "source_case_name": "sql_join",
       "trace_id": null,
       "span_id": null,
@@ -628,8 +629,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 1.7143310840474442,
-      "total_duration": 1.833528757095337,
+      "task_duration": 0.8858477500034496,
+      "total_duration": 0.9624290466308594,
       "source_case_name": "binary_search_tree",
       "trace_id": null,
       "span_id": null,
@@ -677,8 +678,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 1.039588832994923,
-      "total_duration": 1.2888998985290527,
+      "task_duration": 0.9349180409917608,
+      "total_duration": 1.2370240688323975,
       "source_case_name": "binary_search_tree",
       "trace_id": null,
       "span_id": null,
@@ -726,8 +727,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 1.4394580830121413,
-      "total_duration": 1.5971431732177734,
+      "task_duration": 0.45169037498999387,
+      "total_duration": 0.7538330554962158,
       "source_case_name": "binary_search_tree",
       "trace_id": null,
       "span_id": null,
@@ -774,8 +775,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.776422250084579,
-      "total_duration": 1.0464787483215332,
+      "task_duration": 0.3022213749354705,
+      "total_duration": 0.43546128273010254,
       "source_case_name": "paraphrase_linked_list",
       "trace_id": null,
       "span_id": null,
@@ -822,8 +823,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.6867885000538081,
-      "total_duration": 0.9698970317840576,
+      "task_duration": 0.7179105839459226,
+      "total_duration": 0.9305248260498047,
       "source_case_name": "paraphrase_linked_list",
       "trace_id": null,
       "span_id": null,
@@ -870,8 +871,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.8509079579962417,
-      "total_duration": 0.9944548606872559,
+      "task_duration": 1.1258718330645934,
+      "total_duration": 1.432859182357788,
       "source_case_name": "paraphrase_linked_list",
       "trace_id": null,
       "span_id": null,
@@ -918,8 +919,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.9918884999351576,
-      "total_duration": 1.1787841320037842,
+      "task_duration": 0.9938359590014443,
+      "total_duration": 1.3005828857421875,
       "source_case_name": "paraphrase_photosynthesis",
       "trace_id": null,
       "span_id": null,
@@ -966,8 +967,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.6749668749980628,
-      "total_duration": 0.8288049697875977,
+      "task_duration": 0.8238544999621809,
+      "total_duration": 0.9987301826477051,
       "source_case_name": "paraphrase_photosynthesis",
       "trace_id": null,
       "span_id": null,
@@ -1014,8 +1015,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.666325542028062,
-      "total_duration": 0.8368477821350098,
+      "task_duration": 0.5024197089951485,
+      "total_duration": 0.6063151359558105,
       "source_case_name": "paraphrase_photosynthesis",
       "trace_id": null,
       "span_id": null,
@@ -1031,8 +1032,8 @@
       "output": [
         "0000-176125-001",
         "0001-093810-001",
-        "0002-149462-001",
         "0001-004844-000",
+        "0002-149462-001",
         "0001-059001-001",
         "0001-004918-000"
       ],
@@ -1062,8 +1063,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.6553287919377908,
-      "total_duration": 0.7510349750518799,
+      "task_duration": 0.4810216670157388,
+      "total_duration": 0.5477578639984131,
       "source_case_name": "paraphrase_pirate",
       "trace_id": null,
       "span_id": null,
@@ -1079,8 +1080,8 @@
       "output": [
         "0000-176125-001",
         "0001-093810-001",
-        "0002-149462-001",
         "0001-004844-000",
+        "0002-149462-001",
         "0001-059001-001",
         "0001-004918-000"
       ],
@@ -1110,8 +1111,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.49742504209280014,
-      "total_duration": 0.5930519104003906,
+      "task_duration": 0.678668083040975,
+      "total_duration": 0.9527478218078613,
       "source_case_name": "paraphrase_pirate",
       "trace_id": null,
       "span_id": null,
@@ -1158,8 +1159,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.4935297080082819,
-      "total_duration": 0.5891649723052979,
+      "task_duration": 0.630241041071713,
+      "total_duration": 0.6789367198944092,
       "source_case_name": "paraphrase_pirate",
       "trace_id": null,
       "span_id": null,
@@ -1207,8 +1208,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.3814329169690609,
-      "total_duration": 0.6644761562347412,
+      "task_duration": 0.6777735420037061,
+      "total_duration": 0.9517250061035156,
       "source_case_name": "paraphrase_autumn_poem",
       "trace_id": null,
       "span_id": null,
@@ -1227,8 +1228,8 @@
         "0001-076085-001",
         "0000-106558-000",
         "0002-057337-001",
-        "0000-173887-001",
-        "0000-102273-000"
+        "0000-102273-000",
+        "0000-173887-001"
       ],
       "metrics": {},
       "attributes": {},
@@ -1256,8 +1257,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.6640604590065777,
-      "total_duration": 1.0699851512908936,
+      "task_duration": 0.5079664159566164,
+      "total_duration": 0.7692921161651611,
       "source_case_name": "paraphrase_autumn_poem",
       "trace_id": null,
       "span_id": null,
@@ -1305,8 +1306,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.6639540829928592,
-      "total_duration": 1.069904088973999,
+      "task_duration": 0.2613277080236003,
+      "total_duration": 0.46398496627807617,
       "source_case_name": "paraphrase_autumn_poem",
       "trace_id": null,
       "span_id": null,
