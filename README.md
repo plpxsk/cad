@@ -3,9 +3,7 @@
 A simple SQL search agent that answers plain-English questions about the
 [Hermes 3 dataset](https://huggingface.co/datasets/NousResearch/Hermes-3-Dataset), queried locally with DuckDB.
 
-The agent runs through the `cad` command.
-
-Data preparation and reports run through `make`.
+The agent is an LLM with 3 tools: `run_sql`, `search` (BM25 over `QA_PAIRS`) and `describe_schema`.
 
 For how the parts fit together, see [docs/architecture.md](docs/architecture.md).
 
