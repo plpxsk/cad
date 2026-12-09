@@ -13,16 +13,16 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversation_count\\nFROM QA_PAIRS\"}",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversation_count\\nFROM MESSAGES;\" }",
             "result": "[{\"conversation_count\": 958829}]"
           }
         ],
-        "input_tokens": 1213,
+        "input_tokens": 1287,
         "output_tokens": 46
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1213,
+        "input_tokens": 1287,
         "output_tokens": 46
       },
       "attributes": {},
@@ -32,7 +32,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT count(DISTINCT conversation_id) AS conversation_count\nFROM QA_PAIRS",
+          "reason": "SELECT count(DISTINCT conversation_id) AS conversation_count\nFROM MESSAGES;",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -62,7 +62,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the conversation count, 958,829, which is supported by the tool result, and is brief.",
+          "reason": "The answer directly gives the conversation count, 958,829, matching the tool result, and is brief.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -74,8 +74,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.7212330419570208,
-      "total_duration": 2.6562390327453613,
+      "task_duration": 1.5195552499499172,
+      "total_duration": 2.6150472164154053,
       "source_case_name": "conversations",
       "trace_id": null,
       "span_id": null,
@@ -97,12 +97,12 @@
             "result": "[{\"conversations\": 958829}]"
           }
         ],
-        "input_tokens": 1211,
+        "input_tokens": 1285,
         "output_tokens": 44
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1211,
+        "input_tokens": 1285,
         "output_tokens": 44
       },
       "attributes": {},
@@ -142,7 +142,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer gives 958,829 conversations, matching the tool result, and is brief and responsive to the question.",
+          "reason": "The answer directly gives the number of conversations, 958,829, which is supported by the tool result, and is concise.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -154,8 +154,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.7691490839933977,
-      "total_duration": 4.6063032150268555,
+      "task_duration": 3.185499708983116,
+      "total_duration": 3.9801619052886963,
       "source_case_name": "conversations",
       "trace_id": null,
       "span_id": null,
@@ -177,12 +177,12 @@
             "result": "[{\"conversations\": 958829}]"
           }
         ],
-        "input_tokens": 1211,
+        "input_tokens": 1285,
         "output_tokens": 44
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1211,
+        "input_tokens": 1285,
         "output_tokens": 44
       },
       "attributes": {},
@@ -222,7 +222,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the conversation count, 958,829, which is supported by the tool result, and is concise.",
+          "reason": "The answer directly gives the conversation count, and 958,829 is supported by the tool result. It is concise and addresses the question.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -234,8 +234,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.5311474170302972,
-      "total_duration": 4.495316028594971,
+      "task_duration": 1.6068698749877512,
+      "total_duration": 2.542771816253662,
       "source_case_name": "conversations",
       "trace_id": null,
       "span_id": null,
@@ -253,16 +253,16 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_more_than_4_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING count(*) > 4\\n)\"}",
+            "arguments": "{\"sql\":\"SELECT COUNT(*) AS conversations_more_than_4_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING COUNT(*) > 4\\n)\"}",
             "result": "[{\"conversations_more_than_4_messages\": 11081}]"
           }
         ],
-        "input_tokens": 1250,
+        "input_tokens": 1324,
         "output_tokens": 72
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1250,
+        "input_tokens": 1324,
         "output_tokens": 72
       },
       "attributes": {},
@@ -272,7 +272,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT count(*) AS conversations_more_than_4_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING count(*) > 4\n)",
+          "reason": "SELECT COUNT(*) AS conversations_more_than_4_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING COUNT(*) > 4\n)",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -302,7 +302,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer reports 11,081 conversations, matching the tool result, and directly answers the question concisely.",
+          "reason": "The answer directly gives the requested count, 11,081, which is supported by the tool result, and is brief.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -314,8 +314,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 2.0672258749837056,
-      "total_duration": 4.995638847351074,
+      "task_duration": 1.64092483301647,
+      "total_duration": 2.3784091472625732,
       "source_case_name": "more_than_4_messages",
       "trace_id": null,
       "span_id": null,
@@ -333,96 +333,16 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"WITH conversation_lengths AS (\\nSELECT conversation_id, count(*) AS message_count\\nFROM MESSAGES\\nGROUP BY conversation_id\\n)\\nSELECT count(*) AS conversations_over_4_messages\\nFROM conversation_lengths\\nWHERE message_count > 4\"}",
-            "result": "[{\"conversations_over_4_messages\": 11081}]"
-          }
-        ],
-        "input_tokens": 1256,
-        "output_tokens": 79
-      },
-      "metrics": {
-        "tool_calls": 1,
-        "input_tokens": 1256,
-        "output_tokens": 79
-      },
-      "attributes": {},
-      "scores": {},
-      "labels": {},
-      "assertions": {
-        "SameRows": {
-          "name": "SameRows",
-          "value": true,
-          "reason": "WITH conversation_lengths AS (\nSELECT conversation_id, count(*) AS message_count\nFROM MESSAGES\nGROUP BY conversation_id\n)\nSELECT count(*) AS conversations_over_4_messages\nFROM conversation_lengths\nWHERE message_count > 4",
-          "source": {
-            "name": "SameRows",
-            "arguments": null
-          },
-          "evaluator_version": null
-        },
-        "CitedIdsExist": {
-          "name": "CitedIdsExist",
-          "value": true,
-          "reason": "no ids cited",
-          "source": {
-            "name": "CitedIdsExist",
-            "arguments": null
-          },
-          "evaluator_version": null
-        },
-        "WithinToolLimit": {
-          "name": "WithinToolLimit",
-          "value": true,
-          "reason": "1 tool calls",
-          "source": {
-            "name": "WithinToolLimit",
-            "arguments": null
-          },
-          "evaluator_version": null
-        },
-        "LLMJudge": {
-          "name": "LLMJudge",
-          "value": true,
-          "reason": "The answer directly gives the requested count, 11,081, which matches the tool result. It is concise and makes no unsupported claims.",
-          "source": {
-            "name": "LLMJudge",
-            "arguments": {
-              "rubric": "The output is an agent's run: its answer, and the tool calls it made (steps) with their results.\nJudge the content only; the order of fields in the output doesn't matter.\n\nJudge the answer against the tool results, not the SQL. Other checks compare the agent's queries with\nreference queries, so treat each tool result as correct for the query that produced it.\n\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number, example and claim in the answer is supported by the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short. A brief supporting number from the results, like the count behind an average, is fine:\n  the agent is told to cite the numbers it found.\n",
-              "model": "openai-responses:gpt-6-luna",
-              "include_input": true
-            }
-          },
-          "evaluator_version": null
-        }
-      },
-      "task_duration": 2.216277667088434,
-      "total_duration": 3.034324884414673,
-      "source_case_name": "more_than_4_messages",
-      "trace_id": null,
-      "span_id": null,
-      "evaluator_failures": []
-    },
-    {
-      "name": "more_than_4_messages [3/3]",
-      "inputs": "How many conversations have more than 4 messages?",
-      "metadata": {
-        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) > 4)"
-      },
-      "expected_output": null,
-      "output": {
-        "answer": "11,081 conversations have more than 4 messages.",
-        "steps": [
-          {
-            "name": "run_sql",
             "arguments": "{\"sql\":\"SELECT count(*) AS conversations_more_than_4_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING count(*) > 4\\n)\"}",
             "result": "[{\"conversations_more_than_4_messages\": 11081}]"
           }
         ],
-        "input_tokens": 1250,
+        "input_tokens": 1324,
         "output_tokens": 72
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1250,
+        "input_tokens": 1324,
         "output_tokens": 72
       },
       "attributes": {},
@@ -462,7 +382,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer gives 11,081, matching the tool result for conversations with more than four messages, and is concise.",
+          "reason": "The answer directly gives the requested count, and 11,081 is supported by the tool result. It is brief and makes no unsupported claims.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -474,8 +394,88 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.764625292038545,
-      "total_duration": 3.944779872894287,
+      "task_duration": 1.4359063330339268,
+      "total_duration": 2.8455138206481934,
+      "source_case_name": "more_than_4_messages",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "more_than_4_messages [3/3]",
+      "inputs": "How many conversations have more than 4 messages?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) > 4)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "11,081 conversations have more than 4 messages.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT COUNT(*) AS conversations_more_than_4_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING COUNT(*) > 4\\n)\"}",
+            "result": "[{\"conversations_more_than_4_messages\": 11081}]"
+          }
+        ],
+        "input_tokens": 1324,
+        "output_tokens": 72
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1324,
+        "output_tokens": 72
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT COUNT(*) AS conversations_more_than_4_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING COUNT(*) > 4\n)",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, 11,081, which matches the tool result, and is concise.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its answer, and the tool calls it made (steps) with their results.\nJudge the content only; the order of fields in the output doesn't matter.\n\nJudge the answer against the tool results, not the SQL. Other checks compare the agent's queries with\nreference queries, so treat each tool result as correct for the query that produced it.\n\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number, example and claim in the answer is supported by the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short. A brief supporting number from the results, like the count behind an average, is fine:\n  the agent is told to cite the numbers it found.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.3635284580523148,
+      "total_duration": 2.459460973739624,
       "source_case_name": "more_than_4_messages",
       "trace_id": null,
       "span_id": null,
@@ -497,12 +497,12 @@
             "result": "[{\"human_messages\": 1011846}]"
           }
         ],
-        "input_tokens": 1217,
+        "input_tokens": 1291,
         "output_tokens": 50
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1217,
+        "input_tokens": 1291,
         "output_tokens": 50
       },
       "attributes": {},
@@ -542,7 +542,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the human-message count, and the number matches the tool result. It is concise and makes no unsupported claims.",
+          "reason": "The answer directly gives the count returned by the tool result and makes no unsupported claims; it is concise and addresses the question.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -554,8 +554,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.6458560000173748,
-      "total_duration": 2.5488922595977783,
+      "task_duration": 1.2481105000479147,
+      "total_duration": 2.080673933029175,
       "source_case_name": "human_messages",
       "trace_id": null,
       "span_id": null,
@@ -573,16 +573,16 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(*) AS human_messages\\nFROM MESSAGES\\nWHERE role = 'human'\"}",
+            "arguments": "{\"sql\":\"SELECT count(*) AS human_messages\\nFROM MESSAGES\\nWHERE role = 'human';\"}",
             "result": "[{\"human_messages\": 1011846}]"
           }
         ],
-        "input_tokens": 1217,
+        "input_tokens": 1291,
         "output_tokens": 50
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1217,
+        "input_tokens": 1291,
         "output_tokens": 50
       },
       "attributes": {},
@@ -592,7 +592,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT count(*) AS human_messages\nFROM MESSAGES\nWHERE role = 'human'",
+          "reason": "SELECT count(*) AS human_messages\nFROM MESSAGES\nWHERE role = 'human';",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -622,7 +622,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer gives the human-message count of 1,011,846, matching the tool result, and is concise.",
+          "reason": "The answer directly gives the human-message count, 1,011,846, which matches the tool result, and is brief.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -634,8 +634,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.5493734159972519,
-      "total_duration": 2.3944990634918213,
+      "task_duration": 1.2945404999190941,
+      "total_duration": 2.226372241973877,
       "source_case_name": "human_messages",
       "trace_id": null,
       "span_id": null,
@@ -657,12 +657,12 @@
             "result": "[{\"human_messages\": 1011846}]"
           }
         ],
-        "input_tokens": 1217,
+        "input_tokens": 1291,
         "output_tokens": 50
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1217,
+        "input_tokens": 1291,
         "output_tokens": 50
       },
       "attributes": {},
@@ -702,7 +702,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the human-message count, and 1,011,846 is supported by the tool result. It is concise and makes no unsupported claims.",
+          "reason": "The answer reports 1,011,846 human messages, exactly matching the tool result, and is concise.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -714,8 +714,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.7117009579669684,
-      "total_duration": 2.8723740577697754,
+      "task_duration": 1.4958375829737633,
+      "total_duration": 2.570887327194214,
       "source_case_name": "human_messages",
       "trace_id": null,
       "span_id": null,
@@ -733,17 +733,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT\\n  ROUND(AVG(LENGTH(answer)), 2) AS average_answer_length_chars,\\n  COUNT(*) AS answer_count\\nFROM QA_PAIRS\"}",
-            "result": "[{\"average_answer_length_chars\": 1073.97, \"answer_count\": 1011846}]"
+            "arguments": "{\"sql\":\"SELECT\\n  ROUND(AVG(length(answer)), 2) AS average_answer_length_characters,\\n  COUNT(*) AS answer_count\\nFROM QA_PAIRS;\" }",
+            "result": "[{\"average_answer_length_characters\": 1073.97, \"answer_count\": 1011846}]"
           }
         ],
-        "input_tokens": 1247,
-        "output_tokens": 75
+        "input_tokens": 1323,
+        "output_tokens": 76
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1247,
-        "output_tokens": 75
+        "input_tokens": 1323,
+        "output_tokens": 76
       },
       "attributes": {},
       "scores": {},
@@ -752,7 +752,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT\n  ROUND(AVG(LENGTH(answer)), 2) AS average_answer_length_chars,\n  COUNT(*) AS answer_count\nFROM QA_PAIRS",
+          "reason": "SELECT\n  ROUND(AVG(length(answer)), 2) AS average_answer_length_characters,\n  COUNT(*) AS answer_count\nFROM QA_PAIRS;",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -782,7 +782,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer gives the average length and answer count, both matching the tool result, and is concise.",
+          "reason": "The answer gives the average length and the answer count, both matching the tool result, and is brief. No examples are included that require citations.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -794,8 +794,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.9359856250230223,
-      "total_duration": 3.9565107822418213,
+      "task_duration": 2.694198666024022,
+      "total_duration": 4.124070882797241,
       "source_case_name": "average_answer_length",
       "trace_id": null,
       "span_id": null,
@@ -809,21 +809,21 @@
       },
       "expected_output": null,
       "output": {
-        "answer": "The average answer length is **1,073.97 characters** across QA pairs.",
+        "answer": "The average answer length is **1,073.97 characters**, across **1,011,846 answers**.",
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT\\n  round(avg(length(answer)), 2) AS avg_answer_length_characters\\nFROM QA_PAIRS\"}",
-            "result": "[{\"avg_answer_length_characters\": 1073.97}]"
+            "arguments": "{\"sql\":\"SELECT\\n  ROUND(AVG(length(answer)), 2) AS average_answer_length_chars,\\n  COUNT(*) AS answer_count\\nFROM QA_PAIRS\"}",
+            "result": "[{\"average_answer_length_chars\": 1073.97, \"answer_count\": 1011846}]"
           }
         ],
-        "input_tokens": 1230,
-        "output_tokens": 60
+        "input_tokens": 1320,
+        "output_tokens": 74
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1230,
-        "output_tokens": 60
+        "input_tokens": 1320,
+        "output_tokens": 74
       },
       "attributes": {},
       "scores": {},
@@ -832,7 +832,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT\n  round(avg(length(answer)), 2) AS avg_answer_length_characters\nFROM QA_PAIRS",
+          "reason": "SELECT\n  ROUND(AVG(length(answer)), 2) AS average_answer_length_chars,\n  COUNT(*) AS answer_count\nFROM QA_PAIRS",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -862,7 +862,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer gives the average answer length as 1,073.97 characters, matching the tool result, and is concise.",
+          "reason": "The answer directly reports the average length and answer count, and both numbers match the tool result. It is concise and makes no unsupported claims.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -874,8 +874,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.9235129590379074,
-      "total_duration": 3.9316458702087402,
+      "task_duration": 1.7417274160543457,
+      "total_duration": 2.844552993774414,
       "source_case_name": "average_answer_length",
       "trace_id": null,
       "span_id": null,
@@ -889,21 +889,21 @@
       },
       "expected_output": null,
       "output": {
-        "answer": "The average answer length is **1,073.97 characters** across the answers in the dataset.",
+        "answer": "The average answer length is **1,073.97 characters**.",
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT round(avg(length(answer)), 2) AS avg_answer_length_chars\\nFROM QA_PAIRS;\" }",
-            "result": "[{\"avg_answer_length_chars\": 1073.97}]"
+            "arguments": "{\"sql\":\"SELECT\\n  round(avg(length(answer)), 2) AS average_answer_length_characters\\nFROM QA_PAIRS\"}",
+            "result": "[{\"average_answer_length_characters\": 1073.97}]"
           }
         ],
-        "input_tokens": 1227,
-        "output_tokens": 61
+        "input_tokens": 1304,
+        "output_tokens": 57
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1227,
-        "output_tokens": 61
+        "input_tokens": 1304,
+        "output_tokens": 57
       },
       "attributes": {},
       "scores": {},
@@ -912,7 +912,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT round(avg(length(answer)), 2) AS avg_answer_length_chars\nFROM QA_PAIRS;",
+          "reason": "SELECT\n  round(avg(length(answer)), 2) AS average_answer_length_characters\nFROM QA_PAIRS",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -942,7 +942,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer gives the 1,073.97-character average reported by the tool result and is brief and directly responsive.",
+          "reason": "The answer directly reports the average as 1,073.97 characters, matching the tool result, and is concise.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -954,8 +954,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 2.068517250008881,
-      "total_duration": 4.259328842163086,
+      "task_duration": 2.5319309580372646,
+      "total_duration": 3.8553919792175293,
       "source_case_name": "average_answer_length",
       "trace_id": null,
       "span_id": null,
@@ -977,12 +977,12 @@
             "result": "[{\"conversations_with_nonempty_system\": 309170}]"
           }
         ],
-        "input_tokens": 1240,
+        "input_tokens": 1314,
         "output_tokens": 63
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1240,
+        "input_tokens": 1314,
         "output_tokens": 63
       },
       "attributes": {},
@@ -1022,7 +1022,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the number of conversations with a non-empty system prompt, matching the tool result, and is concise.",
+          "reason": "The answer directly gives the count of conversations with a non-empty system prompt, matching the tool result of 309,170, and is brief.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -1034,8 +1034,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.6906974170124158,
-      "total_duration": 4.258207082748413,
+      "task_duration": 1.6610599579289556,
+      "total_duration": 2.752540111541748,
       "source_case_name": "non_empty_system_prompt",
       "trace_id": null,
       "span_id": null,
@@ -1053,16 +1053,16 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversations_with_nonempty_system\\nFROM QA_PAIRS\\nWHERE system IS NOT NULL\\n  AND system <> '';\"}",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversations_with_nonempty_system\\nFROM QA_PAIRS\\nWHERE system IS NOT NULL\\n  AND system <> ''\"}",
             "result": "[{\"conversations_with_nonempty_system\": 309170}]"
           }
         ],
-        "input_tokens": 1240,
+        "input_tokens": 1314,
         "output_tokens": 63
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1240,
+        "input_tokens": 1314,
         "output_tokens": 63
       },
       "attributes": {},
@@ -1072,7 +1072,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT count(DISTINCT conversation_id) AS conversations_with_nonempty_system\nFROM QA_PAIRS\nWHERE system IS NOT NULL\n  AND system <> '';",
+          "reason": "SELECT count(DISTINCT conversation_id) AS conversations_with_nonempty_system\nFROM QA_PAIRS\nWHERE system IS NOT NULL\n  AND system <> ''",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -1102,7 +1102,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the count of conversations with non-empty system prompts, matching the tool result of 309,170, and is concise.",
+          "reason": "The answer directly gives the count of conversations with a non-empty system prompt, and the number 309,170 matches the tool result. It is concise and makes no unsupported claims.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -1114,8 +1114,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.767366207903251,
-      "total_duration": 2.709906816482544,
+      "task_duration": 1.6826686670538038,
+      "total_duration": 2.6607768535614014,
       "source_case_name": "non_empty_system_prompt",
       "trace_id": null,
       "span_id": null,
@@ -1133,16 +1133,16 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversations\\nFROM QA_PAIRS\\nWHERE system IS NOT NULL\\n  AND system <> ''\"}",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversations\\nFROM QA_PAIRS\\nWHERE system IS NOT NULL\\nAND system <> '';\" }",
             "result": "[{\"conversations\": 309170}]"
           }
         ],
-        "input_tokens": 1232,
+        "input_tokens": 1305,
         "output_tokens": 59
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1232,
+        "input_tokens": 1305,
         "output_tokens": 59
       },
       "attributes": {},
@@ -1152,7 +1152,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT count(DISTINCT conversation_id) AS conversations\nFROM QA_PAIRS\nWHERE system IS NOT NULL\n  AND system <> ''",
+          "reason": "SELECT count(DISTINCT conversation_id) AS conversations\nFROM QA_PAIRS\nWHERE system IS NOT NULL\nAND system <> '';",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -1182,7 +1182,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the count of conversations with a non-empty system prompt, and 309,170 is supported by the tool result. It is brief and makes no unsupported claims.",
+          "reason": "The answer gives the requested count, 309,170, which is supported by the tool result. It is concise and makes no unsupported claims.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -1194,8 +1194,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.6410043749492615,
-      "total_duration": 2.557649850845337,
+      "task_duration": 1.5351417500060052,
+      "total_duration": 2.3970611095428467,
       "source_case_name": "non_empty_system_prompt",
       "trace_id": null,
       "span_id": null,
@@ -1217,12 +1217,12 @@
             "result": "[{\"largest_message_count\": 59}]"
           }
         ],
-        "input_tokens": 1245,
+        "input_tokens": 1319,
         "output_tokens": 66
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1245,
+        "input_tokens": 1319,
         "output_tokens": 66
       },
       "attributes": {},
@@ -1262,7 +1262,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the largest conversation size as 59 messages, matching the tool result, and is brief.",
+          "reason": "The answer directly gives the maximum conversation size, 59 messages, which is supported by the tool result. It is concise and includes no unsupported claims.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -1274,8 +1274,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.6944186249747872,
-      "total_duration": 3.5820648670196533,
+      "task_duration": 1.4461557499598712,
+      "total_duration": 3.514888048171997,
       "source_case_name": "longest_conversation",
       "trace_id": null,
       "span_id": null,
@@ -1293,17 +1293,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT max(message_count) AS largest_message_count\\nFROM (\\n  SELECT conversation_id, count(*) AS message_count\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n) counts\"}",
+            "arguments": "{\"sql\":\"SELECT max(message_count) AS largest_message_count\\nFROM (\\n    SELECT conversation_id, count(*) AS message_count\\n    FROM MESSAGES\\n    GROUP BY conversation_id\\n)\"}",
             "result": "[{\"largest_message_count\": 59}]"
           }
         ],
-        "input_tokens": 1246,
-        "output_tokens": 67
+        "input_tokens": 1319,
+        "output_tokens": 66
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1246,
-        "output_tokens": 67
+        "input_tokens": 1319,
+        "output_tokens": 66
       },
       "attributes": {},
       "scores": {},
@@ -1312,7 +1312,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT max(message_count) AS largest_message_count\nFROM (\n  SELECT conversation_id, count(*) AS message_count\n  FROM MESSAGES\n  GROUP BY conversation_id\n) counts",
+          "reason": "SELECT max(message_count) AS largest_message_count\nFROM (\n    SELECT conversation_id, count(*) AS message_count\n    FROM MESSAGES\n    GROUP BY conversation_id\n)",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -1342,7 +1342,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the largest conversation size as 59 messages, matching the tool result, and is concise.",
+          "reason": "The answer directly states the largest conversation has 59 messages, matching the tool result, and is brief.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -1354,8 +1354,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.7105015000561252,
-      "total_duration": 2.8216779232025146,
+      "task_duration": 1.6065527079626918,
+      "total_duration": 2.619694709777832,
       "source_case_name": "longest_conversation",
       "trace_id": null,
       "span_id": null,
@@ -1373,17 +1373,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT max(message_count) AS largest_message_count\\nFROM (\\n  SELECT conversation_id,\\n         count(*) AS message_count\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n) counts\"}",
+            "arguments": "{\"sql\":\"SELECT max(message_count) AS largest_message_count\\nFROM (\\n  SELECT conversation_id, count(*) AS message_count\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n)\"}",
             "result": "[{\"largest_message_count\": 59}]"
           }
         ],
-        "input_tokens": 1248,
-        "output_tokens": 69
+        "input_tokens": 1319,
+        "output_tokens": 66
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1248,
-        "output_tokens": 69
+        "input_tokens": 1319,
+        "output_tokens": 66
       },
       "attributes": {},
       "scores": {},
@@ -1392,7 +1392,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT max(message_count) AS largest_message_count\nFROM (\n  SELECT conversation_id,\n         count(*) AS message_count\n  FROM MESSAGES\n  GROUP BY conversation_id\n) counts",
+          "reason": "SELECT max(message_count) AS largest_message_count\nFROM (\n  SELECT conversation_id, count(*) AS message_count\n  FROM MESSAGES\n  GROUP BY conversation_id\n)",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -1422,7 +1422,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the largest message count, 59, which is supported by the tool result, and it is brief.",
+          "reason": "The answer directly states the largest conversation has 59 messages, matching the tool result, and is brief.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -1434,8 +1434,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.7783531250897795,
-      "total_duration": 3.5374081134796143,
+      "task_duration": 1.564534582896158,
+      "total_duration": 2.8703842163085938,
       "source_case_name": "longest_conversation",
       "trace_id": null,
       "span_id": null,
@@ -1453,17 +1453,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(*) AS qa_pairs_longer_than_2000\\nFROM QA_PAIRS\\nWHERE length(answer) > 2000\"}",
-            "result": "[{\"qa_pairs_longer_than_2000\": 151711}]"
+            "arguments": "{\"sql\":\"SELECT count(*) AS qa_pairs_over_2000_chars\\nFROM QA_PAIRS\\nWHERE length(answer) > 2000\"}",
+            "result": "[{\"qa_pairs_over_2000_chars\": 151711}]"
           }
         ],
-        "input_tokens": 1245,
-        "output_tokens": 62
+        "input_tokens": 1317,
+        "output_tokens": 61
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1245,
-        "output_tokens": 62
+        "input_tokens": 1317,
+        "output_tokens": 61
       },
       "attributes": {},
       "scores": {},
@@ -1472,7 +1472,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT count(*) AS qa_pairs_longer_than_2000\nFROM QA_PAIRS\nWHERE length(answer) > 2000",
+          "reason": "SELECT count(*) AS qa_pairs_over_2000_chars\nFROM QA_PAIRS\nWHERE length(answer) > 2000",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -1502,7 +1502,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the requested count, and 151,711 is supported by the tool result. It is concise and makes no unsupported claims.",
+          "reason": "The answer directly gives the requested count, 151,711, matching the tool result, and is concise. No examples or additional unsupported claims are included.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -1514,8 +1514,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 2.075197749887593,
-      "total_duration": 3.3342857360839844,
+      "task_duration": 1.5953011659439653,
+      "total_duration": 2.6235718727111816,
       "source_case_name": "long_answers",
       "trace_id": null,
       "span_id": null,
@@ -1533,17 +1533,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(*) AS qa_pairs_answer_over_2000\\nFROM QA_PAIRS\\nWHERE length(answer) > 2000\"}",
-            "result": "[{\"qa_pairs_answer_over_2000\": 151711}]"
+            "arguments": "{\"sql\":\"SELECT count(*) AS qa_pairs_over_2000\\nFROM QA_PAIRS\\nWHERE length(answer) > 2000\"}",
+            "result": "[{\"qa_pairs_over_2000\": 151711}]"
           }
         ],
-        "input_tokens": 1243,
-        "output_tokens": 61
+        "input_tokens": 1315,
+        "output_tokens": 60
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1243,
-        "output_tokens": 61
+        "input_tokens": 1315,
+        "output_tokens": 60
       },
       "attributes": {},
       "scores": {},
@@ -1552,7 +1552,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT count(*) AS qa_pairs_answer_over_2000\nFROM QA_PAIRS\nWHERE length(answer) > 2000",
+          "reason": "SELECT count(*) AS qa_pairs_over_2000\nFROM QA_PAIRS\nWHERE length(answer) > 2000",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -1582,7 +1582,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the requested count, 151,711, which matches the tool result, and is brief.",
+          "reason": "The answer directly gives the count, 151,711, which matches the tool result, and is brief.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -1594,8 +1594,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.9284457090543583,
-      "total_duration": 3.340663194656372,
+      "task_duration": 1.5821735409554094,
+      "total_duration": 2.829368829727173,
       "source_case_name": "long_answers",
       "trace_id": null,
       "span_id": null,
@@ -1613,17 +1613,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(*) AS qa_pairs_answer_longer_than_2000\\nFROM QA_PAIRS\\nWHERE length(answer) > 2000\"}",
-            "result": "[{\"qa_pairs_answer_longer_than_2000\": 151711}]"
+            "arguments": "{\"sql\":\"SELECT COUNT(*) AS qa_pairs_over_2000\\nFROM QA_PAIRS\\nWHERE length(answer) > 2000\"}",
+            "result": "[{\"qa_pairs_over_2000\": 151711}]"
           }
         ],
-        "input_tokens": 1247,
-        "output_tokens": 63
+        "input_tokens": 1315,
+        "output_tokens": 60
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1247,
-        "output_tokens": 63
+        "input_tokens": 1315,
+        "output_tokens": 60
       },
       "attributes": {},
       "scores": {},
@@ -1632,7 +1632,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT count(*) AS qa_pairs_answer_longer_than_2000\nFROM QA_PAIRS\nWHERE length(answer) > 2000",
+          "reason": "SELECT COUNT(*) AS qa_pairs_over_2000\nFROM QA_PAIRS\nWHERE length(answer) > 2000",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -1662,7 +1662,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer gives the requested count, 151,711, which matches the tool result, and is concise.",
+          "reason": "The answer directly gives the requested count, 151,711, which matches the tool result, and is concise.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -1674,8 +1674,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 2.0199346670415252,
-      "total_duration": 3.4107651710510254,
+      "task_duration": 1.5050782500766218,
+      "total_duration": 2.586074113845825,
       "source_case_name": "long_answers",
       "trace_id": null,
       "span_id": null,
@@ -1693,17 +1693,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT COUNT(*) AS conversations_exactly_2_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING COUNT(*) = 2\\n)\"}",
-            "result": "[{\"conversations_exactly_2_messages\": 235345}]"
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_with_exactly_2_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING count(*) = 2\\n)\"}",
+            "result": "[{\"conversations_with_exactly_2_messages\": 235345}]"
           }
         ],
-        "input_tokens": 1248,
-        "output_tokens": 71
+        "input_tokens": 1324,
+        "output_tokens": 72
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1248,
-        "output_tokens": 71
+        "input_tokens": 1324,
+        "output_tokens": 72
       },
       "attributes": {},
       "scores": {},
@@ -1712,7 +1712,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT COUNT(*) AS conversations_exactly_2_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING COUNT(*) = 2\n)",
+          "reason": "SELECT count(*) AS conversations_with_exactly_2_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING count(*) = 2\n)",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -1742,7 +1742,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the requested count, and 235345 is supported by the tool result. It is concise and contains no unsupported claims.",
+          "reason": "The answer directly gives the count of conversations with exactly 2 messages, and 235,345 matches the tool result. It is concise and makes no unsupported claims.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -1754,8 +1754,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.9298445829190314,
-      "total_duration": 2.7815327644348145,
+      "task_duration": 1.6171019159955904,
+      "total_duration": 2.623335838317871,
       "source_case_name": "exactly_2_messages",
       "trace_id": null,
       "span_id": null,
@@ -1773,96 +1773,16 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT COUNT(*) AS conversations_exactly_2_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING COUNT(*) = 2\\n)\"}",
-            "result": "[{\"conversations_exactly_2_messages\": 235345}]"
-          }
-        ],
-        "input_tokens": 1248,
-        "output_tokens": 71
-      },
-      "metrics": {
-        "tool_calls": 1,
-        "input_tokens": 1248,
-        "output_tokens": 71
-      },
-      "attributes": {},
-      "scores": {},
-      "labels": {},
-      "assertions": {
-        "SameRows": {
-          "name": "SameRows",
-          "value": true,
-          "reason": "SELECT COUNT(*) AS conversations_exactly_2_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING COUNT(*) = 2\n)",
-          "source": {
-            "name": "SameRows",
-            "arguments": null
-          },
-          "evaluator_version": null
-        },
-        "CitedIdsExist": {
-          "name": "CitedIdsExist",
-          "value": true,
-          "reason": "no ids cited",
-          "source": {
-            "name": "CitedIdsExist",
-            "arguments": null
-          },
-          "evaluator_version": null
-        },
-        "WithinToolLimit": {
-          "name": "WithinToolLimit",
-          "value": true,
-          "reason": "1 tool calls",
-          "source": {
-            "name": "WithinToolLimit",
-            "arguments": null
-          },
-          "evaluator_version": null
-        },
-        "LLMJudge": {
-          "name": "LLMJudge",
-          "value": true,
-          "reason": "The answer directly gives the requested count, 235,345, which is supported by the tool result, and it is brief.",
-          "source": {
-            "name": "LLMJudge",
-            "arguments": {
-              "rubric": "The output is an agent's run: its answer, and the tool calls it made (steps) with their results.\nJudge the content only; the order of fields in the output doesn't matter.\n\nJudge the answer against the tool results, not the SQL. Other checks compare the agent's queries with\nreference queries, so treat each tool result as correct for the query that produced it.\n\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number, example and claim in the answer is supported by the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short. A brief supporting number from the results, like the count behind an average, is fine:\n  the agent is told to cite the numbers it found.\n",
-              "model": "openai-responses:gpt-6-luna",
-              "include_input": true
-            }
-          },
-          "evaluator_version": null
-        }
-      },
-      "task_duration": 2.1363405829761177,
-      "total_duration": 3.04655385017395,
-      "source_case_name": "exactly_2_messages",
-      "trace_id": null,
-      "span_id": null,
-      "evaluator_failures": []
-    },
-    {
-      "name": "exactly_2_messages [3/3]",
-      "inputs": "How many conversations have exactly 2 messages?",
-      "metadata": {
-        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) = 2)"
-      },
-      "expected_output": null,
-      "output": {
-        "answer": "235,345 conversations have exactly 2 messages.",
-        "steps": [
-          {
-            "name": "run_sql",
             "arguments": "{\"sql\":\"SELECT count(*) AS conversations_exactly_2_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING count(*) = 2\\n)\"}",
             "result": "[{\"conversations_exactly_2_messages\": 235345}]"
           }
         ],
-        "input_tokens": 1248,
+        "input_tokens": 1322,
         "output_tokens": 71
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1248,
+        "input_tokens": 1322,
         "output_tokens": 71
       },
       "attributes": {},
@@ -1902,7 +1822,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the count of conversations with exactly 2 messages, and the stated 235,345 is supported by the tool result. It is concise and makes no unsupported claims.",
+          "reason": "The answer directly gives the count of conversations with exactly 2 messages, and 235,345 is supported by the tool result. It is concise and addresses the question.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -1914,36 +1834,36 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.6374509580200538,
-      "total_duration": 2.652791976928711,
+      "task_duration": 1.6421715420437977,
+      "total_duration": 2.7972259521484375,
       "source_case_name": "exactly_2_messages",
       "trace_id": null,
       "span_id": null,
       "evaluator_failures": []
     },
     {
-      "name": "python_questions [1/3]",
-      "inputs": "How many questions mention python, ignoring case?",
+      "name": "exactly_2_messages [3/3]",
+      "inputs": "How many conversations have exactly 2 messages?",
       "metadata": {
-        "reference": "SELECT count(*) FROM QA_PAIRS WHERE question ILIKE '%python%'"
+        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) = 2)"
       },
       "expected_output": null,
       "output": {
-        "answer": "36,671 questions mention “python” (case-insensitive).",
+        "answer": "235,345 conversations have exactly 2 messages.",
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(*) AS questions_mentioning_python\\nFROM QA_PAIRS\\nWHERE lower(question) LIKE '%python%'\"}",
-            "result": "[{\"questions_mentioning_python\": 36671}]"
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_with_exactly_2_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING count(*) = 2\\n)\"}",
+            "result": "[{\"conversations_with_exactly_2_messages\": 235345}]"
           }
         ],
-        "input_tokens": 1229,
-        "output_tokens": 57
+        "input_tokens": 1324,
+        "output_tokens": 72
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1229,
-        "output_tokens": 57
+        "input_tokens": 1324,
+        "output_tokens": 72
       },
       "attributes": {},
       "scores": {},
@@ -1952,7 +1872,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT count(*) AS questions_mentioning_python\nFROM QA_PAIRS\nWHERE lower(question) LIKE '%python%'",
+          "reason": "SELECT count(*) AS conversations_with_exactly_2_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING count(*) = 2\n)",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -1982,7 +1902,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer gives the count of questions mentioning “python” case-insensitively, and the number 36,671 matches the tool result. It is concise and makes no unsupported claims.",
+          "reason": "The answer gives 235,345 conversations, matching the tool result, and directly answers the question concisely.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -1994,8 +1914,88 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 2.2657266659662127,
-      "total_duration": 3.320373058319092,
+      "task_duration": 1.3344349999679253,
+      "total_duration": 2.247939109802246,
+      "source_case_name": "exactly_2_messages",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "python_questions [1/3]",
+      "inputs": "How many questions mention python, ignoring case?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM QA_PAIRS WHERE question ILIKE '%python%'"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "36,671 questions mention “python,” ignoring case.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT COUNT(*) AS question_count\\nFROM QA_PAIRS\\nWHERE lower(question) LIKE '%python%'\"}",
+            "result": "[{\"question_count\": 36671}]"
+          }
+        ],
+        "input_tokens": 1297,
+        "output_tokens": 52
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1297,
+        "output_tokens": 52
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT COUNT(*) AS question_count\nFROM QA_PAIRS\nWHERE lower(question) LIKE '%python%'",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer gives the count 36,671, which is supported by the tool result, and directly answers how many questions mention Python ignoring case. It is concise and makes no unsupported claims.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its answer, and the tool calls it made (steps) with their results.\nJudge the content only; the order of fields in the output doesn't matter.\n\nJudge the answer against the tool results, not the SQL. Other checks compare the agent's queries with\nreference queries, so treat each tool result as correct for the query that produced it.\n\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number, example and claim in the answer is supported by the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short. A brief supporting number from the results, like the count behind an average, is fine:\n  the agent is told to cite the numbers it found.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.7058277080068365,
+      "total_duration": 2.998975992202759,
       "source_case_name": "python_questions",
       "trace_id": null,
       "span_id": null,
@@ -2013,17 +2013,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT\\n  COUNT(*) AS question_count\\nFROM QA_PAIRS\\nWHERE lower(question) LIKE '%python%'\"}",
+            "arguments": "{\"sql\":\"SELECT count(*) AS question_count\\nFROM QA_PAIRS\\nWHERE lower(question) LIKE '%python%'\"}",
             "result": "[{\"question_count\": 36671}]"
           }
         ],
-        "input_tokens": 1225,
-        "output_tokens": 54
+        "input_tokens": 1297,
+        "output_tokens": 52
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1225,
-        "output_tokens": 54
+        "input_tokens": 1297,
+        "output_tokens": 52
       },
       "attributes": {},
       "scores": {},
@@ -2032,7 +2032,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT\n  COUNT(*) AS question_count\nFROM QA_PAIRS\nWHERE lower(question) LIKE '%python%'",
+          "reason": "SELECT count(*) AS question_count\nFROM QA_PAIRS\nWHERE lower(question) LIKE '%python%'",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -2062,7 +2062,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer gives the count of 36,671, which is supported by the tool result, and directly answers the case-insensitive question.",
+          "reason": "The answer directly gives the case-insensitive count of questions mentioning python, and the stated 36,671 is supported by the tool result. It is concise and makes no unsupported claims.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -2074,8 +2074,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.7250485409749672,
-      "total_duration": 3.2031612396240234,
+      "task_duration": 1.8298852499574423,
+      "total_duration": 3.0641238689422607,
       "source_case_name": "python_questions",
       "trace_id": null,
       "span_id": null,
@@ -2089,21 +2089,21 @@
       },
       "expected_output": null,
       "output": {
-        "answer": "36,671 questions mention “python” (case-insensitive).",
+        "answer": "36,671 questions mention “python,” ignoring case.",
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT\\n  count(*) AS question_count\\nFROM QA_PAIRS\\nWHERE contains(lower(question), 'python')\"}",
+            "arguments": "{\"sql\":\"SELECT count(*) AS question_count\\nFROM QA_PAIRS\\nWHERE contains(lower(question), 'python')\"}",
             "result": "[{\"question_count\": 36671}]"
           }
         ],
-        "input_tokens": 1225,
-        "output_tokens": 56
+        "input_tokens": 1297,
+        "output_tokens": 52
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1225,
-        "output_tokens": 56
+        "input_tokens": 1297,
+        "output_tokens": 52
       },
       "attributes": {},
       "scores": {},
@@ -2112,7 +2112,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT\n  count(*) AS question_count\nFROM QA_PAIRS\nWHERE contains(lower(question), 'python')",
+          "reason": "SELECT count(*) AS question_count\nFROM QA_PAIRS\nWHERE contains(lower(question), 'python')",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -2142,7 +2142,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer gives the case-insensitive count of 36,671, which is supported by the tool result, and is concise.",
+          "reason": "The answer directly gives the case-insensitive count, 36,671, matching the tool result, and is brief.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -2154,8 +2154,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.9415310830809176,
-      "total_duration": 3.3452582359313965,
+      "task_duration": 3.187424166011624,
+      "total_duration": 4.395639181137085,
       "source_case_name": "python_questions",
       "trace_id": null,
       "span_id": null,
@@ -2169,87 +2169,7 @@
       },
       "expected_output": null,
       "output": {
-        "answer": "There are **6,992 distinct system prompts** in `QA_PAIRS` (counting `NULL` as a distinct value).",
-        "steps": [
-          {
-            "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT\\ncount(DISTINCT system) AS distinct_system_prompts\\nFROM QA_PAIRS\"}",
-            "result": "[{\"distinct_system_prompts\": 6992}]"
-          }
-        ],
-        "input_tokens": 1221,
-        "output_tokens": 66
-      },
-      "metrics": {
-        "tool_calls": 1,
-        "input_tokens": 1221,
-        "output_tokens": 66
-      },
-      "attributes": {},
-      "scores": {},
-      "labels": {},
-      "assertions": {
-        "SameRows": {
-          "name": "SameRows",
-          "value": true,
-          "reason": "SELECT\ncount(DISTINCT system) AS distinct_system_prompts\nFROM QA_PAIRS",
-          "source": {
-            "name": "SameRows",
-            "arguments": null
-          },
-          "evaluator_version": null
-        },
-        "CitedIdsExist": {
-          "name": "CitedIdsExist",
-          "value": true,
-          "reason": "no ids cited",
-          "source": {
-            "name": "CitedIdsExist",
-            "arguments": null
-          },
-          "evaluator_version": null
-        },
-        "WithinToolLimit": {
-          "name": "WithinToolLimit",
-          "value": true,
-          "reason": "1 tool calls",
-          "source": {
-            "name": "WithinToolLimit",
-            "arguments": null
-          },
-          "evaluator_version": null
-        },
-        "LLMJudge": {
-          "name": "LLMJudge",
-          "value": false,
-          "reason": "The count of 6,992 is supported by the tool result, but the claim that it counts NULL as a distinct value is not; SQL COUNT(DISTINCT ...) excludes NULL.",
-          "source": {
-            "name": "LLMJudge",
-            "arguments": {
-              "rubric": "The output is an agent's run: its answer, and the tool calls it made (steps) with their results.\nJudge the content only; the order of fields in the output doesn't matter.\n\nJudge the answer against the tool results, not the SQL. Other checks compare the agent's queries with\nreference queries, so treat each tool result as correct for the query that produced it.\n\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number, example and claim in the answer is supported by the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short. A brief supporting number from the results, like the count behind an average, is fine:\n  the agent is told to cite the numbers it found.\n",
-              "model": "openai-responses:gpt-6-luna",
-              "include_input": true
-            }
-          },
-          "evaluator_version": null
-        }
-      },
-      "task_duration": 2.0602096249349415,
-      "total_duration": 3.7186989784240723,
-      "source_case_name": "distinct_system_prompts",
-      "trace_id": null,
-      "span_id": null,
-      "evaluator_failures": []
-    },
-    {
-      "name": "distinct_system_prompts [2/3]",
-      "inputs": "How many distinct system prompts are there?",
-      "metadata": {
-        "reference": "SELECT count(DISTINCT text) FROM MESSAGES WHERE role = 'system'"
-      },
-      "expected_output": null,
-      "output": {
-        "answer": "There are **6,992 distinct system prompts** in the dataset.",
+        "answer": "There are **6,992 distinct system prompts**. This count excludes `NULL` system values and includes empty prompts.",
         "steps": [
           {
             "name": "run_sql",
@@ -2257,13 +2177,13 @@
             "result": "[{\"distinct_system_prompts\": 6992}]"
           }
         ],
-        "input_tokens": 1220,
-        "output_tokens": 52
+        "input_tokens": 1294,
+        "output_tokens": 62
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1220,
-        "output_tokens": 52
+        "input_tokens": 1294,
+        "output_tokens": 62
       },
       "attributes": {},
       "scores": {},
@@ -2302,7 +2222,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the distinct system prompt count, 6,992, which is supported by the tool result, and is concise.",
+          "reason": "The answer gives the distinct prompt count returned by the tool and briefly explains the NULL/empty-value handling. It is concise and addresses the question; no unsupported examples or claims are included.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -2314,36 +2234,36 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.6347547919722274,
-      "total_duration": 2.8079419136047363,
+      "task_duration": 1.6108705829828978,
+      "total_duration": 2.7480762004852295,
       "source_case_name": "distinct_system_prompts",
       "trace_id": null,
       "span_id": null,
       "evaluator_failures": []
     },
     {
-      "name": "distinct_system_prompts [3/3]",
+      "name": "distinct_system_prompts [2/3]",
       "inputs": "How many distinct system prompts are there?",
       "metadata": {
         "reference": "SELECT count(DISTINCT text) FROM MESSAGES WHERE role = 'system'"
       },
       "expected_output": null,
       "output": {
-        "answer": "There are **6,992 distinct system prompts** in `QA_PAIRS` (including `NULL` or empty values if present).",
+        "answer": "There are **6,992 distinct system prompts**.",
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT\\n  count(DISTINCT system) AS distinct_system_prompts\\nFROM QA_PAIRS\"}",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT system) AS distinct_system_prompts\\nFROM QA_PAIRS\"}",
             "result": "[{\"distinct_system_prompts\": 6992}]"
           }
         ],
-        "input_tokens": 1222,
-        "output_tokens": 67
+        "input_tokens": 1294,
+        "output_tokens": 49
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1222,
-        "output_tokens": 67
+        "input_tokens": 1294,
+        "output_tokens": 49
       },
       "attributes": {},
       "scores": {},
@@ -2352,7 +2272,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT\n  count(DISTINCT system) AS distinct_system_prompts\nFROM QA_PAIRS",
+          "reason": "SELECT count(DISTINCT system) AS distinct_system_prompts\nFROM QA_PAIRS",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -2381,8 +2301,8 @@
         },
         "LLMJudge": {
           "name": "LLMJudge",
-          "value": false,
-          "reason": "The count of 6,992 is supported by the tool result and answers the question, but the added claim that the count includes NULL values is not supported by the result.",
+          "value": true,
+          "reason": "The answer directly gives the distinct prompt count, 6,992, which is supported by the tool result, and is brief.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -2394,8 +2314,88 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 2.02104570902884,
-      "total_duration": 5.722091913223267,
+      "task_duration": 1.2694087920244783,
+      "total_duration": 2.156669855117798,
+      "source_case_name": "distinct_system_prompts",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "distinct_system_prompts [3/3]",
+      "inputs": "How many distinct system prompts are there?",
+      "metadata": {
+        "reference": "SELECT count(DISTINCT text) FROM MESSAGES WHERE role = 'system'"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "There are **6,992 distinct system prompts** in the dataset.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT system) AS distinct_system_prompts\\nFROM QA_PAIRS;\"}",
+            "result": "[{\"distinct_system_prompts\": 6992}]"
+          }
+        ],
+        "input_tokens": 1295,
+        "output_tokens": 53
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1295,
+        "output_tokens": 53
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(DISTINCT system) AS distinct_system_prompts\nFROM QA_PAIRS;",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the distinct system prompt count, 6,992, which matches the tool result. It is brief and makes no unsupported claims.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its answer, and the tool calls it made (steps) with their results.\nJudge the content only; the order of fields in the output doesn't matter.\n\nJudge the answer against the tool results, not the SQL. Other checks compare the agent's queries with\nreference queries, so treat each tool result as correct for the query that produced it.\n\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number, example and claim in the answer is supported by the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short. A brief supporting number from the results, like the count behind an average, is fine:\n  the agent is told to cite the numbers it found.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.354455874999985,
+      "total_duration": 2.4125759601593018,
       "source_case_name": "distinct_system_prompts",
       "trace_id": null,
       "span_id": null,
@@ -2413,16 +2413,16 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_with_multiple_human_questions\\nFROM (\\n    SELECT conversation_id\\n    FROM MESSAGES\\n    WHERE role = 'human'\\n    GROUP BY conversation_id\\n    HAVING count(*) > 1\\n)\"}",
-            "result": "[{\"conversations_with_multiple_human_questions\": 13610}]"
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_with_multiple_humans\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  WHERE role = 'human'\\n  GROUP BY conversation_id\\n  HAVING count(*) > 1\\n)\"}",
+            "result": "[{\"conversations_with_multiple_humans\": 13610}]"
           }
         ],
-        "input_tokens": 1258,
+        "input_tokens": 1332,
         "output_tokens": 80
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1258,
+        "input_tokens": 1332,
         "output_tokens": 80
       },
       "attributes": {},
@@ -2432,7 +2432,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT count(*) AS conversations_with_multiple_human_questions\nFROM (\n    SELECT conversation_id\n    FROM MESSAGES\n    WHERE role = 'human'\n    GROUP BY conversation_id\n    HAVING count(*) > 1\n)",
+          "reason": "SELECT count(*) AS conversations_with_multiple_humans\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  WHERE role = 'human'\n  GROUP BY conversation_id\n  HAVING count(*) > 1\n)",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -2462,7 +2462,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the requested count, 13,610, which is supported by the tool result, and is brief.",
+          "reason": "The answer directly gives the requested count, 13,610, which is supported by the tool result. It is concise and makes no unsupported additional claims.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -2474,8 +2474,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.7772925840690732,
-      "total_duration": 2.6291439533233643,
+      "task_duration": 1.469226082903333,
+      "total_duration": 3.7971742153167725,
       "source_case_name": "multi_question_conversations",
       "trace_id": null,
       "span_id": null,
@@ -2493,17 +2493,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_with_multiple_human_questions\\nFROM (\\n  SELECT conversation_id\\n  FROM QA_PAIRS\\n  GROUP BY conversation_id\\n  HAVING count(*) > 1\\n) t\"}",
-            "result": "[{\"conversations_with_multiple_human_questions\": 13610}]"
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_with_multiple_humans\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  WHERE role = 'human'\\n  GROUP BY conversation_id\\n  HAVING count(*) > 1\\n) t\"}",
+            "result": "[{\"conversations_with_multiple_humans\": 13610}]"
           }
         ],
-        "input_tokens": 1252,
-        "output_tokens": 74
+        "input_tokens": 1333,
+        "output_tokens": 81
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1252,
-        "output_tokens": 74
+        "input_tokens": 1333,
+        "output_tokens": 81
       },
       "attributes": {},
       "scores": {},
@@ -2512,7 +2512,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT count(*) AS conversations_with_multiple_human_questions\nFROM (\n  SELECT conversation_id\n  FROM QA_PAIRS\n  GROUP BY conversation_id\n  HAVING count(*) > 1\n) t",
+          "reason": "SELECT count(*) AS conversations_with_multiple_humans\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  WHERE role = 'human'\n  GROUP BY conversation_id\n  HAVING count(*) > 1\n) t",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -2542,7 +2542,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer gives the count of conversations with more than one question, matching the tool result of 13,610, and is concise.",
+          "reason": "The answer gives the count of conversations with more than one human entry shown in the tool result, and is concise. No examples are needed for this count question.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -2554,8 +2554,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.4826621250249445,
-      "total_duration": 3.034243106842041,
+      "task_duration": 1.5857455000514165,
+      "total_duration": 3.1397898197174072,
       "source_case_name": "multi_question_conversations",
       "trace_id": null,
       "span_id": null,
@@ -2573,17 +2573,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_with_multiple_questions\\nFROM (\\n  SELECT conversation_id\\n  FROM QA_PAIRS\\n  GROUP BY conversation_id\\n  HAVING count(*) > 1\\n)\"}",
-            "result": "[{\"conversations_with_multiple_questions\": 13610}]"
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_more_than_one_human_question\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  WHERE role = 'human'\\n  GROUP BY conversation_id\\n  HAVING count(*) > 1\\n)\"}",
+            "result": "[{\"conversations_more_than_one_human_question\": 13610}]"
           }
         ],
-        "input_tokens": 1247,
-        "output_tokens": 71
+        "input_tokens": 1334,
+        "output_tokens": 81
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1247,
-        "output_tokens": 71
+        "input_tokens": 1334,
+        "output_tokens": 81
       },
       "attributes": {},
       "scores": {},
@@ -2592,7 +2592,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT count(*) AS conversations_with_multiple_questions\nFROM (\n  SELECT conversation_id\n  FROM QA_PAIRS\n  GROUP BY conversation_id\n  HAVING count(*) > 1\n)",
+          "reason": "SELECT count(*) AS conversations_more_than_one_human_question\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  WHERE role = 'human'\n  GROUP BY conversation_id\n  HAVING count(*) > 1\n)",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -2622,7 +2622,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer reports 13,610 conversations, matching the tool result, and directly answers the question concisely without unsupported claims.",
+          "reason": "The answer gives 13,610 conversations, matching the tool result, and briefly addresses the question without unsupported claims.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -2634,8 +2634,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.8395813329843804,
-      "total_duration": 2.7117409706115723,
+      "task_duration": 1.4804612080333754,
+      "total_duration": 2.9638702869415283,
       "source_case_name": "multi_question_conversations",
       "trace_id": null,
       "span_id": null,
@@ -2657,12 +2657,12 @@
             "result": "[{\"shortest_nonempty_question_length\": 1}]"
           }
         ],
-        "input_tokens": 1231,
+        "input_tokens": 1305,
         "output_tokens": 54
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1231,
+        "input_tokens": 1305,
         "output_tokens": 54
       },
       "attributes": {},
@@ -2702,7 +2702,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the shortest non-empty question length as 1 character, matching the tool result, and is concise.",
+          "reason": "The answer directly gives the minimum non-empty question length as 1 character, matching the tool result. It is concise and makes no unsupported claims.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -2714,8 +2714,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.7739112089620903,
-      "total_duration": 2.6066482067108154,
+      "task_duration": 1.6938668329967186,
+      "total_duration": 3.168795108795166,
       "source_case_name": "shortest_question",
       "trace_id": null,
       "span_id": null,
@@ -2733,16 +2733,16 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT min(length(question)) AS shortest_nonempty_question_length\\nFROM QA_PAIRS\\nWHERE question <> ''\"}",
+            "arguments": "{\"sql\":\"SELECT MIN(length(question)) AS shortest_nonempty_question_length\\nFROM QA_PAIRS\\nWHERE question <> '';\"}",
             "result": "[{\"shortest_nonempty_question_length\": 1}]"
           }
         ],
-        "input_tokens": 1231,
+        "input_tokens": 1305,
         "output_tokens": 54
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1231,
+        "input_tokens": 1305,
         "output_tokens": 54
       },
       "attributes": {},
@@ -2752,7 +2752,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT min(length(question)) AS shortest_nonempty_question_length\nFROM QA_PAIRS\nWHERE question <> ''",
+          "reason": "SELECT MIN(length(question)) AS shortest_nonempty_question_length\nFROM QA_PAIRS\nWHERE question <> '';",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -2794,8 +2794,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.884634750080295,
-      "total_duration": 3.00132417678833,
+      "task_duration": 1.4569382090121508,
+      "total_duration": 2.5053439140319824,
       "source_case_name": "shortest_question",
       "trace_id": null,
       "span_id": null,
@@ -2813,17 +2813,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT min(length(question)) AS shortest_nonempty_question_length\\nFROM QA_PAIRS\\nWHERE question <> '';\"}",
-            "result": "[{\"shortest_nonempty_question_length\": 1}]"
+            "arguments": "{\"sql\":\"SELECT min(length(question)) AS shortest_non_empty_question_length\\nFROM QA_PAIRS\\nWHERE question <> '';\" }",
+            "result": "[{\"shortest_non_empty_question_length\": 1}]"
           }
         ],
-        "input_tokens": 1231,
-        "output_tokens": 54
+        "input_tokens": 1305,
+        "output_tokens": 55
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1231,
-        "output_tokens": 54
+        "input_tokens": 1305,
+        "output_tokens": 55
       },
       "attributes": {},
       "scores": {},
@@ -2832,7 +2832,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "SELECT min(length(question)) AS shortest_nonempty_question_length\nFROM QA_PAIRS\nWHERE question <> '';",
+          "reason": "SELECT min(length(question)) AS shortest_non_empty_question_length\nFROM QA_PAIRS\nWHERE question <> '';",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -2862,7 +2862,7 @@
         "LLMJudge": {
           "name": "LLMJudge",
           "value": true,
-          "reason": "The answer directly gives the shortest non-empty question length as 1 character, matching the tool result, and is brief. No examples or unsupported claims are included.",
+          "reason": "The answer directly gives the shortest non-empty question length as 1 character, which is supported by the tool result, and is brief.",
           "source": {
             "name": "LLMJudge",
             "arguments": {
@@ -2874,8 +2874,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.8629906669957563,
-      "total_duration": 2.838221788406372,
+      "task_duration": 1.2497015830595046,
+      "total_duration": 2.1801180839538574,
       "source_case_name": "shortest_question",
       "trace_id": null,
       "span_id": null,

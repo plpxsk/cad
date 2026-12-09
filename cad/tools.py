@@ -24,7 +24,10 @@ TABLES = {
     "QA_PAIRS": (
         "One row per human message with the gpt reply right after it. pair_id is '<conversation_id>-<idx>'. "
         "A multi-turn conversation has several rows, so count conversations with count(DISTINCT conversation_id), "
-        "never count(*). system is the conversation's system prompt: NULL if it has none, '' if empty. "
+        "never count(*), on both sides of a share: "
+        "count(DISTINCT conversation_id) FILTER (WHERE ...) / count(DISTINCT conversation_id). "
+        "system is the conversation's system prompt: NULL if it has none, '' if empty. "
+        "count(DISTINCT system) skips NULL but counts ''. "
         "question is the user's ask; for about 9k templated prompts the boilerplate is stripped and raw_question "
         "keeps the full text. Use question for text and lengths, e.g. length(answer)."
     ),
