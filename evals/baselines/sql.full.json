@@ -1,0 +1,2897 @@
+{
+  "name": "gpt-6-luna low",
+  "cases": [
+    {
+      "name": "conversations [1/3]",
+      "inputs": "How many conversations are there?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM RAW_CONVERSATIONS"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "There are **958,829 conversations**.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversations\\nFROM MESSAGES\"}",
+            "result": "[{\"conversations\": 958829}]"
+          }
+        ],
+        "input_tokens": 1211,
+        "output_tokens": 44
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1211,
+        "output_tokens": 44
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(DISTINCT conversation_id) AS conversations\nFROM MESSAGES",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested conversation count, and 958,829 is supported by the SQL result. It is concise and includes no unnecessary examples or padding.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.8159849159419537,
+      "total_duration": 3.0937278270721436,
+      "source_case_name": "conversations",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "conversations [2/3]",
+      "inputs": "How many conversations are there?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM RAW_CONVERSATIONS"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "There are **958,829 conversations**.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversation_count\\nFROM MESSAGES;\" }",
+            "result": "[{\"conversation_count\": 958829}]"
+          }
+        ],
+        "input_tokens": 1213,
+        "output_tokens": 46
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1213,
+        "output_tokens": 46
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(DISTINCT conversation_id) AS conversation_count\nFROM MESSAGES;",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly states the conversation count, and 958,829 is supported by the SQL tool result. It is concise and includes no uncited examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.7235957909142599,
+      "total_duration": 3.0932300090789795,
+      "source_case_name": "conversations",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "conversations [3/3]",
+      "inputs": "How many conversations are there?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM RAW_CONVERSATIONS"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "There are **958,829 conversations**.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversations\\nFROM MESSAGES\"}",
+            "result": "[{\"conversations\": 958829}]"
+          }
+        ],
+        "input_tokens": 1211,
+        "output_tokens": 44
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1211,
+        "output_tokens": 44
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(DISTINCT conversation_id) AS conversations\nFROM MESSAGES",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, 958,829, which matches the SQL tool result, and is concise. No examples are included, so the citation requirement for examples does not apply.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.9433104579802603,
+      "total_duration": 3.505300998687744,
+      "source_case_name": "conversations",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "more_than_4_messages [1/3]",
+      "inputs": "How many conversations have more than 4 messages?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) > 4)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "11,081 conversations have more than 4 messages.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_more_than_4_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING count(*) > 4\\n)\"}",
+            "result": "[{\"conversations_more_than_4_messages\": 11081}]"
+          }
+        ],
+        "input_tokens": 1250,
+        "output_tokens": 72
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1250,
+        "output_tokens": 72
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(*) AS conversations_more_than_4_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING count(*) > 4\n)",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, and 11,081 is supported by the SQL result in the steps. It is concise and includes no unnecessary examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.832120625069365,
+      "total_duration": 3.160825729370117,
+      "source_case_name": "more_than_4_messages",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "more_than_4_messages [2/3]",
+      "inputs": "How many conversations have more than 4 messages?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) > 4)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "11,081 conversations have more than 4 messages.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_more_than_4_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING count(*) > 4\\n)\"}",
+            "result": "[{\"conversations_more_than_4_messages\": 11081}]"
+          }
+        ],
+        "input_tokens": 1250,
+        "output_tokens": 72
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1250,
+        "output_tokens": 72
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(*) AS conversations_more_than_4_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING count(*) > 4\n)",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer gives the requested count, 11,081, which matches the SQL tool result, and is concise. It provides no examples requiring conversation IDs.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.644911790965125,
+      "total_duration": 4.101346015930176,
+      "source_case_name": "more_than_4_messages",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "more_than_4_messages [3/3]",
+      "inputs": "How many conversations have more than 4 messages?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) > 4)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "11,081 conversations have more than 4 messages.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_over_4_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING count(*) > 4\\n)\"}",
+            "result": "[{\"conversations_over_4_messages\": 11081}]"
+          }
+        ],
+        "input_tokens": 1248,
+        "output_tokens": 71
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1248,
+        "output_tokens": 71
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(*) AS conversations_over_4_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING count(*) > 4\n)",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, 11,081, which matches the SQL tool result; it is concise and includes no unsupported examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.8733756659785286,
+      "total_duration": 3.125559091567993,
+      "source_case_name": "more_than_4_messages",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "human_messages [1/3]",
+      "inputs": "How many human messages are there?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM MESSAGES WHERE role = 'human'"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "There are **1,011,846 human messages**.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS human_messages\\nFROM MESSAGES\\nWHERE role = 'human'\"}",
+            "result": "[{\"human_messages\": 1011846}]"
+          }
+        ],
+        "input_tokens": 1217,
+        "output_tokens": 50
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1217,
+        "output_tokens": 50
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(*) AS human_messages\nFROM MESSAGES\nWHERE role = 'human'",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, and 1,011,846 is supported by the SQL tool result. It is concise and includes no uncited examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 3.040179416886531,
+      "total_duration": 4.114036798477173,
+      "source_case_name": "human_messages",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "human_messages [2/3]",
+      "inputs": "How many human messages are there?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM MESSAGES WHERE role = 'human'"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "There are **1,011,846 human messages**.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS human_messages\\nFROM MESSAGES\\nWHERE role = 'human'\"}",
+            "result": "[{\"human_messages\": 1011846}]"
+          }
+        ],
+        "input_tokens": 1217,
+        "output_tokens": 50
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1217,
+        "output_tokens": 50
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(*) AS human_messages\nFROM MESSAGES\nWHERE role = 'human'",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer gives the requested human-message count, and the number matches the SQL tool result. It is concise and includes no unnecessary examples or details.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.6200851250905544,
+      "total_duration": 2.945070743560791,
+      "source_case_name": "human_messages",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "human_messages [3/3]",
+      "inputs": "How many human messages are there?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM MESSAGES WHERE role = 'human'"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "There are **1,011,846 human messages**.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS human_messages\\nFROM MESSAGES\\nWHERE role = 'human'\"}",
+            "result": "[{\"human_messages\": 1011846}]"
+          }
+        ],
+        "input_tokens": 1217,
+        "output_tokens": 50
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1217,
+        "output_tokens": 50
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(*) AS human_messages\nFROM MESSAGES\nWHERE role = 'human'",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, and 1,011,846 is supported by the SQL tool result. It is concise and includes no unnecessary examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.6550984580535442,
+      "total_duration": 2.7118618488311768,
+      "source_case_name": "human_messages",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "average_answer_length [1/3]",
+      "inputs": "What is the average answer length in characters?",
+      "metadata": {
+        "reference": "SELECT avg(length(answer)) FROM QA_PAIRS"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "The average answer length is **1,073.97 characters** across QA pairs.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT\\n  round(avg(length(answer)), 2) AS average_answer_length_characters\\nFROM QA_PAIRS\"}",
+            "result": "[{\"average_answer_length_characters\": 1073.97}]"
+          }
+        ],
+        "input_tokens": 1230,
+        "output_tokens": 60
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1230,
+        "output_tokens": 60
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT\n  round(avg(length(answer)), 2) AS average_answer_length_characters\nFROM QA_PAIRS",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer gives the average answer length, 1,073.97 characters, matching the tool result, and is concise. No examples were needed.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.853550124913454,
+      "total_duration": 3.20048189163208,
+      "source_case_name": "average_answer_length",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "average_answer_length [2/3]",
+      "inputs": "What is the average answer length in characters?",
+      "metadata": {
+        "reference": "SELECT avg(length(answer)) FROM QA_PAIRS"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "The average answer length is **1,073.97 characters** across QA pairs.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT round(avg(length(answer)), 2) AS average_answer_length_chars\\nFROM QA_PAIRS\"}",
+            "result": "[{\"average_answer_length_chars\": 1073.97}]"
+          }
+        ],
+        "input_tokens": 1226,
+        "output_tokens": 57
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1226,
+        "output_tokens": 57
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT round(avg(length(answer)), 2) AS average_answer_length_chars\nFROM QA_PAIRS",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested average, and 1,073.97 is supported by the SQL result. It is concise and includes no unnecessary examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.8226165829692036,
+      "total_duration": 3.2402827739715576,
+      "source_case_name": "average_answer_length",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "average_answer_length [3/3]",
+      "inputs": "What is the average answer length in characters?",
+      "metadata": {
+        "reference": "SELECT avg(length(answer)) FROM QA_PAIRS"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "The average answer length is **1,073.97 characters**, calculated across non-NULL answers in `QA_PAIRS`.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT\\n  round(avg(length(answer)), 2) AS average_answer_length_characters\\nFROM QA_PAIRS\\nWHERE answer IS NOT NULL;\" }",
+            "result": "[{\"average_answer_length_characters\": 1073.97}]"
+          }
+        ],
+        "input_tokens": 1237,
+        "output_tokens": 75
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1237,
+        "output_tokens": 75
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT\n  round(avg(length(answer)), 2) AS average_answer_length_characters\nFROM QA_PAIRS\nWHERE answer IS NOT NULL;",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the average answer length, and the stated value comes from the SQL tool result. It is concise and includes no unrequested examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.0223488330375403,
+      "total_duration": 3.364381790161133,
+      "source_case_name": "average_answer_length",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "non_empty_system_prompt [1/3]",
+      "inputs": "How many conversations have a non-empty system prompt?",
+      "metadata": {
+        "reference": "SELECT count(DISTINCT conversation_id) FROM MESSAGES WHERE role = 'system' AND text <> ''"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "309,170 conversations have a non-empty system prompt.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversations_with_nonempty_system\\nFROM QA_PAIRS\\nWHERE system IS NOT NULL\\n  AND length(system) > 0\"}",
+            "result": "[{\"conversations_with_nonempty_system\": 309170}]"
+          }
+        ],
+        "input_tokens": 1243,
+        "output_tokens": 66
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1243,
+        "output_tokens": 66
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(DISTINCT conversation_id) AS conversations_with_nonempty_system\nFROM QA_PAIRS\nWHERE system IS NOT NULL\n  AND length(system) > 0",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the count requested, and 309,170 is supported by the SQL tool result. It is concise and includes no unnecessary examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.993534249952063,
+      "total_duration": 3.2916338443756104,
+      "source_case_name": "non_empty_system_prompt",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "non_empty_system_prompt [2/3]",
+      "inputs": "How many conversations have a non-empty system prompt?",
+      "metadata": {
+        "reference": "SELECT count(DISTINCT conversation_id) FROM MESSAGES WHERE role = 'system' AND text <> ''"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "309,170 conversations have a non-empty system prompt.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversations_with_nonempty_system\\nFROM QA_PAIRS\\nWHERE system IS NOT NULL\\nAND system <> ''\"}",
+            "result": "[{\"conversations_with_nonempty_system\": 309170}]"
+          }
+        ],
+        "input_tokens": 1239,
+        "output_tokens": 62
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1239,
+        "output_tokens": 62
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(DISTINCT conversation_id) AS conversations_with_nonempty_system\nFROM QA_PAIRS\nWHERE system IS NOT NULL\nAND system <> ''",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, and 309,170 matches the SQL tool result. It is concise and includes no unasked-for examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.100969291990623,
+      "total_duration": 3.3853559494018555,
+      "source_case_name": "non_empty_system_prompt",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "non_empty_system_prompt [3/3]",
+      "inputs": "How many conversations have a non-empty system prompt?",
+      "metadata": {
+        "reference": "SELECT count(DISTINCT conversation_id) FROM MESSAGES WHERE role = 'system' AND text <> ''"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "309,170 conversations have a non-empty system prompt.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversations_with_nonempty_system\\nFROM QA_PAIRS\\nWHERE system IS NOT NULL AND trim(system) <> '';\" }",
+            "result": "[{\"conversations_with_nonempty_system\": 309170}]"
+          }
+        ],
+        "input_tokens": 1240,
+        "output_tokens": 64
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1240,
+        "output_tokens": 64
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(DISTINCT conversation_id) AS conversations_with_nonempty_system\nFROM QA_PAIRS\nWHERE system IS NOT NULL AND trim(system) <> '';",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, 309,170, which matches the tool result, and it includes no unnecessary details or unsupported examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.817030958016403,
+      "total_duration": 2.9990856647491455,
+      "source_case_name": "non_empty_system_prompt",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "longest_conversation [1/3]",
+      "inputs": "What is the largest number of messages in a single conversation?",
+      "metadata": {
+        "reference": "SELECT max(n) FROM (SELECT count(*) AS n FROM MESSAGES GROUP BY conversation_id)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "The largest conversation contains **59 messages**.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT max(message_count) AS largest_number_of_messages\\nFROM (\\n  SELECT conversation_id, count(*) AS message_count\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n)\"}",
+            "result": "[{\"largest_number_of_messages\": 59}]"
+          }
+        ],
+        "input_tokens": 1247,
+        "output_tokens": 67
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1247,
+        "output_tokens": 67
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT max(message_count) AS largest_number_of_messages\nFROM (\n  SELECT conversation_id, count(*) AS message_count\n  FROM MESSAGES\n  GROUP BY conversation_id\n)",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested maximum, 59, and that value is supported by the SQL result. It is concise and includes no unnecessary examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.75593874999322,
+      "total_duration": 2.7671759128570557,
+      "source_case_name": "longest_conversation",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "longest_conversation [2/3]",
+      "inputs": "What is the largest number of messages in a single conversation?",
+      "metadata": {
+        "reference": "SELECT max(n) FROM (SELECT count(*) AS n FROM MESSAGES GROUP BY conversation_id)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "The largest conversation contains **59 messages**.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT MAX(message_count) AS largest_message_count\\nFROM (\\n  SELECT conversation_id, COUNT(*) AS message_count\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n)\"}",
+            "result": "[{\"largest_message_count\": 59}]"
+          }
+        ],
+        "input_tokens": 1245,
+        "output_tokens": 66
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1245,
+        "output_tokens": 66
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT MAX(message_count) AS largest_message_count\nFROM (\n  SELECT conversation_id, COUNT(*) AS message_count\n  FROM MESSAGES\n  GROUP BY conversation_id\n)",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly states the largest conversation has 59 messages, supported by the SQL result, and is concise. No example requiring an identifier is provided.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.8806614589411765,
+      "total_duration": 2.8711700439453125,
+      "source_case_name": "longest_conversation",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "longest_conversation [3/3]",
+      "inputs": "What is the largest number of messages in a single conversation?",
+      "metadata": {
+        "reference": "SELECT max(n) FROM (SELECT count(*) AS n FROM MESSAGES GROUP BY conversation_id)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "The largest conversation contains **59 messages**.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT max(message_count) AS largest_message_count\\nFROM (\\n  SELECT conversation_id, count(*) AS message_count\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n)\"}",
+            "result": "[{\"largest_message_count\": 59}]"
+          }
+        ],
+        "input_tokens": 1245,
+        "output_tokens": 66
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1245,
+        "output_tokens": 66
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT max(message_count) AS largest_message_count\nFROM (\n  SELECT conversation_id, count(*) AS message_count\n  FROM MESSAGES\n  GROUP BY conversation_id\n)",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the largest message count, 59, which matches the SQL tool result. It is concise and includes no uncited examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.0922996250446886,
+      "total_duration": 4.327085733413696,
+      "source_case_name": "longest_conversation",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "long_answers [1/3]",
+      "inputs": "How many QA pairs have an answer longer than 2000 characters?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM QA_PAIRS WHERE length(answer) > 2000"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "151,711 QA pairs have answers longer than 2,000 characters.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS qa_pairs_over_2000\\nFROM QA_PAIRS\\nWHERE length(answer) > 2000\"}",
+            "result": "[{\"qa_pairs_over_2000\": 151711}]"
+          }
+        ],
+        "input_tokens": 1241,
+        "output_tokens": 60
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1241,
+        "output_tokens": 60
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(*) AS qa_pairs_over_2000\nFROM QA_PAIRS\nWHERE length(answer) > 2000",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, and 151,711 is supported by the SQL tool result. It is concise and includes no unnecessary examples or details.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.8614946249872446,
+      "total_duration": 3.8933169841766357,
+      "source_case_name": "long_answers",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "long_answers [2/3]",
+      "inputs": "How many QA pairs have an answer longer than 2000 characters?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM QA_PAIRS WHERE length(answer) > 2000"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "151,711 QA pairs have answers longer than 2,000 characters.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS qa_pairs_answer_over_2000\\nFROM QA_PAIRS\\nWHERE length(answer) > 2000\"}",
+            "result": "[{\"qa_pairs_answer_over_2000\": 151711}]"
+          }
+        ],
+        "input_tokens": 1243,
+        "output_tokens": 61
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1243,
+        "output_tokens": 61
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(*) AS qa_pairs_answer_over_2000\nFROM QA_PAIRS\nWHERE length(answer) > 2000",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, and 151,711 matches the SQL result shown in the steps. It is concise and includes no unnecessary examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.354408000013791,
+      "total_duration": 3.7266688346862793,
+      "source_case_name": "long_answers",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "long_answers [3/3]",
+      "inputs": "How many QA pairs have an answer longer than 2000 characters?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM QA_PAIRS WHERE length(answer) > 2000"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "151,711 QA pairs have answers longer than 2,000 characters.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS qa_pairs\\nFROM QA_PAIRS\\nWHERE length(answer) > 2000\"}",
+            "result": "[{\"qa_pairs\": 151711}]"
+          }
+        ],
+        "input_tokens": 1233,
+        "output_tokens": 56
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1233,
+        "output_tokens": 56
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(*) AS qa_pairs\nFROM QA_PAIRS\nWHERE length(answer) > 2000",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, 151,711, which matches the SQL tool result, and is concise.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.8215224159648642,
+      "total_duration": 4.177618026733398,
+      "source_case_name": "long_answers",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "exactly_2_messages [1/3]",
+      "inputs": "How many conversations have exactly 2 messages?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) = 2)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "235,345 conversations have exactly 2 messages.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_exactly_2_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING count(*) = 2\\n)\"}",
+            "result": "[{\"conversations_exactly_2_messages\": 235345}]"
+          }
+        ],
+        "input_tokens": 1248,
+        "output_tokens": 71
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1248,
+        "output_tokens": 71
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(*) AS conversations_exactly_2_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING count(*) = 2\n)",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the count returned by the SQL tool, with no extraneous detail. No examples are included, so the citation requirement for examples does not apply.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.6670967920217663,
+      "total_duration": 3.3560798168182373,
+      "source_case_name": "exactly_2_messages",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "exactly_2_messages [2/3]",
+      "inputs": "How many conversations have exactly 2 messages?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) = 2)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "235,345 conversations have exactly 2 messages.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT COUNT(*) AS conversations_exactly_2_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING COUNT(*) = 2\\n)\"}",
+            "result": "[{\"conversations_exactly_2_messages\": 235345}]"
+          }
+        ],
+        "input_tokens": 1248,
+        "output_tokens": 71
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1248,
+        "output_tokens": 71
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT COUNT(*) AS conversations_exactly_2_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING COUNT(*) = 2\n)",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, 235,345, which matches the SQL tool result, and is concise. No examples are provided, so the citation requirement for examples does not apply.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.9074440828990191,
+      "total_duration": 2.814525842666626,
+      "source_case_name": "exactly_2_messages",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "exactly_2_messages [3/3]",
+      "inputs": "How many conversations have exactly 2 messages?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) = 2)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "235,345 conversations have exactly 2 messages.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT COUNT(*) AS conversations_exactly_2_messages\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  GROUP BY conversation_id\\n  HAVING COUNT(*) = 2\\n)\"}",
+            "result": "[{\"conversations_exactly_2_messages\": 235345}]"
+          }
+        ],
+        "input_tokens": 1248,
+        "output_tokens": 71
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1248,
+        "output_tokens": 71
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT COUNT(*) AS conversations_exactly_2_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING COUNT(*) = 2\n)",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, and 235,345 is supported by the SQL tool result. It is concise and includes no unnecessary examples or details.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.7259302500169724,
+      "total_duration": 3.2394659519195557,
+      "source_case_name": "exactly_2_messages",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "python_questions [1/3]",
+      "inputs": "How many questions mention python, ignoring case?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM QA_PAIRS WHERE question ILIKE '%python%'"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "36,671 questions mention “python,” ignoring case.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT\\n  COUNT(*) AS question_count\\nFROM QA_PAIRS\\nWHERE lower(question) LIKE '%python%'\"}",
+            "result": "[{\"question_count\": 36671}]"
+          }
+        ],
+        "input_tokens": 1225,
+        "output_tokens": 54
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1225,
+        "output_tokens": 54
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT\n  COUNT(*) AS question_count\nFROM QA_PAIRS\nWHERE lower(question) LIKE '%python%'",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer gives the count requested, and 36,671 matches the tool result. It is concise and includes no unnecessary examples or padding.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.008152332971804,
+      "total_duration": 4.542651891708374,
+      "source_case_name": "python_questions",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "python_questions [2/3]",
+      "inputs": "How many questions mention python, ignoring case?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM QA_PAIRS WHERE question ILIKE '%python%'"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "36,671 questions mention “python,” ignoring case.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS question_count\\nFROM QA_PAIRS\\nWHERE contains(lower(question), 'python')\"}",
+            "result": "[{\"question_count\": 36671}]"
+          }
+        ],
+        "input_tokens": 1223,
+        "output_tokens": 52
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1223,
+        "output_tokens": 52
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(*) AS question_count\nFROM QA_PAIRS\nWHERE contains(lower(question), 'python')",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the count, 36,671, which matches the tool result for a case-insensitive search; it adds no unrequested details.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.2327719170134515,
+      "total_duration": 4.100208044052124,
+      "source_case_name": "python_questions",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "python_questions [3/3]",
+      "inputs": "How many questions mention python, ignoring case?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM QA_PAIRS WHERE question ILIKE '%python%'"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "36,671 questions mention “python,” ignoring case.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS question_count\\nFROM QA_PAIRS\\nWHERE question ILIKE '%python%'\"}",
+            "result": "[{\"question_count\": 36671}]"
+          }
+        ],
+        "input_tokens": 1222,
+        "output_tokens": 51
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1222,
+        "output_tokens": 51
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(*) AS question_count\nFROM QA_PAIRS\nWHERE question ILIKE '%python%'",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the case-insensitive count, 36,671, which is supported by the SQL result. It is concise and includes no unsupported examples or extraneous details.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.0632746249902993,
+      "total_duration": 6.411740064620972,
+      "source_case_name": "python_questions",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "distinct_system_prompts [1/3]",
+      "inputs": "How many distinct system prompts are there?",
+      "metadata": {
+        "reference": "SELECT count(DISTINCT text) FROM MESSAGES WHERE role = 'system'"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "There are **6,992 distinct system prompts** in the dataset. This count treats `NULL` as excluded and the empty prompt (`''`) as a distinct value.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT COUNT(DISTINCT system) AS distinct_system_prompts\\nFROM QA_PAIRS;\" }",
+            "result": "[{\"distinct_system_prompts\": 6992}]"
+          }
+        ],
+        "input_tokens": 1221,
+        "output_tokens": 73
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1221,
+        "output_tokens": 73
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT COUNT(DISTINCT system) AS distinct_system_prompts\nFROM QA_PAIRS;",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": false,
+          "reason": "The count of 6,992 is supported by the tool result and answers the question, but the added claim about the empty prompt being counted as a distinct value is not shown in the tool results and is unnecessary.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.9774019169854,
+      "total_duration": 9.677803039550781,
+      "source_case_name": "distinct_system_prompts",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "distinct_system_prompts [2/3]",
+      "inputs": "How many distinct system prompts are there?",
+      "metadata": {
+        "reference": "SELECT count(DISTINCT text) FROM MESSAGES WHERE role = 'system'"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "There are **6,992 distinct system prompts** in `QA_PAIRS`, counting the empty string as a prompt and excluding `NULL`.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT\\n  COUNT(DISTINCT system) AS distinct_system_prompts\\nFROM QA_PAIRS\"}",
+            "result": "[{\"distinct_system_prompts\": 6992}]"
+          }
+        ],
+        "input_tokens": 1222,
+        "output_tokens": 68
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1222,
+        "output_tokens": 68
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT\n  COUNT(DISTINCT system) AS distinct_system_prompts\nFROM QA_PAIRS",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer gives the count returned by the SQL step and addresses the question concisely. It adds an uncited empty-string/NULL qualification, but these are not examples of prompts, and no examples requiring pair IDs are provided.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.5134293340379372,
+      "total_duration": 7.593682050704956,
+      "source_case_name": "distinct_system_prompts",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "distinct_system_prompts [3/3]",
+      "inputs": "How many distinct system prompts are there?",
+      "metadata": {
+        "reference": "SELECT count(DISTINCT text) FROM MESSAGES WHERE role = 'system'"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "There are **6,992 distinct system prompts** in `QA_PAIRS` (counting `NULL` as no prompt, not as a distinct value).",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT\\n  COUNT(DISTINCT system) AS distinct_system_prompts\\nFROM QA_PAIRS\"}",
+            "result": "[{\"distinct_system_prompts\": 6992}]"
+          }
+        ],
+        "input_tokens": 1222,
+        "output_tokens": 72
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1222,
+        "output_tokens": 72
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT\n  COUNT(DISTINCT system) AS distinct_system_prompts\nFROM QA_PAIRS",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the distinct count, and 6,992 is supported by the SQL result; it is concise and includes no uncited examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.1806338330497965,
+      "total_duration": 3.789867877960205,
+      "source_case_name": "distinct_system_prompts",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "multi_question_conversations [1/3]",
+      "inputs": "How many conversations have more than one human question?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM QA_PAIRS GROUP BY 1 HAVING count(*) > 1)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "13,610 conversations have more than one human question.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT COUNT(*) AS conversations_with_multiple_human_questions\\nFROM (\\n  SELECT conversation_id\\n  FROM QA_PAIRS\\n  GROUP BY conversation_id\\n  HAVING COUNT(*) > 1\\n)\"}",
+            "result": "[{\"conversations_with_multiple_human_questions\": 13610}]"
+          }
+        ],
+        "input_tokens": 1251,
+        "output_tokens": 73
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1251,
+        "output_tokens": 73
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT COUNT(*) AS conversations_with_multiple_human_questions\nFROM (\n  SELECT conversation_id\n  FROM QA_PAIRS\n  GROUP BY conversation_id\n  HAVING COUNT(*) > 1\n)",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, 13,610, which matches the SQL tool result; it is concise and includes no unsupported examples.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.8635298749431968,
+      "total_duration": 5.015357971191406,
+      "source_case_name": "multi_question_conversations",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "multi_question_conversations [2/3]",
+      "inputs": "How many conversations have more than one human question?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM QA_PAIRS GROUP BY 1 HAVING count(*) > 1)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "13,610 conversations have more than one human question.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations\\nFROM (\\n  SELECT conversation_id\\n  FROM QA_PAIRS\\n  GROUP BY conversation_id\\n  HAVING count(*) > 1\\n)\"}",
+            "result": "[{\"conversations\": 13610}]"
+          }
+        ],
+        "input_tokens": 1241,
+        "output_tokens": 68
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1241,
+        "output_tokens": 68
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(*) AS conversations\nFROM (\n  SELECT conversation_id\n  FROM QA_PAIRS\n  GROUP BY conversation_id\n  HAVING count(*) > 1\n)",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, 13,610, matching the tool result, and adds no unnecessary material. It provides no examples that would need conversation IDs or pair IDs.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.9997845840407535,
+      "total_duration": 8.27235198020935,
+      "source_case_name": "multi_question_conversations",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "multi_question_conversations [3/3]",
+      "inputs": "How many conversations have more than one human question?",
+      "metadata": {
+        "reference": "SELECT count(*) FROM (SELECT conversation_id FROM QA_PAIRS GROUP BY 1 HAVING count(*) > 1)"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "13,610 conversations have more than one human question.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_with_multiple_human_questions\\nFROM (\\n  SELECT conversation_id\\n  FROM QA_PAIRS\\n  GROUP BY conversation_id\\n  HAVING count(*) > 1\\n)\"}",
+            "result": "[{\"conversations_with_multiple_human_questions\": 13610}]"
+          }
+        ],
+        "input_tokens": 1251,
+        "output_tokens": 73
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1251,
+        "output_tokens": 73
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT count(*) AS conversations_with_multiple_human_questions\nFROM (\n  SELECT conversation_id\n  FROM QA_PAIRS\n  GROUP BY conversation_id\n  HAVING count(*) > 1\n)",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the requested count, 13,610, which matches the tool result, and is concise.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.9479962500045076,
+      "total_duration": 8.915016174316406,
+      "source_case_name": "multi_question_conversations",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "shortest_question [1/3]",
+      "inputs": "What is the shortest non-empty question length in characters?",
+      "metadata": {
+        "reference": "SELECT min(length(question)) FROM QA_PAIRS WHERE question <> ''"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "The shortest non-empty question is **1 character** long.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT min(length(question)) AS shortest_nonempty_question_length\\nFROM QA_PAIRS\\nWHERE question <> ''\"}",
+            "result": "[{\"shortest_nonempty_question_length\": 1}]"
+          }
+        ],
+        "input_tokens": 1231,
+        "output_tokens": 54
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1231,
+        "output_tokens": 54
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT min(length(question)) AS shortest_nonempty_question_length\nFROM QA_PAIRS\nWHERE question <> ''",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the shortest non-empty question length, and the value 1 is supported by the tool result. It is concise and includes no examples requiring IDs.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.0654402090003714,
+      "total_duration": 3.173698902130127,
+      "source_case_name": "shortest_question",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "shortest_question [2/3]",
+      "inputs": "What is the shortest non-empty question length in characters?",
+      "metadata": {
+        "reference": "SELECT min(length(question)) FROM QA_PAIRS WHERE question <> ''"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "The shortest non-empty question is **1 character** long.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT min(length(question)) AS shortest_nonempty_question_length\\nFROM QA_PAIRS\\nWHERE question <> '' AND question IS NOT NULL\"}",
+            "result": "[{\"shortest_nonempty_question_length\": 1}]"
+          }
+        ],
+        "input_tokens": 1236,
+        "output_tokens": 59
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1236,
+        "output_tokens": 59
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT min(length(question)) AS shortest_nonempty_question_length\nFROM QA_PAIRS\nWHERE question <> '' AND question IS NOT NULL",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer directly gives the shortest non-empty question length, and the value 1 is supported by the SQL result. It is concise and does not include unnecessary examples or claims.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.0523142910096794,
+      "total_duration": 3.1285598278045654,
+      "source_case_name": "shortest_question",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "shortest_question [3/3]",
+      "inputs": "What is the shortest non-empty question length in characters?",
+      "metadata": {
+        "reference": "SELECT min(length(question)) FROM QA_PAIRS WHERE question <> ''"
+      },
+      "expected_output": null,
+      "output": {
+        "answer": "The shortest non-empty question is **1 character** long.",
+        "steps": [
+          {
+            "name": "run_sql",
+            "arguments": "{\"sql\":\"SELECT min(length(question)) AS shortest_nonempty_question_length\\nFROM QA_PAIRS\\nWHERE question <> ''\\n  AND question IS NOT NULL\"}",
+            "result": "[{\"shortest_nonempty_question_length\": 1}]"
+          }
+        ],
+        "input_tokens": 1239,
+        "output_tokens": 62
+      },
+      "metrics": {
+        "tool_calls": 1,
+        "input_tokens": 1239,
+        "output_tokens": 62
+      },
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "SameRows": {
+          "name": "SameRows",
+          "value": true,
+          "reason": "SELECT min(length(question)) AS shortest_nonempty_question_length\nFROM QA_PAIRS\nWHERE question <> ''\n  AND question IS NOT NULL",
+          "source": {
+            "name": "SameRows",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "CitedIdsExist": {
+          "name": "CitedIdsExist",
+          "value": true,
+          "reason": "no ids cited",
+          "source": {
+            "name": "CitedIdsExist",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "WithinToolLimit": {
+          "name": "WithinToolLimit",
+          "value": true,
+          "reason": "1 tool calls",
+          "source": {
+            "name": "WithinToolLimit",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "LLMJudge": {
+          "name": "LLMJudge",
+          "value": true,
+          "reason": "The answer gives the shortest non-empty question length as 1 character, matching the tool result, and is concise. It includes no examples requiring pair or conversation IDs.",
+          "source": {
+            "name": "LLMJudge",
+            "arguments": {
+              "rubric": "The output is an agent's run: its tool calls with their results (steps), then its answer.\nPass only if all of these hold:\n- The answer addresses every part of the question.\n- Every number and example in the answer comes from the tool results in the steps.\n- Examples fit the question and are cited by pair_id or conversation_id.\n- The answer is short and doesn't pad with things the question didn't ask for.\n",
+              "model": "openai-responses:gpt-6-luna",
+              "include_input": true
+            }
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.720071415998973,
+      "total_duration": 6.30864405632019,
+      "source_case_name": "shortest_question",
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    }
+  ],
+  "failures": [],
+  "analyses": [],
+  "report_evaluator_failures": [],
+  "experiment_metadata": {
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "judge": true,
+    "repeat": 3
+  },
+  "trace_id": null,
+  "span_id": null,
+  "dataset_name": "sql"
+}

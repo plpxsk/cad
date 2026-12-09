@@ -17,7 +17,7 @@ source .venv/bin/activate
 make data                   # data/raw/*.parquet -> data/hermes3.duckdb (about a minute)
 make report                 # data/hermes3.duckdb -> docs/reports/data.md
 make test                   # data and tool tests; no network or API key needed
-make eval                   # agent accuracy, tokens and latency against the saved baseline
+make eval                   # agent and search accuracy, tokens and latency against the saved baselines
 ```
 
 `make data` expects the dataset's Parquet files in `data/raw/default/train/`.
@@ -63,22 +63,32 @@ It prints each tool call and a preview of its result, then the answer.
 
 ## Evals
 
-`make eval` runs the agent on the cases in `evals/cases/sql.yaml` with [pydantic-evals](https://ai.pydantic.dev/evals/) and prints a table compared with the saved baseline, `evals/baselines/sql.json`. It needs `OPENAI_API_KEY` and the full database, and takes about 10 seconds.
+Evals use [pydantic-evals](https://ai.pydantic.dev/evals/) and compare each run with a saved baseline in `evals/baselines/`. They need `OPENAI_API_KEY` and the full database.
 
 ```bash
-python -m evals.run                          # quick summary against the baseline
-python -m evals.run --model gpt-x --effort medium
-python -m evals.run --repeat 3 --details     # variance, and why each check passed or failed
+make eval                                    # quick: every suite once, about 30 s
+make eval-full                               # 3 runs per case, LLM judge, reasons; about 2 min
+python -m evals.run sql --model gpt-x --effort medium
 python -m evals.run --save                   # keep this run as the new baseline
 ```
 
-Each case checks that:
+| Suite | Cases | Runs | Scored by |
+|---|---|---|---|
+| `sql` | 12 counting questions | the agent | exact checks |
+| `hard` | 9 questions needing two-level SQL, examples, or finding then measuring | the agent | exact checks |
+| `search` | 9 queries, 4 of them paraphrases that share no words with the matches | the `search` tool alone | precision of the 8 hits and reciprocal rank of the first good one |
 
-- `SameRows`: the agent's last successful SQL returns the reference query's rows. Extra columns and row order don't matter, and numbers may differ by 0.1%.
+Agent checks:
+
+- `SameRows`: one of the agent's successful queries returns the reference query's rows. Extra columns and row order don't matter, and numbers may differ by 0.1%.
+- `ExampleCited`: the answer cites a conversation that fits the question, when the case asks for an example.
 - `CitedIdsExist`: every pair or conversation id in the answer exists.
 - `WithinToolLimit`: it made at most `MAX_TOOL_CALLS` tool calls.
+- `LLMJudge`, with `--full` only: the answer covers the question, stays on the tool results and cites its examples. The judge model is fixed in `evals/run.py`, so changing the agent's model doesn't change the grader.
 
-It also records tool calls, tool errors, input and output tokens, and time per case. To add a suite, add `evals/cases/<name>.yaml` and run `python -m evals.run <name>`.
+The agent suites also record tool calls, tool errors, tokens and time per case. Full runs keep their own baselines (`*.full.json`), since repeats and the judge change the table.
+
+To add a case, add it to a file in `evals/cases/`, then save new baselines.
 
 ## Layout
 
@@ -94,7 +104,7 @@ cad/agent.py              prompt, model settings and tool-calling loop
 cad/tools.py              run_sql, search, describe_schema and their limits
 cad/db.py                 the read-only database connection
 cad/display.py            terminal output: tool steps, result tables, answer
-evals/cases/              eval questions with reference queries
+evals/cases/              eval suites: questions, reference queries, relevance conditions
 evals/baselines/          the last saved eval report for each suite
 evals/grade.py            the checks each eval case runs
 evals/run.py              runs a suite and compares it with its baseline

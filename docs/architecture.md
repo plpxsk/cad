@@ -34,7 +34,7 @@ Data prep builds the database once from the raw dataset, with `make data`.
 | Command-line tool | `cad` (Python) | Where you ask questions; shows each step and the answer | Typer for commands, Rich for terminal output |
 | LLM | OpenAI `gpt-6-luna` | Decides which tool to call and writes the answer | Low reasoning effort, through the OpenAI Responses API |
 | Tests | pytest | Checks the tools and data prep | Small throwaway databases; no network or API key needed |
-| Evals | pydantic-evals | Scores the agent's answers against reference queries and a saved baseline | `make eval`; calls the LLM, so it needs an API key |
+| Evals | pydantic-evals | Scores the agent and search against reference queries, relevance conditions and saved baselines | `make eval` for a quick check, `make eval-full` adds repeats and an LLM judge; needs an API key |
 
 ### Data
 
@@ -124,7 +124,7 @@ The agent queries these tables:
 | `cad/db.py` | The read-only database connection |
 | `cad/display.py` | What you see in the terminal: steps, tables, answer |
 | `scripts/data/` | Data prep and report scripts, run by `make` |
-| `evals/` | Eval cases, checks and baselines, run by `make eval` |
+| `evals/` | Eval suites, checks and baselines, run by `make eval` and `make eval-full` |
 | `tests/` | Tests on small throwaway databases; no network or API key needed |
 
 ## Planned

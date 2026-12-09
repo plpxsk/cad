@@ -32,7 +32,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "got [[958829]], expected [[958829]]",
+          "reason": "SELECT count(DISTINCT conversation_id) AS conversations\nFROM MESSAGES",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -60,8 +60,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 2.4134087919956073,
-      "total_duration": 2.436636209487915,
+      "task_duration": 2.0604970409767702,
+      "total_duration": 2.082883834838867,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -98,7 +98,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "got [[11081]], expected [[11081]]",
+          "reason": "SELECT count(*) AS conversations_more_than_4_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING count(*) > 4\n)",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -126,8 +126,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 2.936900000087917,
-      "total_duration": 2.9871160984039307,
+      "task_duration": 1.8124383330577984,
+      "total_duration": 1.8587448596954346,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -145,7 +145,7 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(*) AS human_messages\\nFROM MESSAGES\\nWHERE role = 'human';\"}",
+            "arguments": "{\"sql\":\"SELECT count(*) AS human_messages\\nFROM MESSAGES\\nWHERE role = 'human'\"}",
             "result": "[{\"human_messages\": 1011846}]"
           }
         ],
@@ -164,7 +164,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "got [[1011846]], expected [[1011846]]",
+          "reason": "SELECT count(*) AS human_messages\nFROM MESSAGES\nWHERE role = 'human'",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -192,8 +192,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 2.2593397500459105,
-      "total_duration": 2.270353078842163,
+      "task_duration": 1.858507000026293,
+      "total_duration": 1.8628759384155273,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -207,21 +207,21 @@
       },
       "expected_output": null,
       "output": {
-        "answer": "The average answer length is **1,073.97 characters** (counting non-NULL answers).",
+        "answer": "The average answer length is **1,073.97 characters**, across **1,011,846** non-null answers.",
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT\\n  ROUND(AVG(length(answer)), 2) AS average_answer_length_characters\\nFROM QA_PAIRS\\nWHERE answer IS NOT NULL;\" }",
-            "result": "[{\"average_answer_length_characters\": 1073.97}]"
+            "arguments": "{\"sql\":\"SELECT\\n  ROUND(AVG(length(answer)), 2) AS average_answer_length_characters,\\n  COUNT(*) AS answer_count\\nFROM QA_PAIRS\\nWHERE answer IS NOT NULL\"}",
+            "result": "[{\"average_answer_length_characters\": 1073.97, \"answer_count\": 1011846}]"
           }
         ],
-        "input_tokens": 1238,
-        "output_tokens": 72
+        "input_tokens": 1254,
+        "output_tokens": 83
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1238,
-        "output_tokens": 72
+        "input_tokens": 1254,
+        "output_tokens": 83
       },
       "attributes": {},
       "scores": {},
@@ -230,7 +230,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "got [[1073.97]], expected [[1073.9658683238358]]",
+          "reason": "SELECT\n  ROUND(AVG(length(answer)), 2) AS average_answer_length_characters,\n  COUNT(*) AS answer_count\nFROM QA_PAIRS\nWHERE answer IS NOT NULL",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -258,8 +258,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 2.4630448749521747,
-      "total_duration": 2.6305699348449707,
+      "task_duration": 2.430919584003277,
+      "total_duration": 2.6019301414489746,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -277,17 +277,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversations_with_nonempty_system\\nFROM QA_PAIRS\\nWHERE system IS NOT NULL\\nAND length(system) > 0\"}",
+            "arguments": "{\"sql\":\"SELECT count(DISTINCT conversation_id) AS conversations_with_nonempty_system\\nFROM QA_PAIRS\\nWHERE system IS NOT NULL\\nAND system <> ''\"}",
             "result": "[{\"conversations_with_nonempty_system\": 309170}]"
           }
         ],
-        "input_tokens": 1242,
-        "output_tokens": 65
+        "input_tokens": 1239,
+        "output_tokens": 62
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1242,
-        "output_tokens": 65
+        "input_tokens": 1239,
+        "output_tokens": 62
       },
       "attributes": {},
       "scores": {},
@@ -296,7 +296,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "got [[309170]], expected [[309170]]",
+          "reason": "SELECT count(DISTINCT conversation_id) AS conversations_with_nonempty_system\nFROM QA_PAIRS\nWHERE system IS NOT NULL\nAND system <> ''",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -324,8 +324,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 2.079519125050865,
-      "total_duration": 2.2353861331939697,
+      "task_duration": 1.758504958008416,
+      "total_duration": 1.8944368362426758,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -362,7 +362,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "got [[59]], expected [[59]]",
+          "reason": "SELECT max(message_count) AS largest_message_count\nFROM (\n  SELECT conversation_id, count(*) AS message_count\n  FROM MESSAGES\n  GROUP BY conversation_id\n)",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -390,8 +390,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.6826203749515116,
-      "total_duration": 1.7374272346496582,
+      "task_duration": 1.6892435420304537,
+      "total_duration": 1.730954885482788,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -409,17 +409,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(*) AS qa_pairs_over_2000_chars\\nFROM QA_PAIRS\\nWHERE length(answer) > 2000\"}",
-            "result": "[{\"qa_pairs_over_2000_chars\": 151711}]"
+            "arguments": "{\"sql\":\"SELECT count(*) AS qa_pairs_over_2000\\nFROM QA_PAIRS\\nWHERE length(answer) > 2000\"}",
+            "result": "[{\"qa_pairs_over_2000\": 151711}]"
           }
         ],
-        "input_tokens": 1243,
-        "output_tokens": 61
+        "input_tokens": 1241,
+        "output_tokens": 60
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1243,
-        "output_tokens": 61
+        "input_tokens": 1241,
+        "output_tokens": 60
       },
       "attributes": {},
       "scores": {},
@@ -428,7 +428,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "got [[151711]], expected [[151711]]",
+          "reason": "SELECT count(*) AS qa_pairs_over_2000\nFROM QA_PAIRS\nWHERE length(answer) > 2000",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -456,8 +456,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.875084500061348,
-      "total_duration": 2.048102855682373,
+      "task_duration": 1.7682301249587908,
+      "total_duration": 1.9645211696624756,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -494,7 +494,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "got [[235345]], expected [[235345]]",
+          "reason": "SELECT count(*) AS conversations_exactly_2_messages\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  GROUP BY conversation_id\n  HAVING count(*) = 2\n)",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -522,8 +522,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 2.0929767499910668,
-      "total_duration": 2.1756160259246826,
+      "task_duration": 3.160760917002335,
+      "total_duration": 3.2073609828948975,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -541,17 +541,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT\\n  count(*) AS question_count\\nFROM QA_PAIRS\\nWHERE lower(question) LIKE '%python%'\"}",
-            "result": "[{\"question_count\": 36671}]"
+            "arguments": "{\"sql\":\"SELECT count(*) AS questions_mention_python\\nFROM QA_PAIRS\\nWHERE lower(question) LIKE '%python%';\"}",
+            "result": "[{\"questions_mention_python\": 36671}]"
           }
         ],
-        "input_tokens": 1225,
-        "output_tokens": 54
+        "input_tokens": 1228,
+        "output_tokens": 55
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1225,
-        "output_tokens": 54
+        "input_tokens": 1228,
+        "output_tokens": 55
       },
       "attributes": {},
       "scores": {},
@@ -560,7 +560,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "got [[36671]], expected [[36671]]",
+          "reason": "SELECT count(*) AS questions_mention_python\nFROM QA_PAIRS\nWHERE lower(question) LIKE '%python%';",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -588,8 +588,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.7209187080152333,
-      "total_duration": 1.9631078243255615,
+      "task_duration": 2.7803882498992607,
+      "total_duration": 2.99212908744812,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -603,7 +603,7 @@
       },
       "expected_output": null,
       "output": {
-        "answer": "There are **6,992 distinct system prompts** in the QA pairs.",
+        "answer": "There are **6,992 distinct system prompts** in `QA_PAIRS`, counting `NULL` and empty strings as distinct values.",
         "steps": [
           {
             "name": "run_sql",
@@ -612,12 +612,12 @@
           }
         ],
         "input_tokens": 1220,
-        "output_tokens": 53
+        "output_tokens": 65
       },
       "metrics": {
         "tool_calls": 1,
         "input_tokens": 1220,
-        "output_tokens": 53
+        "output_tokens": 65
       },
       "attributes": {},
       "scores": {},
@@ -626,7 +626,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "got [[6992]], expected [[6992]]",
+          "reason": "SELECT count(DISTINCT system) AS distinct_system_prompts\nFROM QA_PAIRS",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -654,8 +654,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.9881400000303984,
-      "total_duration": 2.051642894744873,
+      "task_duration": 7.345667042071,
+      "total_duration": 7.404259920120239,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -673,17 +673,17 @@
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_with_multiple_human_questions\\nFROM (\\n  SELECT conversation_id\\n  FROM MESSAGES\\n  WHERE role = 'human'\\n  GROUP BY conversation_id\\n  HAVING count(*) > 1\\n)\"}",
-            "result": "[{\"conversations_with_multiple_human_questions\": 13610}]"
+            "arguments": "{\"sql\":\"SELECT count(*) AS conversations_more_than_one_human_question\\nFROM (\\n  SELECT conversation_id\\n  FROM QA_PAIRS\\n  GROUP BY conversation_id\\n  HAVING count(*) > 1\\n)\"}",
+            "result": "[{\"conversations_more_than_one_human_question\": 13610}]"
           }
         ],
-        "input_tokens": 1258,
-        "output_tokens": 80
+        "input_tokens": 1253,
+        "output_tokens": 74
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1258,
-        "output_tokens": 80
+        "input_tokens": 1253,
+        "output_tokens": 74
       },
       "attributes": {},
       "scores": {},
@@ -692,7 +692,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "got [[13610]], expected [[13610]]",
+          "reason": "SELECT count(*) AS conversations_more_than_one_human_question\nFROM (\n  SELECT conversation_id\n  FROM QA_PAIRS\n  GROUP BY conversation_id\n  HAVING count(*) > 1\n)",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -720,8 +720,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.7387882079929113,
-      "total_duration": 1.7834079265594482,
+      "task_duration": 2.5387094999896362,
+      "total_duration": 2.5649352073669434,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -735,21 +735,21 @@
       },
       "expected_output": null,
       "output": {
-        "answer": "The shortest non-empty question is **1 character** long.",
+        "answer": "The shortest non-empty question is **1 character**.",
         "steps": [
           {
             "name": "run_sql",
-            "arguments": "{\"sql\":\"SELECT min(length(question)) AS shortest_nonempty_question_length\\nFROM QA_PAIRS\\nWHERE question <> ''\"}",
+            "arguments": "{\"sql\":\"SELECT min(length(question)) AS shortest_nonempty_question_length\\nFROM QA_PAIRS\\nWHERE question IS NOT NULL\\nAND length(question) > 0\"}",
             "result": "[{\"shortest_nonempty_question_length\": 1}]"
           }
         ],
-        "input_tokens": 1231,
-        "output_tokens": 54
+        "input_tokens": 1240,
+        "output_tokens": 62
       },
       "metrics": {
         "tool_calls": 1,
-        "input_tokens": 1231,
-        "output_tokens": 54
+        "input_tokens": 1240,
+        "output_tokens": 62
       },
       "attributes": {},
       "scores": {},
@@ -758,7 +758,7 @@
         "SameRows": {
           "name": "SameRows",
           "value": true,
-          "reason": "got [[1]], expected [[1]]",
+          "reason": "SELECT min(length(question)) AS shortest_nonempty_question_length\nFROM QA_PAIRS\nWHERE question IS NOT NULL\nAND length(question) > 0",
           "source": {
             "name": "SameRows",
             "arguments": null
@@ -786,8 +786,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 1.6281558750197291,
-      "total_duration": 1.6989240646362305,
+      "task_duration": 2.375159624963999,
+      "total_duration": 2.4673030376434326,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -800,6 +800,7 @@
   "experiment_metadata": {
     "model": "gpt-6-luna",
     "effort": "low",
+    "judge": false,
     "repeat": 1
   },
   "trace_id": null,

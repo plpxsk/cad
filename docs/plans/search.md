@@ -35,5 +35,5 @@ QA_PAIRS ──> BM25 index (exists) ──┐
 
 ## Check
 
-- Compare BM25, vector and fused results on 20 hand-written queries, including paraphrases and exact-term queries.
+- Compare BM25, vector and fused results with the `search` eval suite (`python -m evals.run search`), which has exact-term and paraphrase queries; grow it towards 20 queries.
 - Keep the fused search only if it is clearly better on those queries.

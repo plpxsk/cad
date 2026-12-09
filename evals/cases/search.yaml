@@ -1,0 +1,40 @@
+# Queries for the search tool alone, without the agent. relevant is a condition on QA_PAIRS that a good hit meets.
+# The paraphrase cases avoid the words the matching pairs use; keyword search should do badly on them and
+# hybrid search (docs/plans/search.md) should do better.
+cases:
+  - name: linked_list
+    inputs: reverse linked list
+    metadata:
+      relevant: question ILIKE '%linked list%' AND question ILIKE '%revers%'
+  - name: capital_of_france
+    inputs: capital of France
+    metadata:
+      relevant: question ILIKE '%capital%' AND question ILIKE '%france%'
+  - name: haiku
+    inputs: haiku autumn
+    metadata:
+      relevant: question ILIKE '%haiku%'
+  - name: sql_join
+    inputs: SQL join tables
+    metadata:
+      relevant: question ILIKE '%join%' AND question ILIKE '%sql%'
+  - name: binary_search_tree
+    inputs: binary search tree insert
+    metadata:
+      relevant: question ILIKE '%binary search tree%'
+  - name: paraphrase_linked_list
+    inputs: flip the order of nodes in a chain
+    metadata:
+      relevant: question ILIKE '%linked list%' AND question ILIKE '%revers%'
+  - name: paraphrase_photosynthesis
+    inputs: how do plants make food from sunlight
+    metadata:
+      relevant: question ILIKE '%photosynthesis%' OR answer ILIKE '%photosynthesis%'
+  - name: paraphrase_pirate
+    inputs: pretend to be a sea captain who loots ships
+    metadata:
+      relevant: system ILIKE '%pirate%' OR question ILIKE '%pirate%'
+  - name: paraphrase_autumn_poem
+    inputs: short verse about trees in fall
+    metadata:
+      relevant: (question ILIKE '%poem%' OR question ILIKE '%haiku%') AND (question ILIKE '%autumn%' OR question ILIKE '%leaves%')

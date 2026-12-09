@@ -1,4 +1,4 @@
-.PHONY: setup data report test eval
+.PHONY: setup data report test eval eval-full
 
 setup:
 	python3 -m venv .venv
@@ -17,3 +17,6 @@ test:
 
 eval:
 	.venv/bin/python -m evals.run
+
+eval-full:
+	.venv/bin/python -m evals.run --full

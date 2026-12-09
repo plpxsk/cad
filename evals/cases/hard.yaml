@@ -1,0 +1,45 @@
+# Questions that take several steps: two-level aggregates, numbers plus examples, or finding then measuring.
+# reference: a query whose rows one of the agent's successful SQL calls must return.
+# example: a query returning the conversation_ids that fit the question; the answer must cite one of them.
+cases:
+  - name: system_prompt_share
+    inputs: What percentage of conversations have a non-empty system prompt? Round to one decimal.
+    metadata:
+      reference: >-
+        SELECT round(100.0 * count(DISTINCT conversation_id) FILTER (WHERE role = 'system' AND text <> '')
+        / count(DISTINCT conversation_id), 1) FROM MESSAGES
+  - name: average_messages
+    inputs: What is the average number of messages per conversation, rounded to two decimals?
+    metadata:
+      reference: SELECT round(avg(n), 2) FROM (SELECT count(*) AS n FROM MESSAGES GROUP BY conversation_id)
+  - name: longest_role
+    inputs: Which role writes the longest messages on average, and what is that average length? Give only the top role.
+    metadata:
+      reference: SELECT role, round(avg(length(text)), 1) FROM MESSAGES GROUP BY role ORDER BY 2 DESC LIMIT 1
+  - name: three_question_conversations
+    inputs: How many conversations have exactly three human questions?
+    metadata:
+      reference: SELECT count(*) FROM (SELECT conversation_id FROM QA_PAIRS GROUP BY 1 HAVING count(*) = 3)
+  - name: recursion_with_example
+    inputs: How many questions mention recursion? Show one example.
+    metadata:
+      reference: SELECT count(*) FROM QA_PAIRS WHERE question ILIKE '%recursion%'
+      example: SELECT conversation_id FROM QA_PAIRS WHERE question ILIKE '%recursion%' OR answer ILIKE '%recursion%'
+  - name: long_conversation_example
+    inputs: How many conversations have more than 10 messages? Show one of them.
+    metadata:
+      reference: SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) > 10)
+      example: SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) > 10
+  - name: python_answer_length
+    inputs: How long are answers to questions that mention Python, on average, in whole characters? Show one example.
+    metadata:
+      reference: SELECT round(avg(length(answer))) FROM QA_PAIRS WHERE question ILIKE '%python%'
+      example: SELECT conversation_id FROM QA_PAIRS WHERE question ILIKE '%python%'
+  - name: linked_list_answer_length
+    inputs: Find a question about reversing a linked list and tell me how long its answer is in characters.
+    metadata:
+      example: SELECT conversation_id FROM QA_PAIRS WHERE question ILIKE '%linked list%' AND question ILIKE '%revers%'
+  - name: pirate_roleplay
+    inputs: Show me a roleplay conversation where the assistant plays a pirate.
+    metadata:
+      example: SELECT conversation_id FROM QA_PAIRS WHERE system ILIKE '%pirate%' OR question ILIKE '%pirate%'
