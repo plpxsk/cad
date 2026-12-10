@@ -8,6 +8,12 @@ Several agents may be working in this checkout at the same time. Only edit the f
 
 Don't revert, reformat, stash or delete files you didn't change, even if they look stray or unfinished. When committing, stage only your own files by path, never `git add -A` or `git add .`.
 
+# Evals
+
+Don't run evals that call the OpenAI API unless the user explicitly confirms that run first: they cost money and take minutes. That covers `make eval`, `make eval-full`, `python -m evals.run` with the `sql` or `hard` suite or no suite, and scripts that call `cad agent` or `agent.answer`. Ask with the exact command.
+
+Free to run without asking: `make test` and `python -m evals.run search`, which use only the local database.
+
 # Code style
 
 Write the code with human readers in mind
