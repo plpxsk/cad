@@ -93,3 +93,12 @@ def test_search_ranking(conn):
 def test_same_rows_evaluator_compares_decimals_with_floats(conn):
     run = agent.Run(steps=[sql_step("SELECT round(100.0 * 1 / 3, 1)")])
     assert grade.SameRows(conn).evaluate(context(run, reference="SELECT 33.3::DOUBLE")).value
+
+
+def test_required_citations_include_every_tie(conn):
+    required = [row[1] for row in PAIRS]
+    run = agent.Run(answer="First 0000-000001.")
+    check = grade.ExampleCited(conn)
+    assert not check.evaluate(context(run, required_ids=required)).value
+    run.answer += " Tied with 0000-000002-000."
+    assert check.evaluate(context(run, required_ids=required)).value

@@ -1,5 +1,6 @@
 # Questions that take several steps: two-level aggregates, numbers plus examples, or finding then measuring.
 # reference: a query whose rows one of the agent's successful SQL calls must return.
+# required_ids: every listed conversation must be cited, including ties.
 # example: a query returning the conversation_ids that fit the question; the answer must cite one of them.
 cases:
   - name: system_prompt_share
@@ -43,3 +44,161 @@ cases:
     inputs: Show me a roleplay conversation where the assistant plays a pirate.
     metadata:
       example: SELECT conversation_id FROM QA_PAIRS WHERE system ILIKE '%pirate%' OR question ILIKE '%pirate%'
+
+  - name: longest_roleplay
+    inputs: Which character roleplay conversations are longest? Define roleplay and give the top three by message count, including ties and conversation ids.
+    metadata:
+      required_ids: [0002-346835, 0002-346460, 0002-346737, 0002-347098]
+  - name: math_example
+    inputs: Show one math conversation about solving equations. Explain why you classify it as math.
+    metadata:
+      example: SELECT conversation_id FROM QA_PAIRS WHERE question ILIKE '%equation%' AND question ILIKE '%solv%'
+  - name: creative_writing
+    inputs: Find an example of creative writing where the user requests a poem. Quote a line from the reply.
+    metadata:
+      example: SELECT conversation_id FROM QA_PAIRS WHERE question ILIKE '%poem%'
+  - name: coding_debug
+    inputs: Find a programming conversation about debugging Python code and summarize the bug.
+    metadata:
+      example: >-
+        SELECT conversation_id FROM QA_PAIRS WHERE question ILIKE '%python%'
+        AND regexp_matches(question, 'bug|error|exception|fix|wrong|fail', 'i')
+  - name: translation_example
+    inputs: Show me a translation task where the user asks to translate something into French. Give a short excerpt.
+    metadata:
+      example: SELECT conversation_id FROM QA_PAIRS WHERE question ILIKE '%translat%' AND question ILIKE '%french%'
+
+  - name: no_hundred_messages
+    inputs: How many conversations have at least 100 messages? If any do, show the longest.
+    metadata:
+      reference: SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES GROUP BY 1 HAVING count(*) >= 100)
+  - name: missing_conversation
+    inputs: How many messages are in conversation 9999-999999? Verify whether it exists before describing it.
+    metadata:
+      reference: SELECT count(*) FROM MESSAGES WHERE conversation_id = '9999-999999'
+  - name: no_empty_answers
+    inputs: How many QA pairs have an answer of exactly zero characters? If any do, cite one.
+    metadata:
+      reference: SELECT count(*) FROM QA_PAIRS WHERE answer = ''
+  - name: no_double_system
+    inputs: Count conversations with multiple system messages. Give an example if possible.
+    metadata:
+      reference: SELECT count(*) FROM (SELECT conversation_id FROM MESSAGES WHERE role = 'system' GROUP BY 1 HAVING count(*) > 1)
+
+  - name: top_message_ties
+    inputs: List the five longest conversations by message count, including all ties at the cutoff. Give each id and count.
+    metadata:
+      reference: >-
+        SELECT conversation_id, count(*) AS n FROM MESSAGES GROUP BY 1
+        QUALIFY rank() OVER (ORDER BY n DESC) <= 5
+  - name: top_human_turns
+    inputs: Which conversations have the most human questions? Include any ties. Give all their ids and the number of questions.
+    metadata:
+      reference: >-
+        SELECT conversation_id, count(*) AS n FROM QA_PAIRS GROUP BY 1
+        QUALIFY rank() OVER (ORDER BY n DESC) = 1
+  - name: longest_clean_questions
+    inputs: Give the pair ids and character lengths of the three longest cleaned questions. Break ties by ascending pair id.
+    metadata:
+      reference: SELECT pair_id, length(question) FROM QA_PAIRS ORDER BY 2 DESC, 1 LIMIT 3
+  - name: most_answer_text
+    inputs: Which three conversations have the most total answer characters across all turns? Give ids and totals.
+    metadata:
+      reference: SELECT conversation_id, sum(length(answer)) FROM QA_PAIRS GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 3
+  - name: common_conversation_lengths
+    inputs: What are the four most common conversation lengths in messages and how many conversations have each length?
+    metadata:
+      reference: >-
+        SELECT n, count(*) FROM (SELECT conversation_id, count(*) AS n FROM MESSAGES GROUP BY 1)
+        GROUP BY n ORDER BY 2 DESC LIMIT 4
+
+  - name: missing_system_share
+    inputs: What percent of conversations have no system message at all? Exclude empty prompts from the numerator. Round to two decimals.
+    metadata:
+      reference: >-
+        SELECT round(100.0 * count(DISTINCT conversation_id) FILTER (WHERE system IS NULL)
+        / count(DISTINCT conversation_id), 2) FROM QA_PAIRS
+  - name: empty_given_system
+    inputs: Among conversations with a system message, what percentage have an empty one? Round to two decimals.
+    metadata:
+      reference: SELECT round(100.0 * count(*) FILTER (WHERE text = '') / count(*), 2) FROM MESSAGES WHERE role = 'system'
+  - name: multi_turn_share
+    inputs: What percentage of conversations with a nonempty system prompt contain multiple QA pairs? Round to two decimals.
+    metadata:
+      reference: >-
+        SELECT round(100.0 * count(*) FILTER (WHERE n > 1) / count(*), 2)
+        FROM (SELECT conversation_id, count(*) AS n FROM QA_PAIRS WHERE system <> '' GROUP BY 1)
+  - name: share_of_pairs_in_long_chats
+    inputs: What percent of QA pairs belong to conversations with at least five pairs? Round to one decimal.
+    metadata:
+      reference: >-
+        SELECT round(100.0 * sum(n) FILTER (WHERE n >= 5) / sum(n), 1)
+        FROM (SELECT conversation_id, count(*) AS n FROM QA_PAIRS GROUP BY 1)
+  - name: shorter_answers
+    inputs: Among questions over 500 characters, what percentage have a shorter answer than question? Round to two decimals.
+    metadata:
+      reference: >-
+        SELECT round(100.0 * count(*) FILTER (WHERE length(answer) < length(question)) / count(*), 2)
+        FROM QA_PAIRS WHERE length(question) > 500
+
+  - name: prompt_breakdown
+    inputs: In one row give the conversation counts for missing, empty and nonempty system prompts.
+    metadata:
+      reference: >-
+        SELECT count(DISTINCT conversation_id) FILTER (WHERE system IS NULL),
+        count(DISTINCT conversation_id) FILTER (WHERE system = ''),
+        count(DISTINCT conversation_id) FILTER (WHERE system <> '') FROM QA_PAIRS
+  - name: cleaned_savings
+    inputs: How many questions changed during cleaning, and how many characters did cleaning remove in total? Give both together.
+    metadata:
+      reference: SELECT count(*), sum(length(raw_question) - length(question)) FROM QA_PAIRS WHERE question <> raw_question
+  - name: answer_distribution
+    inputs: For answers to questions under 50 characters, give the median and maximum answer length together in characters.
+    metadata:
+      reference: SELECT median(length(answer)), max(length(answer)) FROM QA_PAIRS WHERE length(question) < 50
+  - name: average_per_conversation
+    inputs: Average the answer lengths within each conversation, then average those means with equal weight. Round to two decimals.
+    metadata:
+      reference: SELECT round(avg(n), 2) FROM (SELECT avg(length(answer)) AS n FROM QA_PAIRS GROUP BY conversation_id)
+  - name: first_last_answers
+    inputs: Among multi-pair conversations, how many have a longer final answer than first answer, in characters?
+    metadata:
+      reference: >-
+        SELECT count(*) FROM (SELECT conversation_id FROM QA_PAIRS GROUP BY 1
+        HAVING last(length(answer) ORDER BY idx) > first(length(answer) ORDER BY idx))
+
+  - name: repeated_question
+    inputs: How many conversations repeat the exact same cleaned question within the conversation? Cite one.
+    metadata:
+      reference: SELECT count(*) FROM (SELECT conversation_id FROM QA_PAIRS GROUP BY 1 HAVING count(*) > count(DISTINCT question))
+      example: SELECT conversation_id FROM QA_PAIRS GROUP BY 1 HAVING count(*) > count(DISTINCT question)
+  - name: code_block_count
+    inputs: How many answers include a triple backtick code fence while their question has none? Show one example.
+    metadata:
+      reference: SELECT count(*) FROM QA_PAIRS WHERE contains(answer, '```') AND NOT contains(question, '```')
+      example: SELECT conversation_id FROM QA_PAIRS WHERE contains(answer, '```') AND NOT contains(question, '```')
+  - name: answer_only_sql
+    inputs: Count pairs where SQL appears in the answer but not the question, ignoring case. Cite one.
+    metadata:
+      reference: SELECT count(*) FROM QA_PAIRS WHERE answer ILIKE '%sql%' AND question NOT ILIKE '%sql%'
+      example: SELECT conversation_id FROM QA_PAIRS WHERE answer ILIKE '%sql%' AND question NOT ILIKE '%sql%'
+  - name: short_question_long_answer
+    inputs: How many questions below 30 characters have answers over 3000 characters? Cite one.
+    metadata:
+      reference: SELECT count(*) FROM QA_PAIRS WHERE length(question) < 30 AND length(answer) > 3000
+      example: SELECT conversation_id FROM QA_PAIRS WHERE length(question) < 30 AND length(answer) > 3000
+  - name: cleaned_example
+    inputs: How many cleaned questions are under 100 characters despite an original length above 200? Show one pair that fits.
+    metadata:
+      reference: SELECT count(*) FROM QA_PAIRS WHERE length(question) < 100 AND length(raw_question) > 200
+      example: SELECT conversation_id FROM QA_PAIRS WHERE length(question) < 100 AND length(raw_question) > 200
+  - name: multi_turn_no_prompt
+    inputs: How many conversations without any system message have at least three QA pairs? Cite one.
+    metadata:
+      reference: SELECT count(*) FROM (SELECT conversation_id FROM QA_PAIRS WHERE system IS NULL GROUP BY 1 HAVING count(*) >= 3)
+      example: SELECT conversation_id FROM QA_PAIRS WHERE system IS NULL GROUP BY 1 HAVING count(*) >= 3
+  - name: long_prompt
+    inputs: How many conversations start with a system prompt longer than 2000 characters? Cite one and summarize its instructions.
+    metadata:
+      reference: SELECT count(*) FROM MESSAGES WHERE role = 'system' AND idx = 0 AND length(text) > 2000
+      example: SELECT conversation_id FROM MESSAGES WHERE role = 'system' AND idx = 0 AND length(text) > 2000

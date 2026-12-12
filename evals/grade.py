@@ -107,9 +107,12 @@ class ExampleCited(Unsaved, Evaluator):
     conn: duckdb.DuckDBPyConnection
 
     def evaluate(self, ctx: EvaluatorContext) -> EvaluationReason | dict:
+        conversations = sorted({id[:CONVERSATION_ID_CHARS] for id in cited_ids(ctx.output.answer)})
+        if "required_ids" in ctx.metadata:
+            missing = sorted(set(ctx.metadata["required_ids"]) - set(conversations))
+            return EvaluationReason(not missing, f"missing {missing}" if missing else "all required conversations cited")
         if "example" not in ctx.metadata:
             return {}
-        conversations = sorted({id[:CONVERSATION_ID_CHARS] for id in cited_ids(ctx.output.answer)})
         if not conversations:
             return EvaluationReason(False, "no ids cited")
         sql = f"""

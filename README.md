@@ -43,7 +43,7 @@ python scripts/data/index.py
 
 ## Search experiments
 
-BM25 runs locally. To compare it with embedding search and reciprocal rank fusion, start with a deterministic sample of 50,000 pairs. The first estimate downloads the tokenizer if needed. The build sends uncached question and answer text to OpenAI. The comparison embeds the 20 queries once and rebuilds the keyword index in memory over the same sample.
+BM25 runs locally. To compare it with embedding search and reciprocal rank fusion, start with a deterministic sample of 50,000 pairs. The first estimate downloads the tokenizer if needed. The build sends uncached question and answer text to OpenAI. The comparison embeds the 40 queries once and rebuilds the keyword index in memory over the same sample.
 
 ```bash
 make estimate                         # uncached tokens and estimated cost
@@ -81,8 +81,8 @@ It prints each tool call and a preview of its result, then the answer.
 Evals use [pydantic-evals](https://ai.pydantic.dev/evals/) and compare each run with a saved baseline in `evals/baselines/`. Agent suites need `OPENAI_API_KEY` and the full database. The default search suite runs locally.
 
 ```bash
-make eval                                    # quick: every suite once, about 30 s
-make eval-full                               # 3 runs per case, LLM judge, reasons; about 2 min
+make eval                                    # quick: every suite once
+make eval-full                               # 3 runs per case, LLM judge, reasons
 python -m evals.run sql --model gpt-x --effort medium
 python -m evals.run --save                   # keep this run as the new baseline
 ```
@@ -90,13 +90,13 @@ python -m evals.run --save                   # keep this run as the new baseline
 | Suite | Cases | Runs | Scored by |
 |---|---|---|---|
 | `sql` | 12 counting questions | the agent | exact checks |
-| `hard` | 9 questions needing two-level SQL, examples, or finding then measuring | the agent | exact checks |
-| `search` | 20 queries, 10 exact terms and 10 paraphrases | the `search` tool alone | precision of the 8 hits and reciprocal rank of the first good one |
+| `hard` | 40 questions covering categories, ties, false premises, multi-step SQL and examples | the agent | exact checks |
+| `search` | 40 queries, 20 exact terms and 20 paraphrases | the `search` tool alone | precision of the 8 hits and reciprocal rank of the first good one |
 
 Agent checks:
 
 - `SameRows`: one of the agent's successful queries returns the reference query's rows. Extra columns and row order don't matter, and numbers may differ by 0.1%.
-- `ExampleCited`: the answer cites a conversation that fits the question, when the case asks for an example.
+- `ExampleCited`: the answer cites a conversation that fits the question, when the case asks for an example. Cases with `required_ids` require every listed conversation, including ties.
 - `CitedIdsExist`: every pair or conversation id in the answer exists.
 - `WithinToolLimit`: it made at most `MAX_TOOL_CALLS` tool calls.
 - `LLMJudge`, with `--full` only: the answer covers the question, stays on the tool results and cites its examples. The judge model is fixed in `evals/run.py`, so changing the agent's model doesn't change the grader.
