@@ -1,6 +1,6 @@
 # Agent: questions about categories that aren't columns
 
-- Status: planned, not started.
+- Status: prompt and table notes implemented. Local SQL confirmed the ranking below. Live agent checks pending.
 - Found: 2026-12-04, in an ad-hoc run of `cad agent`.
 - Problem: when a question names a category the data has no column for (roleplay, math, coding, …), the agent picks a keyword definition without saying so, and can give a confident but incomplete answer.
 

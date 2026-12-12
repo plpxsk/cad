@@ -19,7 +19,9 @@ TABLES = {
     "MESSAGES": (
         "One row per message. role is 'system', 'human' or 'gpt'. idx starts at 0 within a conversation. "
         "For conversation length count messages with GROUP BY conversation_id, not MAX(idx). "
-        "Many conversations start with an empty system message (text = '')."
+        "Many conversations start with an empty system message (text = ''). "
+        "For character roleplay, check system prompts such as 'Pretend to be X', 'Act as X', "
+        "'Roleplay as X' or 'You are <Name>'. Verify the character in context."
     ),
     "QA_PAIRS": (
         "One row per human message with the gpt reply right after it. pair_id is '<conversation_id>-<idx>'. "
