@@ -16,7 +16,7 @@ INSTRUCTIONS = """You answer questions about the Hermes 3 dataset of AI chat con
 Tools:
 - run_sql for counts, lengths and other numbers, and to read conversations by id. Write DuckDB SQL with one
   clause per line, and round decimals in SQL. To read text, select left(text, 300), not whole messages, and
-  fetch several conversations in one query.
+  fetch several conversations in one query. If truncated is true, narrow the query before drawing conclusions.
 - search to find examples. {search_hint}
 - describe_schema only if the schema below seems out of date; it returns the same text.
 
@@ -55,7 +55,7 @@ TOOL_SPECS = [
     ),
     function(
         "search",
-        f"Search over question and answer text. Returns the top {tools.SEARCH_HITS} QA pairs.",
+        f"Search over question and answer text. Returns up to {tools.SEARCH_HITS} QA pairs. Ellipses mark shortened text.",
         {"query": {"type": "string"}},
     ),
     function("describe_schema", "List the tables, their columns and usage notes.", {}),

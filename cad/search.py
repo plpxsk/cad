@@ -1,4 +1,9 @@
+import re
+
 from cad import embeddings
+
+SNIPPET_CHARS = 300
+SYSTEM_CHARS = 160
 
 BM25 = """
 SELECT * FROM (
@@ -31,10 +36,7 @@ GROUP BY pair_id
 
 SNIPPETS = """
 SELECT pair_id, conversation_id, round(score, {decimals}) AS score,
-       -- Long questions often paste context first and put the ask at the end.
-       CASE WHEN length(question) <= $chars THEN question
-            ELSE left(question, $chars // 2) || ' … ' || right(question, $chars // 2) END AS question,
-       left(answer, $chars) AS answer
+       question, answer, system
 FROM QA_PAIRS JOIN ({ranking}) AS matches USING (pair_id)
 ORDER BY matches.score DESC, pair_id
 LIMIT $hits
@@ -44,3 +46,42 @@ LIMIT $hits
 def search_sql(mode: str) -> str:
     ranking = {"bm25": BM25, "vector": VECTOR, "hybrid": HYBRID}[mode]
     return SNIPPETS.format(ranking=ranking, decimals=2 if mode == "bm25" else 6)
+
+
+def match_position(text: str, query: str) -> int:
+    lower = text.lower()
+    start = lower.find(query.lower())
+    if start >= 0:
+        return start
+    for term in sorted(re.findall(r"\w{3,}", query.lower()), key=len, reverse=True):
+        start = lower.find(term)
+        if start >= 0:
+            return start
+    return -1
+
+
+def snippet(text: str, position: int, size: int, *, keep_end=False) -> str:
+    if len(text) <= size:
+        return text
+    if position < 0 and keep_end:
+        # Long questions often paste context first and put the ask at the end.
+        half = (size - 3) // 2
+        return text[:half] + " … " + text[-half:]
+    width = size - 4
+    start = max(0, min(position - width // 2, len(text) - width))
+    end = start + width
+    return ("… " if start else "") + text[start:end] + (" …" if end < len(text) else "")
+
+
+def search_hit(row: tuple, query: str) -> dict:
+    pair_id, conversation_id, score, question, answer, system = row
+    hit = {
+        "pair_id": pair_id,
+        "conversation_id": conversation_id,
+        "score": score,
+        "question": snippet(question, match_position(question, query), SNIPPET_CHARS, keep_end=True),
+        "answer": snippet(answer, match_position(answer, query), SNIPPET_CHARS),
+    }
+    if system and (position := match_position(system, query)) >= 0:
+        hit["system"] = snippet(system, position, SYSTEM_CHARS)
+    return hit

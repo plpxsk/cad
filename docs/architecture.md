@@ -75,7 +75,7 @@ Behind that is a short loop. The LLM asks for a tool, Caduceus runs it, the resu
 | Tool | Good for | Gives back |
 |---|---|---|
 | Run SQL | Counting, measuring, comparing, reading a conversation | Up to 50 rows |
-| Search | Finding example conversations by keyword | The 8 best-matching questions with their answers |
+| Search | Finding example conversations by keyword | Up to 8 pairs with 300-character excerpts and up to 160 characters of matching system context |
 | Describe schema | Checking table and column names | The tables, their columns and usage notes |
 
 The LLM also gets a short note about each table, such as "count conversations, not rows". When the agent gets a query wrong, adding a note is usually the fix.
@@ -88,7 +88,7 @@ The LLM writes its own SQL, so Caduceus limits what that SQL can do:
 |---|---|
 | Read-only database connection | It can't change or delete data |
 | No file or network access from SQL | It can't read other files on the machine |
-| At most 50 rows, about 4,000 characters per result | Keeps results small enough for the LLM to read |
+| At most 50 rows and 4,000 characters per SQL result | Keeps results small enough for the LLM to read |
 | 30-second time limit per query | Stops queries that run too long |
 | At most 6 tool calls per question | Stops it going in circles; after that it has to answer |
 

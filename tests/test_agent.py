@@ -53,7 +53,7 @@ def test_hybrid_search_embeds_the_query(monkeypatch, tmp_path):
         conn.execute("LOAD fts")
         conn.execute("""
             CREATE TABLE QA_PAIRS AS
-            SELECT 'id' AS pair_id, 'chat' AS conversation_id, 'plant' AS question, 'photosynthesis' AS answer
+            SELECT 'id' AS pair_id, 'chat' AS conversation_id, 'plant' AS question, 'photosynthesis' AS answer, NULL AS system
         """)
         conn.execute("PRAGMA create_fts_index('QA_PAIRS', 'pair_id', 'question', 'answer')")
         conn.execute(

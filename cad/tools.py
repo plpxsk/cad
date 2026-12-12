@@ -5,13 +5,12 @@ import duckdb
 from openai import OpenAI
 
 from cad import embeddings
-from cad.search import search_sql
+from cad.search import search_hit, search_sql
 
 MAX_ROWS = 50
 RESULT_CHARS = 4000
 TIMEOUT_SECONDS = 30
 SEARCH_HITS = 8
-SNIPPET_CHARS = 300
 
 # What the column list can't say. Each note is here because a query goes wrong without it.
 TABLES = {
@@ -51,28 +50,35 @@ ORDER BY table_name
 def rows_as_json(cursor: duckdb.DuckDBPyConnection) -> str:
     columns = [d[0] for d in cursor.description]
     rows = [dict(zip(columns, row)) for row in cursor.fetchall()]
-    text = json.dumps(rows, default=str)
-    # Drop whole rows rather than let run_tool cut the JSON mid-string, so the model always gets valid JSON.
-    while len(text) > RESULT_CHARS and len(rows) > 1:
+    text = json.dumps(rows, default=str, ensure_ascii=False)
+    if len(rows) <= MAX_ROWS and len(text) <= RESULT_CHARS:
+        return text
+
+    # Reserve room for the notice so the model can distinguish partial results from complete ones.
+    rows = rows[:MAX_ROWS]
+    while rows:
+        text = json.dumps({"truncated": True, "rows": rows}, default=str, ensure_ascii=False)
+        if len(text) <= RESULT_CHARS:
+            return text
         rows.pop()
-        text = json.dumps(rows, default=str)
-    return text
+    return "ERROR: First row too large. Select fewer columns or shorten text with left()."
 
 
 def run_sql(conn: duckdb.DuckDBPyConnection, sql: str) -> str:
     sql = sql.strip().rstrip(";")
-    return rows_as_json(conn.execute(f"SELECT * FROM (\n{sql}\n) LIMIT {MAX_ROWS}"))
+    return rows_as_json(conn.execute(f"SELECT * FROM (\n{sql}\n) LIMIT {MAX_ROWS + 1}"))
 
 
 def search(conn: duckdb.DuckDBPyConnection, query: str, mode="bm25", vector=None) -> str:
-    params = {"chars": SNIPPET_CHARS, "hits": SEARCH_HITS}
+    params = {"hits": SEARCH_HITS}
     if mode != "vector":
         params["query"] = query
     if mode != "bm25":
         if vector is None:
             vector = embeddings.embed(OpenAI(timeout=TIMEOUT_SECONDS, max_retries=0), [query])[0]
         params["vector"] = vector
-    return rows_as_json(conn.execute(search_sql(mode), params))
+    rows = conn.execute(search_sql(mode), params).fetchall()
+    return json.dumps([search_hit(row, query) for row in rows], ensure_ascii=False)
 
 
 def describe_schema(conn: duckdb.DuckDBPyConnection) -> str:
@@ -95,4 +101,6 @@ def run_tool(conn: duckdb.DuckDBPyConnection, name: str, args: dict) -> str:
         result = f"ERROR: {type(exc).__name__}: {exc}"
     finally:
         timer.cancel()
-    return result[:RESULT_CHARS]
+    if (name == "describe_schema" or result.startswith("ERROR:")) and len(result) > RESULT_CHARS:
+        return result[:RESULT_CHARS - 1] + "…"
+    return result

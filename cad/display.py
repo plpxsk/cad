@@ -90,12 +90,10 @@ def show_result(result: str, columns: list[str] | None = None) -> None:
     if result.startswith("ERROR"):
         print_indented(Text(result, style="red"))
         return
-    try:
-        rows = json.loads(result)
-    # A single row longer than tools.RESULT_CHARS is still cut mid-JSON.
-    except json.JSONDecodeError:
-        print_indented(Text(result[:200] + " …", style="dim"))
-        return
+    rows = json.loads(result)
+    if isinstance(rows, dict) and rows["truncated"]:
+        print_indented("[yellow]Partial SQL result. More rows were omitted.[/]")
+        rows = rows["rows"]
     if not rows:
         print_indented("[dim]no rows[/]")
         return

@@ -18,9 +18,9 @@ def conn(tmp_path):
     with duckdb.connect(path) as setup:
         setup.execute("CREATE TABLE MESSAGES AS SELECT range AS idx FROM range(200)")
         setup.execute(
-            "CREATE TABLE QA_PAIRS (pair_id VARCHAR, conversation_id VARCHAR, idx BIGINT, question VARCHAR, answer VARCHAR)"
+            "CREATE TABLE QA_PAIRS (pair_id VARCHAR, conversation_id VARCHAR, idx BIGINT, question VARCHAR, answer VARCHAR, system VARCHAR)"
         )
-        setup.executemany("INSERT INTO QA_PAIRS VALUES (?, ?, ?, ?, ?)", PAIRS)
+        setup.executemany("INSERT INTO QA_PAIRS VALUES (?, ?, ?, ?, ?, NULL)", PAIRS)
         setup.execute("INSTALL fts")
         setup.execute("LOAD fts")
         setup.execute("PRAGMA create_fts_index('QA_PAIRS', 'pair_id', 'question', 'answer')")
@@ -35,7 +35,8 @@ def test_select_returns_rows(conn):
 
 def test_rows_are_limited(conn):
     rows = json.loads(tools.run_tool(conn, "run_sql", {"sql": "SELECT idx FROM MESSAGES"}))
-    assert len(rows) == tools.MAX_ROWS
+    assert rows["truncated"]
+    assert len(rows["rows"]) == tools.MAX_ROWS
 
 
 @pytest.mark.parametrize(
@@ -70,10 +71,10 @@ def test_schema_includes_notes(conn):
 
 
 def test_long_results_drop_rows_and_stay_valid_json(conn, monkeypatch):
-    monkeypatch.setattr(tools, "RESULT_CHARS", 40)
+    monkeypatch.setattr(tools, "RESULT_CHARS", 70)
     result = tools.run_tool(conn, "run_sql", {"sql": "SELECT idx FROM MESSAGES"})
-    assert len(result) <= 40
-    assert json.loads(result) == [{"idx": 0}, {"idx": 1}, {"idx": 2}]
+    assert len(result) <= 70
+    assert json.loads(result) == {"truncated": True, "rows": [{"idx": 0}, {"idx": 1}, {"idx": 2}]}
 
 
 def test_long_text_is_cut(conn, monkeypatch):
@@ -100,3 +101,56 @@ def test_hybrid_combines_ranks_and_keeps_single_source_matches(conn):
     assert hits[1]["score"] == pytest.approx(1 / 61, abs=1e-6)
     hits = json.loads(tools.search(conn, "haiku", "hybrid", query))
     assert {hit["pair_id"] for hit in hits} == {row[0] for row in PAIRS}
+
+
+def test_sql_exact_limit_is_complete(conn):
+    rows = json.loads(tools.run_sql(conn, f"SELECT idx FROM MESSAGES LIMIT {tools.MAX_ROWS}"))
+    assert len(rows) == tools.MAX_ROWS
+
+
+def test_oversized_single_row_is_an_actionable_error(conn):
+    result = tools.run_tool(conn, "run_sql", {"sql": "SELECT repeat('x', 5000)"})
+    assert result.startswith("ERROR:")
+    assert "left(" in result
+
+
+def test_partial_result_is_visible_in_cli(conn, capsys):
+    from cad import display
+
+    display.show_result(tools.run_sql(conn, "SELECT idx FROM MESSAGES"))
+    assert "Partial SQL result" in capsys.readouterr().out
+
+
+def test_search_retains_eight_long_matches_and_system_context():
+    with duckdb.connect() as conn:
+        conn.execute("LOAD fts")
+        conn.execute("""
+            CREATE TABLE QA_PAIRS AS
+            SELECT i::VARCHAR AS pair_id, i::VARCHAR AS conversation_id,
+                   repeat('prefix ', 80) || 'Sea Captain' || repeat(' suffix', 80) AS question,
+                   repeat('prefix ', 80) || 'captain' || repeat(' suffix', 80) AS answer,
+                   CASE WHEN i = 0 THEN 'Act as a sea captain' ELSE 'Be brief' END AS system
+            FROM range(8) AS t(i)
+        """)
+        conn.execute("PRAGMA create_fts_index('QA_PAIRS', 'pair_id', 'question', 'answer')")
+        result = tools.run_tool(conn, "search", {"query": "sea captain"})
+    assert len(result) > tools.RESULT_CHARS
+    hits = json.loads(result)
+    assert len(hits) == tools.SEARCH_HITS
+    assert [hit["system"] for hit in hits if "system" in hit] == ["Act as a sea captain"]
+    for hit in hits:
+        assert "Sea Captain" in hit["question"]
+        assert "captain" in hit["answer"]
+        for field in ("question", "answer"):
+            assert hit[field].startswith("… ") and hit[field].endswith(" …")
+            assert len(hit[field]) <= 300
+
+
+def test_semantic_hit_without_literal_match_keeps_the_ask():
+    from cad.search import search_hit
+
+    question = "Context " + "x" * 500 + " Summarize this."
+    answer = "Summary " + "x" * 500
+    hit = search_hit(("a", "b", 1, question, answer, None), "synopsis")
+    assert hit["question"].startswith("Context ") and hit["question"].endswith(" Summarize this.")
+    assert hit["answer"].startswith("Summary ") and hit["answer"].endswith(" …")

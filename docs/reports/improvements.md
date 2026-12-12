@@ -31,7 +31,7 @@ The saved baselines and both early runs passed all 12 SQL cases and all 9 hard c
 
 The extra guidance increased input tokens. Task times varied between runs, so the timings give no clear evidence of a speed change.
 
-## Search comparison
+## Original 20-query search comparison
 
 **Hybrid search found 10 more relevant hits across the 10 paraphrase queries and lost two across the 10 exact-term queries.** It is available through `cad agent --hybrid`. BM25 remains the default for its exact-term performance, full coverage and lack of embedding costs.
 
@@ -55,6 +55,19 @@ The CLI searches the full keyword index and adds semantic matches from the embed
 
 The sample used 17,295,147 input tokens with [text-embedding-3-small](https://developers.openai.com/api/docs/models/text-embedding-3-small) at 512 dimensions. At $0.02 per million tokens the estimated embedding cost was $0.35, excluding agent runs. All 50,000 ids were unique with non-null vectors. A second estimate found zero uncached tokens.
 
-### Reproduce
+## Follow-up with 40 queries
+
+The expanded suite has 20 exact-term queries and 20 paraphrases. Both runs below used local BM25 on all 1,011,846 pairs with the same query set and relevance conditions.
+
+| Tool output | Relevant hits out of 320 | Precision@8 | Mean reciprocal rank |
+|---|---:|---:|---:|
+| Shared 4,000-character limit | 197 | 61.6% | 0.801 |
+| Eight individually shortened pairs | 232 | 72.5% | 0.804 |
+
+The tool returned **35 more relevant hits** because the shared character limit previously removed entire rows. BM25 ranking stayed the same. This eval scores pair ids, so it cannot tell whether the new match-centered excerpts improved the final answers. Longer results may increase agent input tokens.
+
+The hard suite also grew to 40 cases. All reference queries and example conditions were checked against DuckDB. The earlier nine-case agent scores do not cover the new cases.
+
+### Reproduce the current suite
 
 With the database built, run `make estimate` and `make vectors` to prepare the sample. The build pays for uncached inputs. Run `python -m evals.run search --compare` for the three-way comparison with paid query embeddings. Run `python -m evals.run search` for local full-database BM25.
