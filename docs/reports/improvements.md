@@ -94,3 +94,9 @@ I compared the top 50 candidates for each query on the full database with the sa
 | Double question weight, distinct questions | 232 | 320 | 0.794 |
 
 The last configuration returned 14 more distinct relevant questions than baseline (232 versus 218). It gives up one relevant hit compared with weighting alone to avoid repeated prompts. The normal search eval confirmed the result. This small suite was used for tuning, so the gain needs validation on fresh queries. Hybrid search uses the revised keyword ranking, but its relative performance has not been remeasured.
+
+## Conversation categories
+
+I reviewed 45 opening requests in hash order and the endings of 10 long requests. The sample included algebra word problems, debugging requests, sentence editing, passage questions, sentiment classification and character chat. The earlier seven-way prototype grouped several distinct language tasks into “other.” The [new taxonomy](../../cad/categories.py) separates translation, editing, summarization, reading, extraction and classification. It assigns one primary task, so a request to translate a math problem should count as translation.
+
+The final line of a long prompt often specifies the task. For example, a build log ended with a request to fix the error and a long review ended with a sentiment question. The Jev input keeps both ends of long questions. A local check confirmed that the default sample contains 100 unique conversations. The previous prototype’s accuracy applies only to its own categories.

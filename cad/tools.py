@@ -5,6 +5,7 @@ import duckdb
 from openai import OpenAI
 
 from cad import embeddings
+from cad.categories import CATEGORIES
 from cad.search import search_hit, search_sql
 
 MAX_ROWS = 50
@@ -25,6 +26,12 @@ TABLES = {
         "Many conversations start with an empty system message (text = ''). "
         "For character roleplay, check system prompts such as 'Pretend to be X', 'Act as X', "
         "'Roleplay as X' or 'You are <Name>'. Verify the character in context."
+    ),
+    "CONVERSATION_TAGS": (
+        "One Jev prediction per sampled conversation, based on the opening system prompt and first question. "
+        "category is the primary task: " + ", ".join(CATEGORIES) + ". "
+        "Use for tagged sample analysis. Report the sample size and definition. "
+        "For whole-dataset questions use MESSAGES or QA_PAIRS and verify matches independently."
     ),
     "QA_PAIRS": (
         "One row per human message with the gpt reply right after it. pair_id is '<conversation_id>-<idx>'. "

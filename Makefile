@@ -1,4 +1,4 @@
-.PHONY: setup data estimate vectors report test eval eval-full
+.PHONY: setup data estimate vectors tags report test eval eval-full
 
 setup:
 	python3 -m venv .venv
@@ -28,3 +28,8 @@ estimate:
 
 vectors:
 	.venv/bin/python scripts/data/vectors.py --pairs $(PAIRS) --build
+
+CONVERSATIONS ?= 100
+
+tags:
+	.venv/bin/python scripts/data/tags.py --size $(CONVERSATIONS)

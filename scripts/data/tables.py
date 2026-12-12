@@ -54,6 +54,7 @@ def build_messages(conn: duckdb.DuckDBPyConnection) -> None:
 
 def build_qa_pairs(conn: duckdb.DuckDBPyConnection) -> None:
     conn.execute("DROP TABLE IF EXISTS QA_VECTORS")
+    conn.execute("DROP TABLE IF EXISTS CONVERSATION_TAGS")
     conn.execute(QA_PAIRS_SQL)
 
 

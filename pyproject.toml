@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "cad"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["duckdb>=2.0.1", "openai", "python-dotenv", "rich", "tiktoken", "typer"]
+dependencies = ["duckdb>=2.0.1", "openai", "python-dotenv", "rich", "tiktoken", "typer", "typesafe-sdk>=0.7.6"]
 
 [project.optional-dependencies]
 test = ["pytest"]

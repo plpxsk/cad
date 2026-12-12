@@ -72,7 +72,10 @@ def test_unmatched_template_and_raw_text_are_kept(conn):
     assert raw.startswith(BOILERPLATE)
 
 
-def test_rebuilding_pairs_removes_stale_vectors(conn):
+def test_rebuilding_pairs_removes_stale_vectors_and_tags(conn):
     conn.execute("CREATE TABLE QA_VECTORS AS SELECT pair_id FROM QA_PAIRS")
+    conn.execute("CREATE TABLE CONVERSATION_TAGS AS SELECT conversation_id FROM QA_PAIRS")
     tables.build_qa_pairs(conn)
-    assert ("QA_VECTORS",) not in conn.execute("SHOW TABLES").fetchall()
+    tables_left = conn.execute("SHOW TABLES").fetchall()
+    assert ("QA_VECTORS",) not in tables_left
+    assert ("CONVERSATION_TAGS",) not in tables_left

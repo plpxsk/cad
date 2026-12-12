@@ -1,0 +1,16 @@
+CATEGORIES = {
+    "programming": "Write, explain, debug or configure code, queries or software.",
+    "math": "Calculate, prove or solve a quantitative problem, including word problems.",
+    "reasoning": "Solve a non-numerical logic puzzle or infer a conclusion from clues.",
+    "classification": "Assign labels, sentiment, truth values or grammatical categories to supplied items.",
+    "extraction": "Pull specific fields, names or values from supplied material.",
+    "reading": "Answer a question using a supplied passage or dialogue.",
+    "translation": "Translate text between natural languages.",
+    "summarization": "Condense supplied material to its main points.",
+    "editing": "Rewrite, correct, reformat or change the style of existing text.",
+    "creative": "Compose original prose, poetry, scripts, songs or constrained sentences.",
+    "roleplay": "Interact in character as a specific persona, beyond a generic assistant or expert role.",
+    "planning": "Give practical advice, recommendations, instructions, recipes or plans.",
+    "knowledge": "Explain a concept or answer a factual question using general knowledge.",
+    "other": "A request outside these categories or too little context to classify.",
+}

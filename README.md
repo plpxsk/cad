@@ -41,6 +41,21 @@ python scripts/data/index.py
 - About 9k questions share a boilerplate prompt template; `question` holds just the ask, `raw_question` the full text.
 - `QA_PAIRS` has a DuckDB full-text (BM25) index on `question` and `answer`.
 
+## Conversation categories
+
+`make tags` uses TypeSafe Jev with `TYPESAFE_API_KEY` from `.env`. The default sample contains 100 conversations ordered by a hash of their ids. Change the count with `make tags CONVERSATIONS=1000`. Each uncached conversation incurs one paid request to TypeSafe with up to 300 system prompt characters and the first and last 400 characters of the first cleaned question.
+
+Jev chooses one primary task from the [category definitions](cad/categories.py). `CONVERSATION_TAGS` stores the conversation id, category, confidence and model. A conversation can change topic later. Treat these labels as estimates about the opening request.
+
+```sql
+SELECT category, count(*) AS conversations, round(avg(confidence), 2) AS mean_confidence
+FROM CONVERSATION_TAGS
+GROUP BY category
+ORDER BY conversations DESC
+```
+
+Each completed build replaces the active sample. The separate `data/tags.duckdb` cache survives interruptions and `make data`. Rebuilding the pairs clears the active table. Rerun `make tags` to restore it. Changing the source excerpt, model, instructions or categories invalidates cached predictions.
+
 ## Search experiments
 
 BM25 runs locally. To compare it with embedding search and reciprocal rank fusion, start with a deterministic sample of 50,000 pairs. The first estimate downloads the tokenizer if needed. The build sends uncached question and answer text to OpenAI. The comparison embeds the 40 queries once and rebuilds the keyword index in memory over the same sample.
