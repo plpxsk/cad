@@ -14,8 +14,8 @@
         "0000-028236-001",
         "0000-092315-001",
         "0000-215547-001",
-        "0001-111971-001",
         "0000-212897-001",
+        "0001-111971-001",
         "0000-091955-001"
       ],
       "metrics": {},
@@ -44,8 +44,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 2.0280412080464885,
-      "total_duration": 2.204774856567383,
+      "task_duration": 0.6183487500529736,
+      "total_duration": 0.8679940700531006,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -65,7 +65,8 @@
         "0000-087402-000",
         "0001-041409-001",
         "0000-106373-000",
-        "0001-053607-001"
+        "0001-053607-001",
+        "0001-106286-001"
       ],
       "metrics": {},
       "attributes": {},
@@ -93,8 +94,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 2.2044834579573944,
-      "total_duration": 2.5177488327026367,
+      "task_duration": 0.5134073339868337,
+      "total_duration": 0.6185300350189209,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -113,14 +114,16 @@
         "0000-137587-001",
         "0000-224383-001",
         "0000-133606-001",
-        "0000-135859-001"
+        "0000-135859-001",
+        "0000-134870-001",
+        "0002-121294-001"
       ],
       "metrics": {},
       "attributes": {},
       "scores": {
         "precision": {
           "name": "precision",
-          "value": 0.75,
+          "value": 1.0,
           "reason": null,
           "source": {
             "name": "SearchRanking",
@@ -141,8 +144,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 1.7858495831023902,
-      "total_duration": 2.028679370880127,
+      "task_duration": 0.6183250840986148,
+      "total_duration": 0.8679428100585938,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -158,18 +161,19 @@
       "output": [
         "0000-215865-001",
         "0000-215577-001",
-        "0000-192455-001",
         "0000-211567-001",
-        "0000-199177-001",
+        "0000-192455-001",
         "0000-188739-001",
-        "0000-188603-001"
+        "0000-199177-001",
+        "0000-188603-001",
+        "0000-189362-001"
       ],
       "metrics": {},
       "attributes": {},
       "scores": {
         "precision": {
           "name": "precision",
-          "value": 0.75,
+          "value": 0.875,
           "reason": null,
           "source": {
             "name": "SearchRanking",
@@ -190,8 +194,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 2.2045879589859396,
-      "total_duration": 2.5177767276763916,
+      "task_duration": 0.618174166069366,
+      "total_duration": 0.8678789138793945,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -211,7 +215,258 @@
         "0000-183490-001",
         "0000-195490-001",
         "0001-147236-001",
-        "0000-216938-001"
+        "0000-216938-001",
+        "0002-334340-000"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.75,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 0.5,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.5823031669715419,
+      "total_duration": 0.7716331481933594,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_linked_list",
+      "inputs": "flip the order of nodes in a chain",
+      "metadata": {
+        "relevant": "question ILIKE '%linked list%' AND question ILIKE '%revers%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0002-333722-000",
+        "0000-095550-001",
+        "0000-185977-001",
+        "0001-086476-001",
+        "0002-036595-001",
+        "0002-116963-001",
+        "0000-137038-001",
+        "0001-257295-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 0.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.40255245799198747,
+      "total_duration": 0.5820701122283936,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_photosynthesis",
+      "inputs": "how do plants make food from sunlight",
+      "metadata": {
+        "relevant": "question ILIKE '%photosynthesis%' OR answer ILIKE '%photosynthesis%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-117677-000",
+        "0002-027800-001",
+        "0002-018642-001",
+        "0002-069249-001",
+        "0002-092449-001",
+        "0000-012340-003",
+        "0001-247196-001",
+        "0000-174435-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.6815841669449583,
+      "total_duration": 0.7715089321136475,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_pirate",
+      "inputs": "pretend to be a sea captain who loots ships",
+      "metadata": {
+        "relevant": "system ILIKE '%pirate%' OR question ILIKE '%pirate%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-176125-001",
+        "0001-093810-001",
+        "0002-149462-001",
+        "0001-004844-000",
+        "0001-059001-001",
+        "0001-004918-000",
+        "0001-006602-000",
+        "0002-353673-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.75,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 0.5,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.5819419589824975,
+      "total_duration": 0.7712173461914062,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_autumn_poem",
+      "inputs": "short verse about trees in fall",
+      "metadata": {
+        "relevant": "(question ILIKE '%poem%' OR question ILIKE '%haiku%') AND (question ILIKE '%autumn%' OR question ILIKE '%leaves%')"
+      },
+      "expected_output": null,
+      "output": [
+        "0001-097716-001",
+        "0000-088648-000",
+        "0001-076085-001",
+        "0000-106558-000",
+        "0002-057337-001",
+        "0000-102273-000",
+        "0000-173887-001",
+        "0001-059768-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 0.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.6666914590168744,
+      "total_duration": 0.8988189697265625,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "quicksort",
+      "inputs": "quicksort algorithm",
+      "metadata": {
+        "relevant": "question ILIKE '%quicksort%' OR question ILIKE '%quick sort%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-201285-001",
+        "0000-195587-001",
+        "0000-216611-001",
+        "0000-206346-001",
+        "0000-177244-001",
+        "0001-162667-001",
+        "0000-198194-001",
+        "0000-207159-001"
       ],
       "metrics": {},
       "attributes": {},
@@ -239,34 +494,36 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.622379457927309,
-      "total_duration": 0.7812449932098389,
+      "task_duration": 0.42827537504490465,
+      "total_duration": 0.5769319534301758,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
       "evaluator_failures": []
     },
     {
-      "name": "paraphrase_linked_list",
-      "inputs": "flip the order of nodes in a chain",
+      "name": "bayes",
+      "inputs": "Bayes theorem",
       "metadata": {
-        "relevant": "question ILIKE '%linked list%' AND question ILIKE '%revers%'"
+        "relevant": "question ILIKE '%bayes%'"
       },
       "expected_output": null,
       "output": [
-        "0002-333722-000",
-        "0000-095550-001",
-        "0000-185977-001",
-        "0001-086476-001",
-        "0002-036595-001",
-        "0002-116963-001"
+        "0003-002658-000",
+        "0000-208497-001",
+        "0000-148013-001",
+        "0000-049689-000",
+        "0000-176226-001",
+        "0000-001533-001",
+        "0000-049715-000",
+        "0000-099259-000"
       ],
       "metrics": {},
       "attributes": {},
       "scores": {
         "precision": {
           "name": "precision",
-          "value": 0.0,
+          "value": 0.625,
           "reason": null,
           "source": {
             "name": "SearchRanking",
@@ -276,7 +533,7 @@
         },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
-          "value": 0.0,
+          "value": 1.0,
           "reason": null,
           "source": {
             "name": "SearchRanking",
@@ -287,27 +544,429 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 1.2003150000236928,
-      "total_duration": 1.562481164932251,
+      "task_duration": 0.33192841697018594,
+      "total_duration": 0.42842602729797363,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
       "evaluator_failures": []
     },
     {
-      "name": "paraphrase_photosynthesis",
-      "inputs": "how do plants make food from sunlight",
+      "name": "fibonacci",
+      "inputs": "Fibonacci sequence",
       "metadata": {
-        "relevant": "question ILIKE '%photosynthesis%' OR answer ILIKE '%photosynthesis%'"
+        "relevant": "question ILIKE '%fibonacci%'"
       },
       "expected_output": null,
       "output": [
-        "0000-117677-000",
-        "0002-027800-001",
-        "0002-018642-001",
-        "0002-069249-001",
-        "0002-092449-001",
-        "0000-012340-003"
+        "0000-152874-001",
+        "0000-212182-001",
+        "0000-205902-001",
+        "0000-189528-001",
+        "0000-239849-000",
+        "0000-194730-001",
+        "0000-202884-001",
+        "0000-208745-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.4282476659864187,
+      "total_duration": 0.576807975769043,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "regex",
+      "inputs": "regular expression email",
+      "metadata": {
+        "relevant": "(question ILIKE '%regex%' OR question ILIKE '%regular expression%') AND question ILIKE '%email%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-185476-001",
+        "0000-212075-001",
+        "0000-194028-001",
+        "0000-187011-001",
+        "0000-185581-001",
+        "0000-183439-001",
+        "0000-202331-001",
+        "0000-202785-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.23209083289839327,
+      "total_duration": 0.3703749179840088,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "black_holes",
+      "inputs": "black holes",
+      "metadata": {
+        "relevant": "question ILIKE '%black hole%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0002-296735-001",
+        "0002-023007-001",
+        "0000-119667-000",
+        "0001-086416-001",
+        "0000-218477-001",
+        "0000-230506-001",
+        "0001-153633-001",
+        "0001-165711-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.5502820420078933,
+      "total_duration": 0.7381832599639893,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_fibonacci",
+      "inputs": "sequence where each term sums the previous two",
+      "metadata": {
+        "relevant": "question ILIKE '%fibonacci%' OR answer ILIKE '%fibonacci%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-013090-001",
+        "0002-335523-000",
+        "0002-215903-001",
+        "0000-022726-001",
+        "0000-008830-001",
+        "0000-142565-001",
+        "0000-008100-001",
+        "0000-135148-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.25,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 0.2,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.41309579205699265,
+      "total_duration": 0.5504331588745117,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_palindrome",
+      "inputs": "check whether a word reads the same backwards",
+      "metadata": {
+        "relevant": "question ILIKE '%palindrome%' OR answer ILIKE '%palindrome%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-174632-001",
+        "0001-062032-001",
+        "0000-103320-000",
+        "0000-012362-001",
+        "0000-219466-001",
+        "0002-335650-000",
+        "0000-008616-001",
+        "0000-004464-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.875,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.4147840830264613,
+      "total_duration": 0.6026098728179932,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_shortest_path",
+      "inputs": "cheapest route between vertices in a weighted network",
+      "metadata": {
+        "relevant": "question ILIKE '%shortest path%' OR answer ILIKE '%dijkstra%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-059176-000",
+        "0000-070289-000",
+        "0002-336848-000",
+        "0001-020294-001",
+        "0000-234333-001",
+        "0000-070317-000",
+        "0000-096435-000",
+        "0000-070325-000"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.375,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 0.3333333333333333,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.5986109999939799,
+      "total_duration": 0.7764468193054199,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_water_cycle",
+      "inputs": "how rain evaporates into clouds and falls again",
+      "metadata": {
+        "relevant": "question ILIKE '%water cycle%' OR answer ILIKE '%water cycle%' OR answer ILIKE '%hydrologic cycle%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0001-331120-001",
+        "0000-243154-000",
+        "0000-242840-000",
+        "0000-248586-000",
+        "0000-242930-000",
+        "0000-028567-003",
+        "0001-000056-000",
+        "0002-027312-000"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.5,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.17782929097302258,
+      "total_duration": 0.3914940357208252,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_black_holes",
+      "inputs": "objects with gravity so strong even light cannot escape",
+      "metadata": {
+        "relevant": "question ILIKE '%black hole%' OR answer ILIKE '%black hole%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0001-020950-001",
+        "0001-007189-000",
+        "0001-243374-001",
+        "0000-029711-001",
+        "0002-354651-001",
+        "0001-097353-001",
+        "0001-322660-001",
+        "0001-161845-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.4300583329750225,
+      "total_duration": 0.5197768211364746,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_binary_search",
+      "inputs": "locate a target by repeatedly halving a sorted array",
+      "metadata": {
+        "relevant": "question ILIKE '%binary search%' OR answer ILIKE '%binary search%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0001-015034-000",
+        "0000-152627-001",
+        "0000-094872-001",
+        "0000-136164-001",
+        "0000-141962-001",
+        "0000-094420-001",
+        "0000-092177-001",
+        "0001-125686-001"
       ],
       "metrics": {},
       "attributes": {},
@@ -335,27 +994,29 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 1.0282606249675155,
-      "total_duration": 1.200058937072754,
+      "task_duration": 0.5195379999931902,
+      "total_duration": 0.6980221271514893,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
       "evaluator_failures": []
     },
     {
-      "name": "paraphrase_pirate",
-      "inputs": "pretend to be a sea captain who loots ships",
+      "name": "merge_sort",
+      "inputs": "merge sort algorithm",
       "metadata": {
-        "relevant": "system ILIKE '%pirate%' OR question ILIKE '%pirate%'"
+        "relevant": "regexp_matches(question, 'merge[ -]?sort', 'i')"
       },
       "expected_output": null,
       "output": [
-        "0000-176125-001",
-        "0001-093810-001",
-        "0001-004844-000",
-        "0002-149462-001",
-        "0001-059001-001",
-        "0001-004918-000"
+        "0001-159052-001",
+        "0000-192049-001",
+        "0000-092177-001",
+        "0000-215339-001",
+        "0000-191460-001",
+        "0000-094420-001",
+        "0000-207548-001",
+        "0000-211463-001"
       ],
       "metrics": {},
       "attributes": {},
@@ -363,6 +1024,506 @@
         "precision": {
           "name": "precision",
           "value": 0.5,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.3060240000486374,
+      "total_duration": 0.4844670295715332,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "dijkstra",
+      "inputs": "Dijkstra algorithm",
+      "metadata": {
+        "relevant": "question ILIKE '%dijkstra%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-098479-000",
+        "0000-224764-001",
+        "0000-011957-001",
+        "0000-023585-001",
+        "0000-122381-000",
+        "0003-008411-000",
+        "0000-093507-001",
+        "0000-069572-000"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.875,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.3057299579959363,
+      "total_duration": 0.48416900634765625,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "python_decorator",
+      "inputs": "Python decorators",
+      "metadata": {
+        "relevant": "question ILIKE '%decorator%' AND question ILIKE '%python%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0002-336456-000",
+        "0002-336856-000",
+        "0002-336648-000",
+        "0002-336716-000",
+        "0001-055413-001",
+        "0002-337097-000",
+        "0002-336907-000",
+        "0000-155001-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.5032168340403587,
+      "total_duration": 0.8183610439300537,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "newton_laws",
+      "inputs": "Newton laws of motion",
+      "metadata": {
+        "relevant": "question ILIKE '%newton%' AND question ILIKE '%law%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0001-073799-001",
+        "0001-085912-001",
+        "0000-247243-000",
+        "0001-071847-001",
+        "0000-106463-000",
+        "0000-233642-001",
+        "0001-103701-001",
+        "0000-222121-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.502764750039205,
+      "total_duration": 0.8178839683532715,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "dna_replication",
+      "inputs": "DNA replication",
+      "metadata": {
+        "relevant": "question ILIKE '%dna%' AND question ILIKE '%replicat%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-135588-001",
+        "0000-083300-000",
+        "0000-033107-000",
+        "0000-033105-000",
+        "0000-083294-000",
+        "0000-033108-000",
+        "0000-083296-000",
+        "0000-081718-000"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.5026592079084367,
+      "total_duration": 0.8178269863128662,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "compound_interest",
+      "inputs": "compound interest",
+      "metadata": {
+        "relevant": "question ILIKE '%compound%' AND question ILIKE '%interest%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0002-205956-001",
+        "0000-020492-001",
+        "0002-205020-001",
+        "0002-300648-001",
+        "0002-208527-001",
+        "0002-201667-001",
+        "0002-302603-001",
+        "0002-299658-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.3811177919851616,
+      "total_duration": 0.5027787685394287,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "french_revolution",
+      "inputs": "French Revolution causes",
+      "metadata": {
+        "relevant": "question ILIKE '%french revolution%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-219074-001",
+        "0000-243419-000",
+        "0000-232565-001",
+        "0000-116640-000",
+        "0000-240514-000",
+        "0000-244591-000",
+        "0000-245354-000",
+        "0000-106713-000"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.7505384999094531,
+      "total_duration": 0.8932068347930908,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "romeo_juliet",
+      "inputs": "Romeo Juliet Shakespeare",
+      "metadata": {
+        "relevant": "question ILIKE '%romeo%' AND question ILIKE '%juliet%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-144316-001",
+        "0003-010943-000",
+        "0000-087406-000",
+        "0000-122900-000",
+        "0001-013310-000",
+        "0000-223539-001",
+        "0002-117028-001",
+        "0002-120949-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.875,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.8926278749713674,
+      "total_duration": 1.196241855621338,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "solar_system",
+      "inputs": "solar system planets",
+      "metadata": {
+        "relevant": "question ILIKE '%solar system%' AND question ILIKE '%planet%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0002-161907-001",
+        "0002-161909-001",
+        "0002-161906-001",
+        "0001-199438-000",
+        "0002-289866-001",
+        "0002-289865-001",
+        "0002-122553-001",
+        "0001-023456-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.8925632919417694,
+      "total_duration": 1.196178913116455,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "climate_change",
+      "inputs": "climate change impacts",
+      "metadata": {
+        "relevant": "question ILIKE '%climate change%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-220085-001",
+        "0000-103712-000",
+        "0000-105464-000",
+        "0000-142337-001",
+        "0000-130514-001",
+        "0000-145139-001",
+        "0001-308648-001",
+        "0000-102238-000"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.8924305000109598,
+      "total_duration": 1.196117877960205,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_merge_sort",
+      "inputs": "recursively split a list and combine ordered halves",
+      "metadata": {
+        "relevant": "regexp_matches(question || ' ' || answer, 'merge[ -]?sort', 'i')"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-094672-001",
+        "0000-133707-001",
+        "0000-129121-001",
+        "0000-141815-001",
+        "0001-103366-001",
+        "0000-207787-001",
+        "0000-093992-001",
+        "0000-199898-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.625,
           "reason": null,
           "source": {
             "name": "SearchRanking",
@@ -383,28 +1544,79 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 1.1999413749435917,
-      "total_duration": 1.5620100498199463,
+      "task_duration": 0.48225079209078103,
+      "total_duration": 0.6658668518066406,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
       "evaluator_failures": []
     },
     {
-      "name": "paraphrase_autumn_poem",
-      "inputs": "short verse about trees in fall",
+      "name": "paraphrase_stack",
+      "inputs": "data structure where the most recently added item comes out first",
       "metadata": {
-        "relevant": "(question ILIKE '%poem%' OR question ILIKE '%haiku%') AND (question ILIKE '%autumn%' OR question ILIKE '%leaves%')"
+        "relevant": "question ILIKE '%stack%' OR answer ILIKE '%last in%first out%' OR answer ILIKE '%lifo%'"
       },
       "expected_output": null,
       "output": [
-        "0001-097716-001",
-        "0000-088648-000",
-        "0001-076085-001",
-        "0000-106558-000",
-        "0002-057337-001",
-        "0000-173887-001",
-        "0000-102273-000"
+        "0000-215822-001",
+        "0000-201570-001",
+        "0000-216005-001",
+        "0001-017846-000",
+        "0000-213514-001",
+        "0001-015880-000",
+        "0000-130529-001",
+        "0000-006694-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.125,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 0.125,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.481835582992062,
+      "total_duration": 0.6653752326965332,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_sql_duplicates",
+      "inputs": "remove repeated records from a database table",
+      "metadata": {
+        "relevant": "(question ILIKE '%sql%' OR answer ILIKE '%sql%') AND question ILIKE '%duplicat%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-098491-000",
+        "0000-197456-001",
+        "0000-212850-001",
+        "0000-138720-001",
+        "0000-192863-001",
+        "0000-098737-000",
+        "0000-207515-001",
+        "0000-193063-001"
       ],
       "metrics": {},
       "attributes": {},
@@ -432,8 +1644,358 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.7315123749431223,
-      "total_duration": 1.093616008758545,
+      "task_duration": 0.39568591699935496,
+      "total_duration": 0.48189282417297363,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_inertia",
+      "inputs": "why an object keeps moving unless something stops it",
+      "metadata": {
+        "relevant": "answer ILIKE '%inertia%' OR answer ILIKE '%newton%first law%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0001-020865-001",
+        "0001-033442-001",
+        "0000-151964-001",
+        "0000-222641-001",
+        "0001-024265-001",
+        "0003-000950-011",
+        "0001-109046-001",
+        "0001-155541-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.625,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.6651945000048727,
+      "total_duration": 1.4879589080810547,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_gravity",
+      "inputs": "why things fall toward the earth",
+      "metadata": {
+        "relevant": "question ILIKE '%gravit%' OR answer ILIKE '%gravit%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0001-101041-001",
+        "0001-048081-001",
+        "0002-019067-001",
+        "0000-242669-000",
+        "0001-084002-001",
+        "0001-018744-001",
+        "0000-114875-000",
+        "0001-244019-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.875,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.8227202909765765,
+      "total_duration": 0.9623231887817383,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_compound_interest",
+      "inputs": "savings earning returns on previous earnings",
+      "metadata": {
+        "relevant": "question ILIKE '%compound interest%' OR answer ILIKE '%compound interest%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-142451-001",
+        "0000-245254-000",
+        "0000-163522-001",
+        "0002-150968-001",
+        "0000-093368-001",
+        "0002-294280-001",
+        "0002-183205-001",
+        "0002-292445-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.125,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 0.5,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.6209132919320837,
+      "total_duration": 0.9229187965393066,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_french_revolution",
+      "inputs": "uprising that overthrew the monarchy in France in 1789",
+      "metadata": {
+        "relevant": "question ILIKE '%french revolution%' OR answer ILIKE '%french revolution%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0001-030488-001",
+        "0001-138270-001",
+        "0000-248393-000",
+        "0002-053023-001",
+        "0001-075678-001",
+        "0001-064764-001",
+        "0001-129838-001",
+        "0001-090828-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.875,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.3798248750390485,
+      "total_duration": 0.47898125648498535,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_romeo_juliet",
+      "inputs": "tragedy of two young lovers from feuding families in Verona",
+      "metadata": {
+        "relevant": "(question ILIKE '%romeo%' AND question ILIKE '%juliet%') OR (answer ILIKE '%romeo%' AND answer ILIKE '%juliet%')"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-242726-000",
+        "0000-247444-000",
+        "0000-240606-000",
+        "0000-230826-001",
+        "0000-114569-000",
+        "0000-109696-000",
+        "0000-227852-001",
+        "0000-106816-000"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.4826005840441212,
+      "total_duration": 0.7845609188079834,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_detective",
+      "inputs": "act like the famous sleuth who lives on Baker Street",
+      "metadata": {
+        "relevant": "system ILIKE '%sherlock%' OR question ILIKE '%sherlock%' OR answer ILIKE '%sherlock holmes%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0001-030042-001",
+        "0001-088005-001",
+        "0000-122344-000",
+        "0002-044261-001",
+        "0000-089377-000",
+        "0002-030117-001",
+        "0002-103417-001",
+        "0001-279939-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.5,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.3374084579991177,
+      "total_duration": 0.47934627532958984,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_greenhouse",
+      "inputs": "how gases trap heat in the atmosphere",
+      "metadata": {
+        "relevant": "question ILIKE '%greenhouse%' OR answer ILIKE '%greenhouse%'"
+      },
+      "expected_output": null,
+      "output": [
+        "0002-031667-001",
+        "0002-103288-001",
+        "0002-006135-001",
+        "0001-326686-001",
+        "0002-090581-001",
+        "0001-318444-000",
+        "0002-082964-001",
+        "0001-223057-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.75,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.44368958298582584,
+      "total_duration": 0.5157709121704102,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,

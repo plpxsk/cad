@@ -71,3 +71,9 @@ The hard suite also grew to 40 cases. All reference queries and example conditio
 ### Reproduce the current suite
 
 With the database built, run `make estimate` and `make vectors` to prepare the sample. The build pays for uncached inputs. Run `python -m evals.run search --compare` for the three-way comparison with paid query embeddings. Run `python -m evals.run search` for local full-database BM25.
+
+## Ranking baseline on all 40 queries
+
+Before revising the relevance rules, full-database BM25 returned 232 relevant results in 320 slots. Exact-term precision was 90.0% and paraphrase precision was 55.0%. Mean reciprocal rank was 0.804. The saved quick search baseline now covers all 40 queries.
+
+Manual inspection found three identical questions among the eight gravity results. The pirate roleplay check accepted a request for a pirate story, and the detective check accepted a factual question about Sherlock Holmes. These errors affect the measurement even when retrieval returns exactly what the scoring rule asks for.
