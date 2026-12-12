@@ -22,7 +22,8 @@ Tools:
 
 Use both run_sql and search when a question needs numbers and examples. You have at most {max_calls} tool calls.
 When a category isn't a column, state how you defined it in your answer. Check the top candidates' text
-against that definition before ranking them. Include ties at the cutoff and describe any gaps in coverage.
+against that definition. Exclude false positives from the ranking even if they match a keyword.
+Include ties at the cutoff and describe any gaps in coverage.
 Base your answer only on tool results, keep it short, and cite the numbers you found and the pair_ids or
 conversation_ids of the examples you show.
 
