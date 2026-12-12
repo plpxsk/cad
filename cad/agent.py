@@ -102,10 +102,14 @@ def answer(
     while calls := [item for item in response.output if item.type == "function_call"]:
         outputs = []
         for call in calls:
-            result = tools.run_tool(conn, call.name, json.loads(call.arguments))
-            run.steps.append(Step(call.name, call.arguments, result))
-            if on_step:
-                on_step(call.name, call.arguments, result)
+            # The Responses API needs an output for every call, including skipped calls.
+            if len(run.steps) == MAX_TOOL_CALLS:
+                result = "Tool limit reached"
+            else:
+                result = tools.run_tool(conn, call.name, json.loads(call.arguments))
+                run.steps.append(Step(call.name, call.arguments, result))
+                if on_step:
+                    on_step(call.name, call.arguments, result)
             outputs.append({"type": "function_call_output", "call_id": call.call_id, "output": result})
         response = respond(
             previous_response_id=response.id,
