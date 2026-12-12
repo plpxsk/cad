@@ -3,7 +3,7 @@
 A simple SQL search agent that answers plain-English questions about the
 [Hermes 3 dataset](https://huggingface.co/datasets/NousResearch/Hermes-3-Dataset), queried locally with DuckDB.
 
-The agent is an LLM with 3 tools: `run_sql`, `search` (BM25 over `QA_PAIRS`) and `describe_schema`.
+The agent is an LLM with 3 tools: `run_sql`, `search` (BM25 by default, optional hybrid search) and `describe_schema`.
 
 For how the parts fit together, see [docs/architecture.md](docs/architecture.md).
 
@@ -29,7 +29,7 @@ python scripts/data/index.py
 
 ## Data
 
-`make data` builds every table in `data/hermes3.duckdb`. It is safe to re-run.
+`make data` builds the three core tables in `data/hermes3.duckdb`. It is safe to re-run.
 
 | Table | One row per | Columns |
 |---|---|---|
@@ -40,6 +40,23 @@ python scripts/data/index.py
 - Conversation ids are `<file>-<row>`, e.g. `0000-000001`; pair ids add the question's `idx`, e.g. `0000-000001-001`.
 - About 9k questions share a boilerplate prompt template; `question` holds just the ask, `raw_question` the full text.
 - `QA_PAIRS` has a DuckDB full-text (BM25) index on `question` and `answer`.
+
+## Search experiments
+
+BM25 runs locally. To compare it with embedding search and reciprocal rank fusion, start with a deterministic sample of 50,000 pairs. The first estimate downloads the tokenizer if needed. The build sends uncached question and answer text to OpenAI. The comparison embeds the 20 queries once and rebuilds the keyword index in memory over the same sample.
+
+```bash
+make estimate                         # uncached tokens and estimated cost
+make vectors                          # paid, requires OPENAI_API_KEY
+python -m evals.run search --compare  # paid query embeddings
+python -m evals.run search            # local BM25 on the full database
+```
+
+Set `PAIRS` to the same count on both Make targets to change the sample size. Each build replaces `QA_VECTORS` with the selected sample. `make data` clears the table and leaves `data/embeddings.duckdb` intact. Rerunning `make vectors` restores matching vectors from that cache, including completed batches from interrupted builds.
+
+After building vectors, try `cad agent --hybrid "Show me examples of how plants make food from sunlight"`. Each search embeds the query through OpenAI. The agent combines keyword matches from all pairs with semantic matches from the embedded sample.
+
+See the [comparison report](docs/reports/improvements.md) for results and limitations.
 
 ## Agent
 
@@ -54,14 +71,14 @@ cad agent "How long are answers about recursion on average? Show one."
 It prints each tool call and a preview of its result, then the answer.
 
 - Model: OpenAI `gpt-6-luna` with low reasoning effort, through the Responses API, set in `cad/agent.py`.
-- Tools: `run_sql`, `search` (BM25 over `QA_PAIRS`) and `describe_schema`.
+- Tools: `run_sql`, `search` (BM25 by default, optional hybrid search) and `describe_schema`.
 - At most 6 tool calls per question; tool errors go back to the model so it can retry.
 - SQL runs on a read-only connection with file and URL access turned off, at most 50 rows and a 30 s timeout.
 - Per-table notes in `cad/tools.py` tell the model how to query each table; add one when it gets a query wrong.
 
 ## Evals
 
-Evals use [pydantic-evals](https://ai.pydantic.dev/evals/) and compare each run with a saved baseline in `evals/baselines/`. They need `OPENAI_API_KEY` and the full database.
+Evals use [pydantic-evals](https://ai.pydantic.dev/evals/) and compare each run with a saved baseline in `evals/baselines/`. Agent suites need `OPENAI_API_KEY` and the full database. The default search suite runs locally.
 
 ```bash
 make eval                                    # quick: every suite once, about 30 s
@@ -74,7 +91,7 @@ python -m evals.run --save                   # keep this run as the new baseline
 |---|---|---|---|
 | `sql` | 12 counting questions | the agent | exact checks |
 | `hard` | 9 questions needing two-level SQL, examples, or finding then measuring | the agent | exact checks |
-| `search` | 9 queries, 4 of them paraphrases that share no words with the matches | the `search` tool alone | precision of the 8 hits and reciprocal rank of the first good one |
+| `search` | 20 queries, 10 exact terms and 10 paraphrases | the `search` tool alone | precision of the 8 hits and reciprocal rank of the first good one |
 
 Agent checks:
 
@@ -99,6 +116,8 @@ scripts/data/index.py     full-text index on QA_PAIRS
 scripts/data/report.py    the summary behind `make report`
 cad/cli.py                the `cad` command
 cad/agent.py              prompt, model settings and tool-calling loop
+cad/embeddings.py         embedding model and dimensions
+cad/search.py             keyword, vector and hybrid ranking
 cad/tools.py              run_sql, search, describe_schema and their limits
 cad/db.py                 the read-only database connection
 cad/display.py            terminal output: tool steps, result tables, answer
@@ -108,5 +127,5 @@ evals/grade.py            the checks each eval case runs
 evals/run.py              runs a suite and compares it with its baseline
 tests/                    tests for the data scripts, tools and eval checks on tiny databases
 docs/reports/data.md      dataset summary with 10 example conversations
-docs/plans/               plans for later work, see TODO.md
+docs/plans/               design notes and checks, see TODO.md
 ```

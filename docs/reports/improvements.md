@@ -1,0 +1,60 @@
+# Agent and search results
+
+## Category questions
+
+The roleplay answer now identifies the longest conversation and all three conversations tied for second place. I checked the message counts and opening prompts directly in DuckDB.
+
+| Check | Before | After |
+|---|---|---|
+| Longest roleplay | Dana Scully and Javier Esposito at 51 messages | Bastion (`0002-346835`) at 59 |
+| Cutoff | Missed Shape Master and included a 49-message conversation | Dana Scully, Javier Esposito and Shape Master all at 51 |
+| Definition | Implicit keyword filter | Named four system prompt patterns and checked conversation excerpts |
+| Tool calls | 6 | 5 |
+
+The earlier result comes from the [original roleplay investigation](../plans/categories.md). The live check used the same question. The prompt patterns can still miss roleplay introduced later in a conversation.
+
+The first math check ranked an unrelated data visualization question first because it mentioned a Mathematics grade. After the instruction to exclude false positives, the repeat check returned math programming tasks about nonagonal numbers and primes. It stated its definition and acknowledged limited coverage. Neither run establishes a dataset-wide maximum for math.
+
+## Tool limit
+
+A regression test simulates two batches requesting five and three tools. The previous loop would execute eight. The new loop executes six, records six steps, and returns a limit message for each skipped request so the model can finish.
+
+## Quick evals
+
+The saved baselines and both early runs passed all 12 SQL cases and all 9 hard cases. These are single runs of the automated checks with `gpt-6-luna` at low effort. They do not grade answer quality with an LLM judge.
+
+| Run | SQL mean input tokens | Hard mean input tokens | SQL mean task time | Hard mean task time |
+|---|---:|---:|---:|---:|
+| Saved baseline | 1,308 | 2,261 | 1.9 s | 2.3 s |
+| Budget and category guidance | 1,475 | 2,594 | 2.2 s | 2.3 s |
+| Explicit exclusion of false positives | 1,497 | 2,746 | 1.6 s | 3.3 s |
+
+The extra guidance increased input tokens. Task times varied between runs, so the timings give no clear evidence of a speed change.
+
+## Search comparison
+
+**Hybrid search found 10 more relevant hits across the 10 paraphrase queries and lost two across the 10 exact-term queries.** It is available through `cad agent --hybrid`. BM25 remains the default for its exact-term performance, full coverage and lack of embedding costs.
+
+All three methods searched the same 50,000 pairs. The comparison rebuilt BM25 on that sample and reused one set of query vectors. Hybrid search combined the top 50 from each method by reciprocal rank fusion.
+
+| Method | Exact precision@8 | Paraphrase precision@8 | Overall precision@8 | Mean reciprocal rank | Mean search time |
+|---|---:|---:|---:|---:|---:|
+| BM25 | 62.50% | 33.75% | 48.13% | 0.788 | 44 ms |
+| Vector | 53.75% | 48.75% | 51.25% | 0.771 | 56 ms |
+| Hybrid | 60.00% | 46.25% | 53.13% | 0.810 | 73 ms |
+
+Hybrid search returned five relevant pirate examples where BM25 returned two. The email regular expression query went from four relevant hits to two. All three methods missed the linked-list paraphrase.
+
+Precision counts hits satisfying each case's SQL condition and divides by eight, even if the tool's character limit shortens the list. Reciprocal rank rewards an early first match. The SQL conditions approximate relevance and can miss good answers. Timings exclude index construction and the query embedding request. Twenty queries give limited evidence about other topics.
+
+### Coverage and cost
+
+The local BM25 run over all 1,011,846 pairs scored 60.6% precision@8 and 0.752 mean reciprocal rank on the expanded suite. The saved baseline covers only nine queries. Neither the original baseline nor the full database run is directly comparable to the three sample scores above.
+
+The CLI searches the full keyword index and adds semantic matches from the embedded subset. Only about 4.9% of pairs have vectors. The sample comparison does not establish a gain for this mixed coverage. The CLI integration test used mocked OpenAI calls and real DuckDB retrieval. The live hybrid agent check was blocked by automatic approval review.
+
+The sample used 17,295,147 input tokens with [text-embedding-3-small](https://developers.openai.com/api/docs/models/text-embedding-3-small) at 512 dimensions. At $0.02 per million tokens the estimated embedding cost was $0.35, excluding agent runs. All 50,000 ids were unique with non-null vectors. A second estimate found zero uncached tokens.
+
+### Reproduce
+
+With the database built, run `make estimate` and `make vectors` to prepare the sample. The build pays for uncached inputs. Run `python -m evals.run search --compare` for the three-way comparison with paid query embeddings. Run `python -m evals.run search` for local full-database BM25.

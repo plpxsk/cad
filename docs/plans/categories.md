@@ -1,6 +1,6 @@
 # Agent: questions about categories that aren't columns
 
-- Status: prompt and table notes implemented. Local SQL confirmed the ranking below. The live roleplay check found Bastion and all three ties. The math check disclosed a borderline keyword match but ranked it first, so the instructions now explicitly exclude false positives.
+- Status: prompt and table notes implemented. Local SQL confirmed the ranking below. The live roleplay check found Bastion and all three ties. The math check disclosed a borderline keyword match but ranked it first, so the instructions now explicitly exclude false positives. A repeat math check excluded unrelated results and stated the limits of its text search.
 - Found: 2026-12-04, in an ad-hoc run of `cad agent`.
 - Problem: when a question names a category the data has no column for (roleplay, math, coding, …), the agent picks a keyword definition without saying so, and can give a confident but incomplete answer.
 

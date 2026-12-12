@@ -127,7 +127,6 @@ The agent queries these tables:
 | `evals/` | Eval suites, checks and baselines, run by `make eval` and `make eval-full` |
 | `tests/` | Tests on small throwaway databases; no network or API key needed |
 
-## Planned
+## Search and categories
 
-- Search by meaning as well as keywords, by combining keyword search with embeddings. See [plans/search.md](plans/search.md).
-- Clearer answers about categories the data has no column for, such as roleplay. See [plans/categories.md](plans/categories.md).
+The [search experiment](plans/search.md) compares BM25, exact cosine similarity and reciprocal rank fusion on a shared sample. The [category guidance](plans/categories.md) asks the agent to define inferred categories and check its top matches. See [results](reports/improvements.md).
