@@ -81,3 +81,16 @@ Manual inspection found three identical questions among the eight gravity result
 ### Revised relevance checks
 
 The revised rules require roleplay intent for pirate and detective prompts, check multiple parts of prompts such as autumn haiku, and allow descriptions of algorithms and recurrences without their names. The new unique precision metric gives credit only once per relevant question after trimming and lowercasing. The same BM25 results now score 70.9% precision, 68.1% unique precision and 0.779 mean reciprocal rank. This change comes entirely from grading. SQL rules remain proxies for human judgments.
+
+### Ranking experiments
+
+I compared the top 50 candidates for each query on the full database with the same revised relevance rules. I tested conversation deduplication separately. It changed no top-eight results, since repeated questions belonged to different conversations.
+
+| Ranking | Relevant hits / 320 | Distinct questions / 320 | Mean reciprocal rank |
+|---|---:|---:|---:|
+| Original BM25 | 227 | 309 | 0.779 |
+| Original BM25, distinct questions | 225 | 320 | 0.780 |
+| Double question weight | 233 | 307 | 0.792 |
+| Double question weight, distinct questions | 232 | 320 | 0.794 |
+
+The last configuration returned 14 more distinct relevant questions than baseline (232 versus 218). It gives up one relevant hit compared with weighting alone to avoid repeated prompts. The normal search eval confirmed the result. This small suite was used for tuning, so the gain needs validation on fresh queries. Hybrid search uses the revised keyword ranking, but its relative performance has not been remeasured.

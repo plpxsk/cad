@@ -7,7 +7,9 @@ SYSTEM_CHARS = 160
 
 BM25 = """
 SELECT * FROM (
-    SELECT pair_id, fts_main_QA_PAIRS.match_bm25(pair_id, $query) AS score
+    SELECT pair_id, fts_main_QA_PAIRS.match_bm25(
+        pair_id, $query, field_weights := map(['question', 'answer'], [2.0, 1.0])
+    ) AS score
     FROM QA_PAIRS
 )
 WHERE score IS NOT NULL
@@ -38,6 +40,7 @@ SNIPPETS = """
 SELECT pair_id, conversation_id, round(score, {decimals}) AS score,
        question, answer, system
 FROM QA_PAIRS JOIN ({ranking}) AS matches USING (pair_id)
+QUALIFY row_number() OVER (PARTITION BY lower(trim(question)) ORDER BY matches.score DESC, pair_id) = 1
 ORDER BY matches.score DESC, pair_id
 LIMIT $hits
 """

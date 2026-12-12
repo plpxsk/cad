@@ -74,7 +74,7 @@ It prints each tool call and a preview of its result, then the answer.
 - Tools: `run_sql`, `search` (BM25 by default, optional hybrid search) and `describe_schema`.
 - At most 6 tool calls per question; tool errors go back to the model so it can retry.
 - SQL runs on a read-only connection with file and URL access turned off and a 30 s timeout. SQL results that exceed 50 rows or 4,000 characters carry a `truncated` flag. A single oversized first row returns a request to narrow the query.
-- Search returns up to eight pairs. Ellipses mark shortened text. A matching system prompt appears alongside the question and answer.
+- Search returns up to eight distinct questions. BM25 weights question matches twice as heavily as answer matches. Ellipses mark shortened text. A matching system prompt appears alongside the question and answer.
 - Per-table notes in `cad/tools.py` tell the model how to query each table; add one when it gets a query wrong.
 
 ## Evals

@@ -127,7 +127,7 @@ def test_search_retains_eight_long_matches_and_system_context():
         conn.execute("""
             CREATE TABLE QA_PAIRS AS
             SELECT i::VARCHAR AS pair_id, i::VARCHAR AS conversation_id,
-                   repeat('prefix ', 80) || 'Sea Captain' || repeat(' suffix', 80) AS question,
+                   i::VARCHAR || repeat('prefix ', 80) || 'Sea Captain' || repeat(' suffix', 80) AS question,
                    repeat('prefix ', 80) || 'captain' || repeat(' suffix', 80) AS answer,
                    CASE WHEN i = 0 THEN 'Act as a sea captain' ELSE 'Be brief' END AS system
             FROM range(8) AS t(i)
@@ -154,3 +154,18 @@ def test_semantic_hit_without_literal_match_keeps_the_ask():
     hit = search_hit(("a", "b", 1, question, answer, None), "synopsis")
     assert hit["question"].startswith("Context ") and hit["question"].endswith(" Summarize this.")
     assert hit["answer"].startswith("Summary ") and hit["answer"].endswith(" …")
+
+
+def test_search_prefers_question_matches_and_removes_repeated_prompts():
+    with duckdb.connect() as conn:
+        conn.execute("LOAD fts")
+        conn.execute("""
+            CREATE TABLE QA_PAIRS AS SELECT * FROM (VALUES
+                ('a', '1', 'example', 'orchard', NULL),
+                ('b', '2', 'orchard', 'example', NULL),
+                ('c', '3', ' Orchard ', 'example', NULL)
+            ) t(pair_id, conversation_id, question, answer, system)
+        """)
+        conn.execute("PRAGMA create_fts_index('QA_PAIRS', 'pair_id', 'question', 'answer')")
+        hits = json.loads(tools.search(conn, "orchard"))
+        assert [hit["pair_id"] for hit in hits] == ["b", "a"]
