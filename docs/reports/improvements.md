@@ -77,3 +77,7 @@ With the database built, run `make estimate` and `make vectors` to prepare the s
 Before revising the relevance rules, full-database BM25 returned 232 relevant results in 320 slots. Exact-term precision was 90.0% and paraphrase precision was 55.0%. Mean reciprocal rank was 0.804. The saved quick search baseline now covers all 40 queries.
 
 Manual inspection found three identical questions among the eight gravity results. The pirate roleplay check accepted a request for a pirate story, and the detective check accepted a factual question about Sherlock Holmes. These errors affect the measurement even when retrieval returns exactly what the scoring rule asks for.
+
+### Revised relevance checks
+
+The revised rules require roleplay intent for pirate and detective prompts, check multiple parts of prompts such as autumn haiku, and allow descriptions of algorithms and recurrences without their names. The new unique precision metric gives credit only once per relevant question after trimming and lowercasing. The same BM25 results now score 70.9% precision, 68.1% unique precision and 0.779 mean reciprocal rank. This change comes entirely from grading. SQL rules remain proxies for human judgments.

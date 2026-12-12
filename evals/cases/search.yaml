@@ -12,7 +12,9 @@ cases:
   - name: haiku
     inputs: haiku autumn
     metadata:
-      relevant: question ILIKE '%haiku%'
+      relevant: >-
+        (question ILIKE '%haiku%' OR answer ILIKE '%haiku%')
+        AND regexp_matches(question, 'autumn|fall', 'i')
   - name: sql_join
     inputs: SQL join tables
     metadata:
@@ -20,7 +22,7 @@ cases:
   - name: binary_search_tree
     inputs: binary search tree insert
     metadata:
-      relevant: question ILIKE '%binary search tree%'
+      relevant: question ILIKE '%binary search tree%' AND (question ILIKE '%insert%' OR answer ILIKE '%insert%')
   - name: paraphrase_linked_list
     inputs: flip the order of nodes in a chain
     metadata:
@@ -32,7 +34,8 @@ cases:
   - name: paraphrase_pirate
     inputs: pretend to be a sea captain who loots ships
     metadata:
-      relevant: system ILIKE '%pirate%' OR question ILIKE '%pirate%'
+      relevant: >-
+        regexp_matches(concat_ws(' ', system, question), '(you are|act as|pretend|role.?play|play the role).{0,100}pirate', 'is')
   - name: paraphrase_autumn_poem
     inputs: short verse about trees in fall
     metadata:
@@ -44,7 +47,7 @@ cases:
   - name: bayes
     inputs: Bayes theorem
     metadata:
-      relevant: question ILIKE '%bayes%'
+      relevant: regexp_matches(question || ' ' || answer, 'bayes.{0,5}theorem', 'i')
   - name: fibonacci
     inputs: Fibonacci sequence
     metadata:
@@ -60,15 +63,20 @@ cases:
   - name: paraphrase_fibonacci
     inputs: sequence where each term sums the previous two
     metadata:
-      relevant: question ILIKE '%fibonacci%' OR answer ILIKE '%fibonacci%'
+      relevant: >-
+        question ILIKE '%fibonacci%' OR answer ILIKE '%fibonacci%'
+        OR regexp_matches(question, 'sum of (the )?(previous|preceding) two (terms|numbers)', 'i')
   - name: paraphrase_palindrome
     inputs: check whether a word reads the same backwards
     metadata:
-      relevant: question ILIKE '%palindrome%' OR answer ILIKE '%palindrome%'
+      relevant: >-
+        question ILIKE '%palindrome%' OR answer ILIKE '%palindrome%'
+        OR regexp_matches(question, 'same (when read )?(forward|backward)', 'i')
   - name: paraphrase_shortest_path
     inputs: cheapest route between vertices in a weighted network
     metadata:
-      relevant: question ILIKE '%shortest path%' OR answer ILIKE '%dijkstra%'
+      relevant: >-
+        regexp_matches(question || ' ' || answer, 'shortest (path|route)|dijkstra|bellman.ford', 'i')
   - name: paraphrase_water_cycle
     inputs: how rain evaporates into clouds and falls again
     metadata:
@@ -156,7 +164,8 @@ cases:
   - name: paraphrase_detective
     inputs: act like the famous sleuth who lives on Baker Street
     metadata:
-      relevant: system ILIKE '%sherlock%' OR question ILIKE '%sherlock%' OR answer ILIKE '%sherlock holmes%'
+      relevant: >-
+        regexp_matches(concat_ws(' ', system, question), '(you are|act as|pretend|role.?play|play the role).{0,100}sherlock', 'is')
   - name: paraphrase_greenhouse
     inputs: how gases trap heat in the atmosphere
     metadata:

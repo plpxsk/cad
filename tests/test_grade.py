@@ -87,7 +87,7 @@ def test_within_tool_limit():
 def test_search_ranking(conn):
     hits = ["0000-000002-000", "0000-000001-001"]
     scores = grade.SearchRanking(conn).evaluate(context(hits, relevant="question ILIKE '%linked list%'"))
-    assert scores == {"precision": 1 / tools.SEARCH_HITS, "reciprocal_rank": 0.5}
+    assert scores == {"precision": 1 / tools.SEARCH_HITS, "unique_precision": 1 / tools.SEARCH_HITS, "reciprocal_rank": 0.5}
 
 
 def test_same_rows_evaluator_compares_decimals_with_floats(conn):
@@ -102,3 +102,11 @@ def test_required_citations_include_every_tie(conn):
     assert not check.evaluate(context(run, required_ids=required)).value
     run.answer += " Tied with 0000-000002-000."
     assert check.evaluate(context(run, required_ids=required)).value
+
+
+def test_duplicate_questions_only_count_once_for_unique_precision():
+    with duckdb.connect() as conn:
+        conn.execute("CREATE TABLE QA_PAIRS AS SELECT * FROM (VALUES ('a', 'Same'), ('b', ' same ')) t(pair_id, question)")
+        scores = grade.SearchRanking(conn).evaluate(context(["a", "b"], relevant="true"))
+    assert scores["precision"] == 2 / tools.SEARCH_HITS
+    assert scores["unique_precision"] == 1 / tools.SEARCH_HITS

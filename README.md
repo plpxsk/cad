@@ -92,7 +92,7 @@ python -m evals.run --save                   # keep this run as the new baseline
 |---|---|---|---|
 | `sql` | 12 counting questions | the agent | exact checks |
 | `hard` | 40 questions covering categories, ties, false premises, multi-step SQL and examples | the agent | exact checks |
-| `search` | 40 queries, 20 exact terms and 20 paraphrases | the `search` tool alone | precision of the 8 hits and reciprocal rank of the first good one |
+| `search` | 40 queries, 20 exact terms and 20 paraphrases | the `search` tool alone | precision@8, precision counting distinct questions, and reciprocal rank of the first relevant hit |
 
 Agent checks:
 

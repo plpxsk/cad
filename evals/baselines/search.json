@@ -31,6 +31,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -44,8 +54,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.6183487500529736,
-      "total_duration": 0.8679940700531006,
+      "task_duration": 0.5468795419437811,
+      "total_duration": 0.7140569686889648,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -81,49 +91,9 @@
           },
           "evaluator_version": null
         },
-        "reciprocal_rank": {
-          "name": "reciprocal_rank",
-          "value": 1.0,
-          "reason": null,
-          "source": {
-            "name": "SearchRanking",
-            "arguments": null
-          },
-          "evaluator_version": null
-        }
-      },
-      "labels": {},
-      "assertions": {},
-      "task_duration": 0.5134073339868337,
-      "total_duration": 0.6185300350189209,
-      "source_case_name": null,
-      "trace_id": null,
-      "span_id": null,
-      "evaluator_failures": []
-    },
-    {
-      "name": "haiku",
-      "inputs": "haiku autumn",
-      "metadata": {
-        "relevant": "question ILIKE '%haiku%'"
-      },
-      "expected_output": null,
-      "output": [
-        "0000-176788-001",
-        "0000-139330-001",
-        "0000-137587-001",
-        "0000-224383-001",
-        "0000-133606-001",
-        "0000-135859-001",
-        "0000-134870-001",
-        "0002-121294-001"
-      ],
-      "metrics": {},
-      "attributes": {},
-      "scores": {
-        "precision": {
-          "name": "precision",
-          "value": 1.0,
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.875,
           "reason": null,
           "source": {
             "name": "SearchRanking",
@@ -144,8 +114,68 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.6183250840986148,
-      "total_duration": 0.8679428100585938,
+      "task_duration": 0.4449559170752764,
+      "total_duration": 0.5471081733703613,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "haiku",
+      "inputs": "haiku autumn",
+      "metadata": {
+        "relevant": "(question ILIKE '%haiku%' OR answer ILIKE '%haiku%') AND regexp_matches(question, 'autumn|fall', 'i')"
+      },
+      "expected_output": null,
+      "output": [
+        "0000-176788-001",
+        "0000-139330-001",
+        "0000-137587-001",
+        "0000-224383-001",
+        "0000-133606-001",
+        "0000-135859-001",
+        "0000-134870-001",
+        "0002-121294-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.75,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.75,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.5469380830181763,
+      "total_duration": 0.7140569686889648,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -181,6 +211,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.875,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -194,8 +234,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.618174166069366,
-      "total_duration": 0.8678789138793945,
+      "task_duration": 0.5468969580251724,
+      "total_duration": 0.714019775390625,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -205,7 +245,7 @@
       "name": "binary_search_tree",
       "inputs": "binary search tree insert",
       "metadata": {
-        "relevant": "question ILIKE '%binary search tree%'"
+        "relevant": "question ILIKE '%binary search tree%' AND (question ILIKE '%insert%' OR answer ILIKE '%insert%')"
       },
       "expected_output": null,
       "output": [
@@ -231,6 +271,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.75,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 0.5,
@@ -244,8 +294,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.5823031669715419,
-      "total_duration": 0.7716331481933594,
+      "task_duration": 0.48884683300275356,
+      "total_duration": 0.6842861175537109,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -281,6 +331,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 0.0,
@@ -294,8 +354,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.40255245799198747,
-      "total_duration": 0.5820701122283936,
+      "task_duration": 0.4883095419500023,
+      "total_duration": 0.6838128566741943,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -331,6 +391,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -344,8 +414,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.6815841669449583,
-      "total_duration": 0.7715089321136475,
+      "task_duration": 0.683633083011955,
+      "total_duration": 0.7960569858551025,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -355,7 +425,7 @@
       "name": "paraphrase_pirate",
       "inputs": "pretend to be a sea captain who loots ships",
       "metadata": {
-        "relevant": "system ILIKE '%pirate%' OR question ILIKE '%pirate%'"
+        "relevant": "regexp_matches(concat_ws(' ', system, question), '(you are|act as|pretend|role.?play|play the role).{0,100}pirate', 'is')"
       },
       "expected_output": null,
       "output": [
@@ -373,7 +443,17 @@
       "scores": {
         "precision": {
           "name": "precision",
-          "value": 0.75,
+          "value": 0.5,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.5,
           "reason": null,
           "source": {
             "name": "SearchRanking",
@@ -394,8 +474,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.5819419589824975,
-      "total_duration": 0.7712173461914062,
+      "task_duration": 0.4634482910623774,
+      "total_duration": 0.48844003677368164,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -431,6 +511,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 0.0,
@@ -444,8 +534,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.6666914590168744,
-      "total_duration": 0.8988189697265625,
+      "task_duration": 0.3888384170131758,
+      "total_duration": 0.6116359233856201,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -481,6 +571,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.625,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 0.5,
@@ -494,8 +594,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.42827537504490465,
-      "total_duration": 0.5769319534301758,
+      "task_duration": 0.49991112505085766,
+      "total_duration": 0.6727070808410645,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -505,7 +605,7 @@
       "name": "bayes",
       "inputs": "Bayes theorem",
       "metadata": {
-        "relevant": "question ILIKE '%bayes%'"
+        "relevant": "regexp_matches(question || ' ' || answer, 'bayes.{0,5}theorem', 'i')"
       },
       "expected_output": null,
       "output": [
@@ -523,7 +623,17 @@
       "scores": {
         "precision": {
           "name": "precision",
-          "value": 0.625,
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 1.0,
           "reason": null,
           "source": {
             "name": "SearchRanking",
@@ -544,8 +654,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.33192841697018594,
-      "total_duration": 0.42842602729797363,
+      "task_duration": 0.49994083400815725,
+      "total_duration": 0.6726851463317871,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -581,6 +691,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -594,8 +714,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.4282476659864187,
-      "total_duration": 0.576807975769043,
+      "task_duration": 0.4987144999904558,
+      "total_duration": 0.6714680194854736,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -631,6 +751,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -644,8 +774,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.23209083289839327,
-      "total_duration": 0.3703749179840088,
+      "task_duration": 0.5162607920356095,
+      "total_duration": 0.7989327907562256,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -681,6 +811,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.75,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -694,8 +834,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.5502820420078933,
-      "total_duration": 0.7381832599639893,
+      "task_duration": 0.5157433750573546,
+      "total_duration": 0.7984960079193115,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -705,12 +845,12 @@
       "name": "paraphrase_fibonacci",
       "inputs": "sequence where each term sums the previous two",
       "metadata": {
-        "relevant": "question ILIKE '%fibonacci%' OR answer ILIKE '%fibonacci%'"
+        "relevant": "question ILIKE '%fibonacci%' OR answer ILIKE '%fibonacci%' OR regexp_matches(question, 'sum of (the )?(previous|preceding) two (terms|numbers)', 'i')"
       },
       "expected_output": null,
       "output": [
-        "0000-013090-001",
         "0002-335523-000",
+        "0000-013090-001",
         "0002-215903-001",
         "0000-022726-001",
         "0000-008830-001",
@@ -723,6 +863,16 @@
       "scores": {
         "precision": {
           "name": "precision",
+          "value": 0.25,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "unique_precision": {
+          "name": "unique_precision",
           "value": 0.25,
           "reason": null,
           "source": {
@@ -744,8 +894,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.41309579205699265,
-      "total_duration": 0.5504331588745117,
+      "task_duration": 0.42074850003700703,
+      "total_duration": 0.5158171653747559,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -755,7 +905,7 @@
       "name": "paraphrase_palindrome",
       "inputs": "check whether a word reads the same backwards",
       "metadata": {
-        "relevant": "question ILIKE '%palindrome%' OR answer ILIKE '%palindrome%'"
+        "relevant": "question ILIKE '%palindrome%' OR answer ILIKE '%palindrome%' OR regexp_matches(question, 'same (when read )?(forward|backward)', 'i')"
       },
       "expected_output": null,
       "output": [
@@ -781,6 +931,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.875,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -794,8 +954,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.4147840830264613,
-      "total_duration": 0.6026098728179932,
+      "task_duration": 0.5155907499138266,
+      "total_duration": 0.7983238697052002,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -805,7 +965,7 @@
       "name": "paraphrase_shortest_path",
       "inputs": "cheapest route between vertices in a weighted network",
       "metadata": {
-        "relevant": "question ILIKE '%shortest path%' OR answer ILIKE '%dijkstra%'"
+        "relevant": "regexp_matches(question || ' ' || answer, 'shortest (path|route)|dijkstra|bellman.ford', 'i')"
       },
       "expected_output": null,
       "output": [
@@ -831,6 +991,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.375,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 0.3333333333333333,
@@ -844,8 +1014,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.5986109999939799,
-      "total_duration": 0.7764468193054199,
+      "task_duration": 0.4201842499896884,
+      "total_duration": 0.5039269924163818,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -881,6 +1051,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.5,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -894,8 +1074,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.17782929097302258,
-      "total_duration": 0.3914940357208252,
+      "task_duration": 0.5031139589846134,
+      "total_duration": 0.7936117649078369,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -931,6 +1111,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -944,8 +1134,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.4300583329750225,
-      "total_duration": 0.5197768211364746,
+      "task_duration": 0.5033352089812979,
+      "total_duration": 0.7936351299285889,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -981,6 +1171,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.75,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -994,8 +1194,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.5195379999931902,
-      "total_duration": 0.6980221271514893,
+      "task_duration": 0.5032416669419035,
+      "total_duration": 0.7935950756072998,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1031,6 +1231,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.5,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -1044,8 +1254,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.3060240000486374,
-      "total_duration": 0.4844670295715332,
+      "task_duration": 0.44468062510713935,
+      "total_duration": 0.6426849365234375,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1081,6 +1291,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.875,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -1094,8 +1314,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.3057299579959363,
-      "total_duration": 0.48416900634765625,
+      "task_duration": 0.3456127499230206,
+      "total_duration": 0.44432616233825684,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1131,6 +1351,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -1144,8 +1374,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.5032168340403587,
-      "total_duration": 0.8183610439300537,
+      "task_duration": 0.4442257909104228,
+      "total_duration": 0.6421599388122559,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1181,6 +1411,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.75,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -1194,8 +1434,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.502764750039205,
-      "total_duration": 0.8178839683532715,
+      "task_duration": 0.444181332946755,
+      "total_duration": 0.6421229839324951,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1231,6 +1471,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -1244,8 +1494,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.5026592079084367,
-      "total_duration": 0.8178269863128662,
+      "task_duration": 0.41294029203709215,
+      "total_duration": 0.6639399528503418,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1281,6 +1531,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -1294,8 +1554,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.3811177919851616,
-      "total_duration": 0.5027787685394287,
+      "task_duration": 0.4124642079696059,
+      "total_duration": 0.6634688377380371,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1331,6 +1591,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.75,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -1344,8 +1614,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.7505384999094531,
-      "total_duration": 0.8932068347930908,
+      "task_duration": 0.3257270830217749,
+      "total_duration": 0.4125361442565918,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1381,6 +1651,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.75,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -1394,8 +1674,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.8926278749713674,
-      "total_duration": 1.196241855621338,
+      "task_duration": 0.41230650001671165,
+      "total_duration": 0.6633768081665039,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1431,6 +1711,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -1444,8 +1734,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.8925632919417694,
-      "total_duration": 1.196178913116455,
+      "task_duration": 0.5271056659985334,
+      "total_duration": 0.8493890762329102,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1481,6 +1771,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 1.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -1494,8 +1794,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.8924305000109598,
-      "total_duration": 1.196117877960205,
+      "task_duration": 0.3872894999803975,
+      "total_duration": 0.5268650054931641,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1531,6 +1831,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.625,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 0.5,
@@ -1544,8 +1854,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.48225079209078103,
-      "total_duration": 0.6658668518066406,
+      "task_duration": 0.5267227499280125,
+      "total_duration": 0.8489210605621338,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1581,6 +1891,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.125,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 0.125,
@@ -1594,8 +1914,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.481835582992062,
-      "total_duration": 0.6653752326965332,
+      "task_duration": 0.5267284590518102,
+      "total_duration": 0.8489158153533936,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1631,6 +1951,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 0.0,
@@ -1644,8 +1974,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.39568591699935496,
-      "total_duration": 0.48189282417297363,
+      "task_duration": 0.38229579105973244,
+      "total_duration": 0.48604297637939453,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1681,6 +2011,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.625,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -1694,8 +2034,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.6651945000048727,
-      "total_duration": 1.4879589080810547,
+      "task_duration": 0.48550549999345094,
+      "total_duration": 1.4629151821136475,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1731,6 +2071,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.625,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -1744,8 +2094,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.8227202909765765,
-      "total_duration": 0.9623231887817383,
+      "task_duration": 0.48555670806672424,
+      "total_duration": 1.4629089832305908,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1781,6 +2131,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.125,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 0.5,
@@ -1794,8 +2154,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.6209132919320837,
-      "total_duration": 0.9229187965393066,
+      "task_duration": 0.48557104100473225,
+      "total_duration": 1.4629111289978027,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1831,6 +2191,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.875,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -1844,8 +2214,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.3798248750390485,
-      "total_duration": 0.47898125648498535,
+      "task_duration": 0.41188704199157655,
+      "total_duration": 0.6360368728637695,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1881,49 +2251,9 @@
           },
           "evaluator_version": null
         },
-        "reciprocal_rank": {
-          "name": "reciprocal_rank",
+        "unique_precision": {
+          "name": "unique_precision",
           "value": 1.0,
-          "reason": null,
-          "source": {
-            "name": "SearchRanking",
-            "arguments": null
-          },
-          "evaluator_version": null
-        }
-      },
-      "labels": {},
-      "assertions": {},
-      "task_duration": 0.4826005840441212,
-      "total_duration": 0.7845609188079834,
-      "source_case_name": null,
-      "trace_id": null,
-      "span_id": null,
-      "evaluator_failures": []
-    },
-    {
-      "name": "paraphrase_detective",
-      "inputs": "act like the famous sleuth who lives on Baker Street",
-      "metadata": {
-        "relevant": "system ILIKE '%sherlock%' OR question ILIKE '%sherlock%' OR answer ILIKE '%sherlock holmes%'"
-      },
-      "expected_output": null,
-      "output": [
-        "0001-030042-001",
-        "0001-088005-001",
-        "0000-122344-000",
-        "0002-044261-001",
-        "0000-089377-000",
-        "0002-030117-001",
-        "0002-103417-001",
-        "0001-279939-001"
-      ],
-      "metrics": {},
-      "attributes": {},
-      "scores": {
-        "precision": {
-          "name": "precision",
-          "value": 0.5,
           "reason": null,
           "source": {
             "name": "SearchRanking",
@@ -1944,8 +2274,68 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.3374084579991177,
-      "total_duration": 0.47934627532958984,
+      "task_duration": 0.4116440829820931,
+      "total_duration": 0.6357390880584717,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "paraphrase_detective",
+      "inputs": "act like the famous sleuth who lives on Baker Street",
+      "metadata": {
+        "relevant": "regexp_matches(concat_ws(' ', system, question), '(you are|act as|pretend|role.?play|play the role).{0,100}sherlock', 'is')"
+      },
+      "expected_output": null,
+      "output": [
+        "0001-030042-001",
+        "0001-088005-001",
+        "0000-122344-000",
+        "0002-044261-001",
+        "0000-089377-000",
+        "0002-030117-001",
+        "0002-103417-001",
+        "0001-279939-001"
+      ],
+      "metrics": {},
+      "attributes": {},
+      "scores": {
+        "precision": {
+          "name": "precision",
+          "value": 0.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "reciprocal_rank": {
+          "name": "reciprocal_rank",
+          "value": 0.0,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "labels": {},
+      "assertions": {},
+      "task_duration": 0.41164495795965195,
+      "total_duration": 0.6357250213623047,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1981,6 +2371,16 @@
           },
           "evaluator_version": null
         },
+        "unique_precision": {
+          "name": "unique_precision",
+          "value": 0.75,
+          "reason": null,
+          "source": {
+            "name": "SearchRanking",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "reciprocal_rank": {
           "name": "reciprocal_rank",
           "value": 1.0,
@@ -1994,8 +2394,8 @@
       },
       "labels": {},
       "assertions": {},
-      "task_duration": 0.44368958298582584,
-      "total_duration": 0.5157709121704102,
+      "task_duration": 0.2978920419700444,
+      "total_duration": 0.41169309616088867,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,

@@ -138,11 +138,15 @@ class SearchRanking(Unsaved, Evaluator):
 
     def evaluate(self, ctx: EvaluatorContext) -> dict[str, float]:
         hits = ctx.output
-        sql = f"SELECT pair_id FROM QA_PAIRS WHERE list_contains($ids, pair_id) AND ({ctx.metadata['relevant']})"
+        sql = f"""
+            SELECT pair_id, lower(trim(question))
+            FROM QA_PAIRS WHERE list_contains($ids, pair_id) AND ({ctx.metadata['relevant']})
+        """
         with self.conn.cursor() as cursor:
-            relevant = {id for (id,) in cursor.execute(sql, {"ids": hits}).fetchall()}
+            relevant = dict(cursor.execute(sql, {"ids": hits}).fetchall())
         ranks = [rank for rank, id in enumerate(hits, start=1) if id in relevant]
         return {
             "precision": len(relevant) / tools.SEARCH_HITS,
+            "unique_precision": len(set(relevant.values())) / tools.SEARCH_HITS,
             "reciprocal_rank": 1 / ranks[0] if ranks else 0.0,
         }
