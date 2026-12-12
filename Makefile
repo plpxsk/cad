@@ -1,4 +1,4 @@
-.PHONY: setup data report test eval eval-full
+.PHONY: setup data estimate vectors report test eval eval-full
 
 setup:
 	python3 -m venv .venv
@@ -20,3 +20,11 @@ eval:
 
 eval-full:
 	.venv/bin/python -m evals.run --full
+
+PAIRS ?= 50000
+
+estimate:
+	.venv/bin/python scripts/data/vectors.py --pairs $(PAIRS)
+
+vectors:
+	.venv/bin/python scripts/data/vectors.py --pairs $(PAIRS) --build

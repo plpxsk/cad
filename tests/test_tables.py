@@ -70,3 +70,9 @@ def test_unmatched_template_and_raw_text_are_kept(conn):
     assert questions(conn)["0000-000004-000"] == f"{BOILERPLATE} but no user line"
     (raw,) = conn.execute("SELECT raw_question FROM QA_PAIRS WHERE pair_id = '0000-000002-000'").fetchone()
     assert raw.startswith(BOILERPLATE)
+
+
+def test_rebuilding_pairs_removes_stale_vectors(conn):
+    conn.execute("CREATE TABLE QA_VECTORS AS SELECT pair_id FROM QA_PAIRS")
+    tables.build_qa_pairs(conn)
+    assert ("QA_VECTORS",) not in conn.execute("SHOW TABLES").fetchall()
