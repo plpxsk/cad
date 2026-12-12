@@ -38,3 +38,47 @@ cases:
     inputs: short verse about trees in fall
     metadata:
       relevant: (question ILIKE '%poem%' OR question ILIKE '%haiku%') AND (question ILIKE '%autumn%' OR question ILIKE '%leaves%')
+  - name: quicksort
+    inputs: quicksort algorithm
+    metadata:
+      relevant: question ILIKE '%quicksort%' OR question ILIKE '%quick sort%'
+  - name: bayes
+    inputs: Bayes theorem
+    metadata:
+      relevant: question ILIKE '%bayes%'
+  - name: fibonacci
+    inputs: Fibonacci sequence
+    metadata:
+      relevant: question ILIKE '%fibonacci%'
+  - name: regex
+    inputs: regular expression email
+    metadata:
+      relevant: (question ILIKE '%regex%' OR question ILIKE '%regular expression%') AND question ILIKE '%email%'
+  - name: black_holes
+    inputs: black holes
+    metadata:
+      relevant: question ILIKE '%black hole%'
+  - name: paraphrase_fibonacci
+    inputs: sequence where each term sums the previous two
+    metadata:
+      relevant: question ILIKE '%fibonacci%' OR answer ILIKE '%fibonacci%'
+  - name: paraphrase_palindrome
+    inputs: check whether a word reads the same backwards
+    metadata:
+      relevant: question ILIKE '%palindrome%' OR answer ILIKE '%palindrome%'
+  - name: paraphrase_shortest_path
+    inputs: cheapest route between vertices in a weighted network
+    metadata:
+      relevant: question ILIKE '%shortest path%' OR answer ILIKE '%dijkstra%'
+  - name: paraphrase_water_cycle
+    inputs: how rain evaporates into clouds and falls again
+    metadata:
+      relevant: question ILIKE '%water cycle%' OR answer ILIKE '%water cycle%' OR answer ILIKE '%hydrologic cycle%'
+  - name: paraphrase_black_holes
+    inputs: objects with gravity so strong even light cannot escape
+    metadata:
+      relevant: question ILIKE '%black hole%' OR answer ILIKE '%black hole%'
+  - name: paraphrase_binary_search
+    inputs: locate a target by repeatedly halving a sorted array
+    metadata:
+      relevant: question ILIKE '%binary search%' OR answer ILIKE '%binary search%'

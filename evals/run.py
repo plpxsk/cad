@@ -13,12 +13,14 @@ from pathlib import Path
 
 import duckdb
 from dotenv import load_dotenv
+from openai import OpenAI
 from pydantic_evals import Dataset, increment_eval_metric
 from pydantic_evals.evaluators import LLMJudge
 from pydantic_evals.reporting import EvaluationReport, EvaluationReportAdapter
 
-from cad import agent, db, tools
+from cad import agent, db, embeddings, tools
 from evals.grade import CitedIdsExist, ExampleCited, SameRows, SearchRanking, WithinToolLimit
+from scripts.data.index import build_search_index
 
 HERE = Path(__file__).parent
 AGENT_SUITES = ["sql", "hard"]
@@ -51,7 +53,11 @@ def parse() -> argparse.Namespace:
     parser.add_argument("--full", action="store_true", help=f"{FULL_REPEAT} runs per case, LLM judge, reasons")
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--save", action="store_true", help="overwrite the baselines with this run")
-    return parser.parse_args()
+    parser.add_argument("--compare", action="store_true", help="compare search modes on QA_VECTORS (paid query embeddings)")
+    args = parser.parse_args()
+    if args.compare and (args.suites != ["search"] or args.save or args.full):
+        parser.error("use --compare with search alone, without --save or --full")
+    return args
 
 
 def agent_task(conn: duckdb.DuckDBPyConnection, model: str, effort: str) -> Callable[[str], agent.Run]:
@@ -68,12 +74,32 @@ def agent_task(conn: duckdb.DuckDBPyConnection, model: str, effort: str) -> Call
     return task
 
 
-def search_task(conn: duckdb.DuckDBPyConnection) -> Callable[[str], list[str]]:
+def search_task(conn: duckdb.DuckDBPyConnection, mode="bm25", vectors=None) -> Callable[[str], list[str]]:
     def task(query: str) -> list[str]:
         with conn.cursor() as cursor:
-            return [hit["pair_id"] for hit in json.loads(tools.search(cursor, query))]
+            vector = vectors[query] if vectors else None
+            hits = tools.search(cursor, query, mode, vector)
+            return [hit["pair_id"] for hit in json.loads(hits)]
 
     return task
+
+
+def compare_search(conn: duckdb.DuckDBPyConnection, concurrency: int) -> None:
+    # Rebuild BM25 over the same pairs so neither method gets a larger candidate pool.
+    conn.execute(f"ATTACH '{db.DB_PATH}' AS source (READ_ONLY)")
+    conn.execute("CREATE TABLE QA_VECTORS AS FROM source.QA_VECTORS")
+    conn.execute("CREATE TABLE QA_PAIRS AS FROM source.QA_PAIRS SEMI JOIN QA_VECTORS USING (pair_id)")
+    build_search_index(conn)
+
+    dataset = Dataset[str, object, dict].from_file(HERE / "cases" / "search.yaml")
+    dataset.add_evaluator(SearchRanking(conn))
+    queries = [case.inputs for case in dataset.cases]
+    vectors = dict(zip(queries, embeddings.embed(OpenAI(), queries), strict=True))
+    for mode in ("bm25", "vector", "hybrid"):
+        report = dataset.evaluate_sync(
+            search_task(conn, mode, vectors), name=mode, max_concurrency=concurrency, progress=False
+        )
+        report.print()
 
 
 def run_suite(suite: str, conn: duckdb.DuckDBPyConnection, args: argparse.Namespace) -> EvaluationReport:
@@ -103,6 +129,10 @@ def run_suite(suite: str, conn: duckdb.DuckDBPyConnection, args: argparse.Namesp
 def main() -> None:
     args = parse()
     load_dotenv(db.ROOT / ".env")
+    if args.compare:
+        with duckdb.connect() as conn:
+            compare_search(conn, args.concurrency)
+        return
     with db.connect() as conn:
         for suite in args.suites:
             report = run_suite(suite, conn, args)

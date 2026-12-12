@@ -17,7 +17,7 @@ Tools:
 - run_sql for counts, lengths and other numbers, and to read conversations by id. Write DuckDB SQL with one
   clause per line, and round decimals in SQL. To read text, select left(text, 300), not whole messages, and
   fetch several conversations in one query.
-- search to find examples. It is keyword (BM25) search, so pass 2-5 distinctive words, not a long list.
+- search to find examples. {search_hint}
 - describe_schema only if the schema below seems out of date; it returns the same text.
 
 Use both run_sql and search when a question needs numbers and examples. You have at most {max_calls} tool calls.
@@ -55,7 +55,7 @@ TOOL_SPECS = [
     ),
     function(
         "search",
-        f"Keyword (BM25) search over question and answer text. Returns the top {tools.SEARCH_HITS} QA pairs.",
+        f"Search over question and answer text. Returns the top {tools.SEARCH_HITS} QA pairs.",
         {"query": {"type": "string"}},
     ),
     function("describe_schema", "List the tables, their columns and usage notes.", {}),
@@ -85,12 +85,18 @@ def answer(
     on_step: OnStep | None = None,
     model: str = MODEL,
     effort: str = EFFORT,
+    hybrid: bool = False,
 ) -> Run:
     client = OpenAI()
+    search_hint = "For BM25 keyword search, pass 2-5 distinctive words."
+    if hybrid:
+        search_hint = "Use a short phrase. Search combines keywords with semantic matches from the embedded sample."
     request = {
         "model": model,
         "reasoning": {"effort": effort},
-        "instructions": INSTRUCTIONS.format(max_calls=MAX_TOOL_CALLS, schema=tools.describe_schema(conn)),
+        "instructions": INSTRUCTIONS.format(
+            max_calls=MAX_TOOL_CALLS, schema=tools.describe_schema(conn), search_hint=search_hint
+        ),
         "tools": TOOL_SPECS,
     }
     run = Run()
@@ -109,7 +115,10 @@ def answer(
             if len(run.steps) == MAX_TOOL_CALLS:
                 result = "Tool limit reached"
             else:
-                result = tools.run_tool(conn, call.name, json.loads(call.arguments))
+                args = json.loads(call.arguments)
+                if hybrid and call.name == "search":
+                    args["mode"] = "hybrid"
+                result = tools.run_tool(conn, call.name, args)
                 run.steps.append(Step(call.name, call.arguments, result))
                 if on_step:
                     on_step(call.name, call.arguments, result)

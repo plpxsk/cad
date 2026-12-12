@@ -2,8 +2,9 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import duckdb
+from typer.testing import CliRunner
 
-from cad import agent
+from cad import agent, cli, db, embeddings
 
 
 def test_parallel_calls_share_one_budget(monkeypatch):
@@ -31,3 +32,35 @@ def test_parallel_calls_share_one_budget(monkeypatch):
     assert [item["call_id"] for item in final["input"]] == ["5", "6", "7"]
     assert [item["output"] for item in final["input"]] == ["schema", "Tool limit reached", "Tool limit reached"]
     assert run.answer == "done"
+
+
+def test_hybrid_search_embeds_the_query(monkeypatch, tmp_path):
+    client = Mock()
+    monkeypatch.setattr(agent, "OpenAI", lambda: client)
+    monkeypatch.setattr(agent.tools, "OpenAI", lambda **kwargs: client)
+    vector = [1.0] * embeddings.DIMENSIONS
+    client.embeddings.create.return_value.data = [SimpleNamespace(embedding=vector)]
+    call = SimpleNamespace(type="function_call", name="search", arguments='{"query":"sunlight"}', call_id="1")
+    usage = SimpleNamespace(input_tokens=1, output_tokens=1)
+    client.responses.create.side_effect = [
+        SimpleNamespace(id="first", output=[call], usage=usage),
+        SimpleNamespace(output=[], output_text="done", usage=usage),
+    ]
+    path = tmp_path / "test.duckdb"
+    connect = db.connect
+    monkeypatch.setattr(db, "connect", lambda: connect(path))
+    with duckdb.connect(path) as conn:
+        conn.execute("LOAD fts")
+        conn.execute("""
+            CREATE TABLE QA_PAIRS AS
+            SELECT 'id' AS pair_id, 'chat' AS conversation_id, 'plant' AS question, 'photosynthesis' AS answer
+        """)
+        conn.execute("PRAGMA create_fts_index('QA_PAIRS', 'pair_id', 'question', 'answer')")
+        conn.execute(
+            f"CREATE TABLE QA_VECTORS AS SELECT 'id' AS pair_id, ?::FLOAT[{embeddings.DIMENSIONS}] AS embedding",
+            [vector],
+        )
+    result = CliRunner().invoke(cli.app, ["agent", "--hybrid", "plants"])
+    assert result.exit_code == 0, result.output
+    assert "photosynthesis" in client.responses.create.call_args.kwargs["input"][0]["output"]
+    assert client.embeddings.create.call_args.kwargs["input"] == ["sunlight"]

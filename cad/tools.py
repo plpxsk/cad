@@ -2,6 +2,10 @@ import json
 import threading
 
 import duckdb
+from openai import OpenAI
+
+from cad import embeddings
+from cad.search import search_sql
 
 MAX_ROWS = 50
 RESULT_CHARS = 4000
@@ -35,18 +39,6 @@ TABLES = {
     ),
 }
 
-SEARCH_SQL = """
-SELECT pair_id, conversation_id, round(score, 2) AS score,
-       -- Long questions often paste context first and put the ask at the end.
-       CASE WHEN length(question) <= $chars THEN question
-            ELSE left(question, $chars // 2) || ' … ' || right(question, $chars // 2) END AS question,
-       left(answer, $chars) AS answer
-FROM (SELECT *, fts_main_QA_PAIRS.match_bm25(pair_id, $query) AS score FROM QA_PAIRS)
-WHERE score IS NOT NULL
-ORDER BY score DESC
-LIMIT $hits
-"""
-
 SCHEMA_SQL = """
 SELECT table_name, string_agg(column_name || ' ' || data_type, ', ' ORDER BY ordinal_position)
 FROM information_schema.columns
@@ -72,9 +64,15 @@ def run_sql(conn: duckdb.DuckDBPyConnection, sql: str) -> str:
     return rows_as_json(conn.execute(f"SELECT * FROM (\n{sql}\n) LIMIT {MAX_ROWS}"))
 
 
-def search(conn: duckdb.DuckDBPyConnection, query: str) -> str:
-    params = {"query": query, "chars": SNIPPET_CHARS, "hits": SEARCH_HITS}
-    return rows_as_json(conn.execute(SEARCH_SQL, params))
+def search(conn: duckdb.DuckDBPyConnection, query: str, mode="bm25", vector=None) -> str:
+    params = {"chars": SNIPPET_CHARS, "hits": SEARCH_HITS}
+    if mode != "vector":
+        params["query"] = query
+    if mode != "bm25":
+        if vector is None:
+            vector = embeddings.embed(OpenAI(timeout=TIMEOUT_SECONDS, max_retries=0), [query])[0]
+        params["vector"] = vector
+    return rows_as_json(conn.execute(search_sql(mode), params))
 
 
 def describe_schema(conn: duckdb.DuckDBPyConnection) -> str:

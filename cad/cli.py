@@ -15,9 +15,11 @@ def main() -> None:
 
 
 @app.command("agent")
-def ask(question: str) -> None:
+def ask(question: str, hybrid: bool = typer.Option(False, "--hybrid")) -> None:
     """Answer a question about the data with SQL and search."""
     started = time.monotonic()
     with db.connect() as conn, display.console.status("[dim]thinking[/]"):
-        run = agent.answer(conn, question, on_step=display.show_step)
+        if hybrid and not conn.execute("SELECT 1 FROM duckdb_tables() WHERE table_name = 'QA_VECTORS'").fetchone():
+            raise typer.BadParameter("Build the embedding sample with make vectors before using --hybrid.")
+        run = agent.answer(conn, question, on_step=display.show_step, hybrid=hybrid)
     display.show_answer(run.answer, len(run.steps), time.monotonic() - started)

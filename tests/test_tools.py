@@ -3,7 +3,7 @@ import json
 import duckdb
 import pytest
 
-from cad import db, tools
+from cad import db, embeddings, tools
 
 PAIRS = [
     ("0000-000001-001", "0000-000001", 1, "How do I reverse a linked list in Python?", "Walk the list and flip each next pointer."),
@@ -83,3 +83,20 @@ def test_long_text_is_cut(conn, monkeypatch):
 
 def test_unknown_tool_is_an_error(conn):
     assert tools.run_tool(conn, "drop_everything", {}) == "ERROR: unknown tool 'drop_everything'"
+
+
+def test_hybrid_combines_ranks_and_keeps_single_source_matches(conn):
+    dimensions = embeddings.DIMENSIONS
+    conn.execute(f"CREATE TEMP TABLE QA_VECTORS (pair_id VARCHAR, embedding FLOAT[{dimensions}])")
+    query = [1.0, 0.0] + [0.0] * (dimensions - 2)
+    other = [0.0, 1.0] + [0.0] * (dimensions - 2)
+    conn.executemany("INSERT INTO QA_VECTORS VALUES (?, ?)", [(PAIRS[1][0], query), (PAIRS[0][0], other)])
+
+    hits = json.loads(tools.search(conn, "linked", "vector", query))
+    assert hits[0]["pair_id"] == PAIRS[1][0]
+    hits = json.loads(tools.search(conn, "linked", "hybrid", query))
+    assert [hit["pair_id"] for hit in hits] == [PAIRS[0][0], PAIRS[1][0]]
+    assert hits[0]["score"] == pytest.approx(1 / 61 + 1 / 62, abs=1e-6)
+    assert hits[1]["score"] == pytest.approx(1 / 61, abs=1e-6)
+    hits = json.loads(tools.search(conn, "haiku", "hybrid", query))
+    assert {hit["pair_id"] for hit in hits} == {row[0] for row in PAIRS}
