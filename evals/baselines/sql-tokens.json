@@ -1,0 +1,432 @@
+{
+  "date": "2026-12-14T21:33:17.089551+00:00",
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "database": "hermes3.duckdb",
+  "duckdb": "2.0.1",
+  "max_rows": 50,
+  "max_chars": 4000,
+  "prompt": "Use run_sql exactly once with this exact SQL. Reply only OK after receiving the result.\n{}",
+  "samples": [
+    {
+      "case": "constant",
+      "trial": 1,
+      "sql": "SELECT 1",
+      "rows": 1,
+      "delivered": 1,
+      "chars": 10,
+      "input": 1302,
+      "output": 25,
+      "total": 1327,
+      "calls": [
+        {
+          "input": 632,
+          "cached": 0,
+          "output": 20,
+          "reasoning": 0
+        },
+        {
+          "input": 670,
+          "cached": 0,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "count",
+      "trial": 1,
+      "sql": "SELECT count(*) FROM QA_PAIRS",
+      "rows": 1,
+      "delivered": 1,
+      "chars": 27,
+      "input": 1318,
+      "output": 29,
+      "total": 1347,
+      "calls": [
+        {
+          "input": 636,
+          "cached": 0,
+          "output": 24,
+          "reasoning": 0
+        },
+        {
+          "input": 682,
+          "cached": 0,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "groups",
+      "trial": 1,
+      "sql": "SELECT conversation_id, count(*) FROM MESSAGES GROUP BY conversation_id ORDER BY conversation_id LIMIT 20",
+      "rows": 20,
+      "delivered": 20,
+      "chars": 1100,
+      "input": 1727,
+      "output": 42,
+      "total": 1769,
+      "calls": [
+        {
+          "input": 649,
+          "cached": 0,
+          "output": 37,
+          "reasoning": 0
+        },
+        {
+          "input": 1078,
+          "cached": 0,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "columns",
+      "trial": 1,
+      "sql": "SELECT * FROM (DESCRIBE QA_PAIRS)",
+      "rows": 7,
+      "delivered": 7,
+      "chars": 805,
+      "input": 1569,
+      "output": 33,
+      "total": 1602,
+      "calls": [
+        {
+          "input": 640,
+          "cached": 0,
+          "output": 28,
+          "reasoning": 0
+        },
+        {
+          "input": 929,
+          "cached": 0,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "wide",
+      "trial": 1,
+      "sql": "SELECT * FROM QA_PAIRS ORDER BY pair_id LIMIT 50",
+      "rows": 50,
+      "delivered": 1,
+      "chars": 3497,
+      "input": 2099,
+      "output": 35,
+      "total": 2134,
+      "calls": [
+        {
+          "input": 642,
+          "cached": 0,
+          "output": 30,
+          "reasoning": 0
+        },
+        {
+          "input": 1457,
+          "cached": 0,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "constant",
+      "trial": 2,
+      "sql": "SELECT 1",
+      "rows": 1,
+      "delivered": 1,
+      "chars": 10,
+      "input": 1302,
+      "output": 25,
+      "total": 1327,
+      "calls": [
+        {
+          "input": 632,
+          "cached": 0,
+          "output": 20,
+          "reasoning": 0
+        },
+        {
+          "input": 670,
+          "cached": 0,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "count",
+      "trial": 2,
+      "sql": "SELECT count(*) FROM QA_PAIRS",
+      "rows": 1,
+      "delivered": 1,
+      "chars": 27,
+      "input": 1318,
+      "output": 29,
+      "total": 1347,
+      "calls": [
+        {
+          "input": 636,
+          "cached": 0,
+          "output": 24,
+          "reasoning": 0
+        },
+        {
+          "input": 682,
+          "cached": 0,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "groups",
+      "trial": 2,
+      "sql": "SELECT conversation_id, count(*) FROM MESSAGES GROUP BY conversation_id ORDER BY conversation_id LIMIT 20",
+      "rows": 20,
+      "delivered": 20,
+      "chars": 1100,
+      "input": 1727,
+      "output": 42,
+      "total": 1769,
+      "calls": [
+        {
+          "input": 649,
+          "cached": 0,
+          "output": 37,
+          "reasoning": 0
+        },
+        {
+          "input": 1078,
+          "cached": 1075,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "columns",
+      "trial": 2,
+      "sql": "SELECT * FROM (DESCRIBE QA_PAIRS)",
+      "rows": 7,
+      "delivered": 7,
+      "chars": 805,
+      "input": 1569,
+      "output": 33,
+      "total": 1602,
+      "calls": [
+        {
+          "input": 640,
+          "cached": 0,
+          "output": 28,
+          "reasoning": 0
+        },
+        {
+          "input": 929,
+          "cached": 0,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "wide",
+      "trial": 2,
+      "sql": "SELECT * FROM QA_PAIRS ORDER BY pair_id LIMIT 50",
+      "rows": 50,
+      "delivered": 1,
+      "chars": 3497,
+      "input": 2099,
+      "output": 35,
+      "total": 2134,
+      "calls": [
+        {
+          "input": 642,
+          "cached": 0,
+          "output": 30,
+          "reasoning": 0
+        },
+        {
+          "input": 1457,
+          "cached": 1454,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "constant",
+      "trial": 3,
+      "sql": "SELECT 1",
+      "rows": 1,
+      "delivered": 1,
+      "chars": 10,
+      "input": 1302,
+      "output": 25,
+      "total": 1327,
+      "calls": [
+        {
+          "input": 632,
+          "cached": 0,
+          "output": 20,
+          "reasoning": 0
+        },
+        {
+          "input": 670,
+          "cached": 0,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "count",
+      "trial": 3,
+      "sql": "SELECT count(*) FROM QA_PAIRS",
+      "rows": 1,
+      "delivered": 1,
+      "chars": 27,
+      "input": 1318,
+      "output": 29,
+      "total": 1347,
+      "calls": [
+        {
+          "input": 636,
+          "cached": 0,
+          "output": 24,
+          "reasoning": 0
+        },
+        {
+          "input": 682,
+          "cached": 0,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "groups",
+      "trial": 3,
+      "sql": "SELECT conversation_id, count(*) FROM MESSAGES GROUP BY conversation_id ORDER BY conversation_id LIMIT 20",
+      "rows": 20,
+      "delivered": 20,
+      "chars": 1100,
+      "input": 1727,
+      "output": 42,
+      "total": 1769,
+      "calls": [
+        {
+          "input": 649,
+          "cached": 0,
+          "output": 37,
+          "reasoning": 0
+        },
+        {
+          "input": 1078,
+          "cached": 1075,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "columns",
+      "trial": 3,
+      "sql": "SELECT * FROM (DESCRIBE QA_PAIRS)",
+      "rows": 7,
+      "delivered": 7,
+      "chars": 805,
+      "input": 1569,
+      "output": 33,
+      "total": 1602,
+      "calls": [
+        {
+          "input": 640,
+          "cached": 0,
+          "output": 28,
+          "reasoning": 0
+        },
+        {
+          "input": 929,
+          "cached": 0,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "wide",
+      "trial": 3,
+      "sql": "SELECT * FROM QA_PAIRS ORDER BY pair_id LIMIT 50",
+      "rows": 50,
+      "delivered": 1,
+      "chars": 3497,
+      "input": 2099,
+      "output": 35,
+      "total": 2134,
+      "calls": [
+        {
+          "input": 642,
+          "cached": 0,
+          "output": 30,
+          "reasoning": 0
+        },
+        {
+          "input": 1457,
+          "cached": 1454,
+          "output": 5,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    }
+  ]
+}

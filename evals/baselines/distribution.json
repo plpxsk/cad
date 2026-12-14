@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-14T21:52:09.919395+00:00",
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "database": "hermes3.duckdb",
+  "duckdb": "2.0.1",
+  "max_rows": 50,
+  "max_chars": 4000,
+  "prompt": "Analyze the distribution of conversation lengths in Hermes. Count all message roles.\nUse one SQL query returning only the four requested columns. Group conversations by\nexact message count from 1 through 20, then 21+ for all longer conversations.\nReturn only a Markdown table with these headers:\n| Messages | Conversations | Percentage | Cumulative percentage |\nInclude all 21 buckets in ascending order, even empty ones. Use plain integer counts\nwithout commas. Compute both percentages from unrounded counts over all conversations.\nFormat both with two decimal places and a % sign.",
+  "reference": [
+    [
+      "1",
+      "0",
+      "0.00%",
+      "0.00%"
+    ],
+    [
+      "2",
+      "235345",
+      "24.55%",
+      "24.55%"
+    ],
+    [
+      "3",
+      "709874",
+      "74.04%",
+      "98.58%"
+    ],
+    [
+      "4",
+      "2529",
+      "0.26%",
+      "98.84%"
+    ],
+    [
+      "5",
+      "3318",
+      "0.35%",
+      "99.19%"
+    ],
+    [
+      "6",
+      "804",
+      "0.08%",
+      "99.27%"
+    ],
+    [
+      "7",
+      "666",
+      "0.07%",
+      "99.34%"
+    ],
+    [
+      "8",
+      "353",
+      "0.04%",
+      "99.38%"
+    ],
+    [
+      "9",
+      "526",
+      "0.05%",
+      "99.44%"
+    ],
+    [
+      "10",
+      "204",
+      "0.02%",
+      "99.46%"
+    ],
+    [
+      "11",
+      "529",
+      "0.06%",
+      "99.51%"
+    ],
+    [
+      "12",
+      "107",
+      "0.01%",
+      "99.52%"
+    ],
+    [
+      "13",
+      "707",
+      "0.07%",
+      "99.60%"
+    ],
+    [
+      "14",
+      "91",
+      "0.01%",
+      "99.61%"
+    ],
+    [
+      "15",
+      "782",
+      "0.08%",
+      "99.69%"
+    ],
+    [
+      "16",
+      "51",
+      "0.01%",
+      "99.69%"
+    ],
+    [
+      "17",
+      "617",
+      "0.06%",
+      "99.76%"
+    ],
+    [
+      "18",
+      "40",
+      "0.00%",
+      "99.76%"
+    ],
+    [
+      "19",
+      "513",
+      "0.05%",
+      "99.82%"
+    ],
+    [
+      "20",
+      "37",
+      "0.00%",
+      "99.82%"
+    ],
+    [
+      "21+",
+      "1736",
+      "0.18%",
+      "100.00%"
+    ]
+  ],
+  "samples": [
+    {
+      "input": 2411,
+      "output": 709,
+      "total": 3120,
+      "cached": 0,
+      "reasoning": 0,
+      "calls": [
+        {
+          "input": 722,
+          "cached": 0,
+          "output": 277,
+          "reasoning": 0
+        },
+        {
+          "input": 1689,
+          "cached": 0,
+          "output": 432,
+          "reasoning": 0
+        }
+      ],
+      "sql": [
+        "WITH lengths AS (\n    SELECT conversation_id, count(*) AS message_count\n    FROM MESSAGES\n    GROUP BY conversation_id\n), buckets AS (\n    SELECT CASE WHEN message_count >= 21 THEN 21 ELSE message_count END AS bucket, count(*) AS conversations\n    FROM lengths\n    GROUP BY bucket\n), all_buckets AS (\n    SELECT range AS bucket\n    FROM range(1, 22)\n), filled AS (\n    SELECT all_buckets.bucket, coalesce(buckets.conversations, 0) AS conversations\n    FROM all_buckets\n    LEFT JOIN buckets ON all_buckets.bucket = buckets.bucket\n), totals AS (\n    SELECT sum(conversations) AS total FROM filled\n)\nSELECT CASE WHEN filled.bucket = 21 THEN '21+' ELSE CAST(filled.bucket AS VARCHAR) END AS \"Messages\",\n       filled.conversations AS \"Conversations\",\n       printf('%.2f%%', 100.0 * filled.conversations / totals.total) AS \"Percentage\",\n       printf('%.2f%%', 100.0 * sum(filled.conversations) OVER (ORDER BY filled.bucket) / totals.total) AS \"Cumulative percentage\"\nFROM filled\nCROSS JOIN totals\nORDER BY filled.bucket"
+      ],
+      "answer": "| Messages | Conversations | Percentage | Cumulative percentage |\n|---|---:|---:|---:|\n| 1 | 0 | 0.00% | 0.00% |\n| 2 | 235345 | 24.55% | 24.55% |\n| 3 | 709874 | 74.04% | 98.58% |\n| 4 | 2529 | 0.26% | 98.84% |\n| 5 | 3318 | 0.35% | 99.19% |\n| 6 | 804 | 0.08% | 99.27% |\n| 7 | 666 | 0.07% | 99.34% |\n| 8 | 353 | 0.04% | 99.38% |\n| 9 | 526 | 0.05% | 99.44% |\n| 10 | 204 | 0.02% | 99.46% |\n| 11 | 529 | 0.06% | 99.51% |\n| 12 | 107 | 0.01% | 99.52% |\n| 13 | 707 | 0.07% | 99.60% |\n| 14 | 91 | 0.01% | 99.61% |\n| 15 | 782 | 0.08% | 99.69% |\n| 16 | 51 | 0.01% | 99.69% |\n| 17 | 617 | 0.06% | 99.76% |\n| 18 | 40 | 0.00% | 99.76% |\n| 19 | 513 | 0.05% | 99.82% |\n| 20 | 37 | 0.00% | 99.82% |\n| 21+ | 1736 | 0.18% | 100.00% |",
+      "mismatches": []
+    },
+    {
+      "input": 2404,
+      "output": 702,
+      "total": 3106,
+      "cached": 0,
+      "reasoning": 0,
+      "calls": [
+        {
+          "input": 722,
+          "cached": 0,
+          "output": 270,
+          "reasoning": 0
+        },
+        {
+          "input": 1682,
+          "cached": 0,
+          "output": 432,
+          "reasoning": 0
+        }
+      ],
+      "sql": [
+        "WITH lengths AS (\n  SELECT conversation_id, count(*) AS message_count\n  FROM MESSAGES\n  GROUP BY conversation_id\n), buckets AS (\n  SELECT CASE WHEN message_count >= 21 THEN 21 ELSE message_count END AS bucket,\n         count(*) AS conversations\n  FROM lengths\n  GROUP BY bucket\n), all_buckets AS (\n  SELECT range AS bucket\n  FROM range(1, 22)\n), totals AS (\n  SELECT count(*) AS total_conversations\n  FROM lengths\n), filled AS (\n  SELECT all_buckets.bucket,\n         coalesce(buckets.conversations, 0) AS conversations\n  FROM all_buckets\n  LEFT JOIN buckets USING (bucket)\n)\nSELECT CASE WHEN bucket = 21 THEN '21+' ELSE cast(bucket AS VARCHAR) END AS \"Messages\",\n       conversations AS \"Conversations\",\n       printf('%.2f%%', 100.0 * conversations / total_conversations) AS \"Percentage\",\n       printf('%.2f%%', 100.0 * sum(conversations) OVER (ORDER BY bucket) / total_conversations) AS \"Cumulative percentage\"\nFROM filled\nCROSS JOIN totals\nORDER BY bucket"
+      ],
+      "answer": "| Messages | Conversations | Percentage | Cumulative percentage |\n|---|---:|---:|---:|\n| 1 | 0 | 0.00% | 0.00% |\n| 2 | 235345 | 24.55% | 24.55% |\n| 3 | 709874 | 74.04% | 98.58% |\n| 4 | 2529 | 0.26% | 98.84% |\n| 5 | 3318 | 0.35% | 99.19% |\n| 6 | 804 | 0.08% | 99.27% |\n| 7 | 666 | 0.07% | 99.34% |\n| 8 | 353 | 0.04% | 99.38% |\n| 9 | 526 | 0.05% | 99.44% |\n| 10 | 204 | 0.02% | 99.46% |\n| 11 | 529 | 0.06% | 99.51% |\n| 12 | 107 | 0.01% | 99.52% |\n| 13 | 707 | 0.07% | 99.60% |\n| 14 | 91 | 0.01% | 99.61% |\n| 15 | 782 | 0.08% | 99.69% |\n| 16 | 51 | 0.01% | 99.69% |\n| 17 | 617 | 0.06% | 99.76% |\n| 18 | 40 | 0.00% | 99.76% |\n| 19 | 513 | 0.05% | 99.82% |\n| 20 | 37 | 0.00% | 99.82% |\n| 21+ | 1736 | 0.18% | 100.00% |",
+      "mismatches": []
+    },
+    {
+      "input": 2500,
+      "output": 799,
+      "total": 3299,
+      "cached": 0,
+      "reasoning": 0,
+      "calls": [
+        {
+          "input": 722,
+          "cached": 0,
+          "output": 366,
+          "reasoning": 0
+        },
+        {
+          "input": 1778,
+          "cached": 0,
+          "output": 433,
+          "reasoning": 0
+        }
+      ],
+      "sql": [
+        "WITH lengths AS (\n  SELECT conversation_id, count(*) AS message_count\n  FROM MESSAGES\n  GROUP BY conversation_id\n),\nbuckets AS (\n  SELECT CASE WHEN message_count >= 21 THEN '21+'\n              ELSE CAST(message_count AS VARCHAR)\n         END AS bucket,\n         CASE WHEN message_count >= 21 THEN 21 ELSE message_count END AS sort_key,\n         count(*) AS conversations\n  FROM lengths\n  GROUP BY bucket, sort_key\n),\nall_buckets AS (\n  SELECT CAST(n AS VARCHAR) AS bucket, n AS sort_key\n  FROM range(1, 21) t(n)\n  UNION ALL\n  SELECT '21+', 21\n),\ncombined AS (\n  SELECT a.bucket,\n         a.sort_key,\n         coalesce(b.conversations, 0) AS conversations\n  FROM all_buckets a\n  LEFT JOIN buckets b ON a.bucket = b.bucket\n),\ntotal AS (\n  SELECT sum(conversations) AS total\n  FROM combined\n),\nfinal AS (\n  SELECT bucket,\n         sort_key,\n         conversations,\n         sum(conversations) OVER (ORDER BY sort_key ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative\n  FROM combined\n)\nSELECT bucket AS \"Messages\",\n       conversations AS \"Conversations\",\n       printf('%.2f%%', 100.0 * conversations / total) AS \"Percentage\",\n       printf('%.2f%%', 100.0 * cumulative / total) AS \"Cumulative percentage\"\nFROM final\nCROSS JOIN total\nORDER BY sort_key"
+      ],
+      "answer": "| Messages | Conversations | Percentage | Cumulative percentage |\n|---:|---:|---:|---:|\n| 1 | 0 | 0.00% | 0.00% |\n| 2 | 235345 | 24.55% | 24.55% |\n| 3 | 709874 | 74.04% | 98.58% |\n| 4 | 2529 | 0.26% | 98.84% |\n| 5 | 3318 | 0.35% | 99.19% |\n| 6 | 804 | 0.08% | 99.27% |\n| 7 | 666 | 0.07% | 99.34% |\n| 8 | 353 | 0.04% | 99.38% |\n| 9 | 526 | 0.05% | 99.44% |\n| 10 | 204 | 0.02% | 99.46% |\n| 11 | 529 | 0.06% | 99.51% |\n| 12 | 107 | 0.01% | 99.52% |\n| 13 | 707 | 0.07% | 99.60% |\n| 14 | 91 | 0.01% | 99.61% |\n| 15 | 782 | 0.08% | 99.69% |\n| 16 | 51 | 0.01% | 99.69% |\n| 17 | 617 | 0.06% | 99.76% |\n| 18 | 40 | 0.00% | 99.76% |\n| 19 | 513 | 0.05% | 99.82% |\n| 20 | 37 | 0.00% | 99.82% |\n| 21+ | 1736 | 0.18% | 100.00% |",
+      "mismatches": []
+    },
+    {
+      "input": 2413,
+      "output": 711,
+      "total": 3124,
+      "cached": 0,
+      "reasoning": 0,
+      "calls": [
+        {
+          "input": 722,
+          "cached": 0,
+          "output": 279,
+          "reasoning": 0
+        },
+        {
+          "input": 1691,
+          "cached": 0,
+          "output": 432,
+          "reasoning": 0
+        }
+      ],
+      "sql": [
+        "WITH lengths AS (\nSELECT conversation_id, count(*) AS message_count\nFROM MESSAGES\nGROUP BY conversation_id\n), buckets AS (\nSELECT CASE WHEN message_count >= 21 THEN '21+' ELSE CAST(message_count AS VARCHAR) END AS bucket,\n       CASE WHEN message_count >= 21 THEN 21 ELSE message_count END AS bucket_order,\n       count(*) AS conversations\nFROM lengths\nGROUP BY bucket, bucket_order\n), all_buckets AS (\nSELECT bucket_order,\n       CASE WHEN bucket_order = 21 THEN '21+' ELSE CAST(bucket_order AS VARCHAR) END AS bucket,\n       coalesce(b.conversations, 0) AS conversations\nFROM range(1, 22) r(bucket_order)\nLEFT JOIN buckets b USING (bucket_order)\n), totals AS (\nSELECT sum(conversations) AS total FROM all_buckets\n)\nSELECT bucket AS \"Messages\",\n       conversations AS \"Conversations\",\n       printf('%.2f%%', 100.0 * conversations / total) AS \"Percentage\",\n       printf('%.2f%%', 100.0 * sum(conversations) OVER (ORDER BY bucket_order) / total) AS \"Cumulative percentage\"\nFROM all_buckets, totals\nORDER BY bucket_order"
+      ],
+      "answer": "| Messages | Conversations | Percentage | Cumulative percentage |\n|---|---:|---:|---:|\n| 1 | 0 | 0.00% | 0.00% |\n| 2 | 235345 | 24.55% | 24.55% |\n| 3 | 709874 | 74.04% | 98.58% |\n| 4 | 2529 | 0.26% | 98.84% |\n| 5 | 3318 | 0.35% | 99.19% |\n| 6 | 804 | 0.08% | 99.27% |\n| 7 | 666 | 0.07% | 99.34% |\n| 8 | 353 | 0.04% | 99.38% |\n| 9 | 526 | 0.05% | 99.44% |\n| 10 | 204 | 0.02% | 99.46% |\n| 11 | 529 | 0.06% | 99.51% |\n| 12 | 107 | 0.01% | 99.52% |\n| 13 | 707 | 0.07% | 99.60% |\n| 14 | 91 | 0.01% | 99.61% |\n| 15 | 782 | 0.08% | 99.69% |\n| 16 | 51 | 0.01% | 99.69% |\n| 17 | 617 | 0.06% | 99.76% |\n| 18 | 40 | 0.00% | 99.76% |\n| 19 | 513 | 0.05% | 99.82% |\n| 20 | 37 | 0.00% | 99.82% |\n| 21+ | 1736 | 0.18% | 100.00% |",
+      "mismatches": []
+    },
+    {
+      "input": 2482,
+      "output": 780,
+      "total": 3262,
+      "cached": 0,
+      "reasoning": 0,
+      "calls": [
+        {
+          "input": 722,
+          "cached": 0,
+          "output": 348,
+          "reasoning": 0
+        },
+        {
+          "input": 1760,
+          "cached": 0,
+          "output": 432,
+          "reasoning": 0
+        }
+      ],
+      "sql": [
+        "WITH lengths AS (\n  SELECT conversation_id, count(*) AS message_count\n  FROM MESSAGES\n  GROUP BY conversation_id\n),\nbuckets AS (\n  SELECT CASE WHEN message_count >= 21 THEN '21+' ELSE CAST(message_count AS VARCHAR) END AS bucket,\n         CASE WHEN message_count >= 21 THEN 21 ELSE message_count END AS bucket_order\n  FROM lengths\n),\nall_buckets AS (\n  SELECT range_value AS bucket_order,\n         CASE WHEN range_value = 21 THEN '21+' ELSE CAST(range_value AS VARCHAR) END AS bucket\n  FROM range(1, 22) AS r(range_value)\n),\ncounts AS (\n  SELECT bucket_order, count(*) AS conversations\n  FROM buckets\n  GROUP BY bucket_order\n),\ntotal AS (\n  SELECT count(*) AS n FROM lengths\n),\njoined AS (\n  SELECT a.bucket_order, a.bucket, coalesce(c.conversations, 0) AS conversations,\n         t.n,\n         sum(coalesce(c.conversations, 0)) OVER (ORDER BY a.bucket_order) AS cumulative\n  FROM all_buckets a\n  LEFT JOIN counts c USING (bucket_order)\n  CROSS JOIN total t\n)\nSELECT bucket AS \"Messages\",\n       conversations AS \"Conversations\",\n       printf('%.2f%%', 100.0 * conversations / n) AS \"Percentage\",\n       printf('%.2f%%', 100.0 * cumulative / n) AS \"Cumulative percentage\"\nFROM joined\nORDER BY bucket_order"
+      ],
+      "answer": "| Messages | Conversations | Percentage | Cumulative percentage |\n|---|---:|---:|---:|\n| 1 | 0 | 0.00% | 0.00% |\n| 2 | 235345 | 24.55% | 24.55% |\n| 3 | 709874 | 74.04% | 98.58% |\n| 4 | 2529 | 0.26% | 98.84% |\n| 5 | 3318 | 0.35% | 99.19% |\n| 6 | 804 | 0.08% | 99.27% |\n| 7 | 666 | 0.07% | 99.34% |\n| 8 | 353 | 0.04% | 99.38% |\n| 9 | 526 | 0.05% | 99.44% |\n| 10 | 204 | 0.02% | 99.46% |\n| 11 | 529 | 0.06% | 99.51% |\n| 12 | 107 | 0.01% | 99.52% |\n| 13 | 707 | 0.07% | 99.60% |\n| 14 | 91 | 0.01% | 99.61% |\n| 15 | 782 | 0.08% | 99.69% |\n| 16 | 51 | 0.01% | 99.69% |\n| 17 | 617 | 0.06% | 99.76% |\n| 18 | 40 | 0.00% | 99.76% |\n| 19 | 513 | 0.05% | 99.82% |\n| 20 | 37 | 0.00% | 99.82% |\n| 21+ | 1736 | 0.18% | 100.00% |",
+      "mismatches": []
+    }
+  ]
+}

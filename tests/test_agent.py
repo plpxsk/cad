@@ -14,7 +14,9 @@ def test_parallel_calls_share_one_budget(monkeypatch):
         SimpleNamespace(type="function_call", name="describe_schema", arguments="{}", call_id=str(i))
         for i in range(8)
     ]
-    usage = SimpleNamespace(input_tokens=10, output_tokens=1)
+    usage = SimpleNamespace(input_tokens=10, output_tokens=1,
+                            input_tokens_details=SimpleNamespace(cached_tokens=0),
+                            output_tokens_details=SimpleNamespace(reasoning_tokens=0))
     client.responses.create.side_effect = [
         SimpleNamespace(id="first", output=calls[:5], usage=usage),
         SimpleNamespace(id="second", output=calls[5:], usage=usage),
@@ -41,7 +43,9 @@ def test_hybrid_search_embeds_the_query(monkeypatch, tmp_path):
     vector = [1.0] * embeddings.DIMENSIONS
     client.embeddings.create.return_value.data = [SimpleNamespace(embedding=vector)]
     call = SimpleNamespace(type="function_call", name="search", arguments='{"query":"sunlight"}', call_id="1")
-    usage = SimpleNamespace(input_tokens=1, output_tokens=1)
+    usage = SimpleNamespace(input_tokens=1, output_tokens=1,
+                            input_tokens_details=SimpleNamespace(cached_tokens=0),
+                            output_tokens_details=SimpleNamespace(reasoning_tokens=0))
     client.responses.create.side_effect = [
         SimpleNamespace(id="first", output=[call], usage=usage),
         SimpleNamespace(output=[], output_text="done", usage=usage),

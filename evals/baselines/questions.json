@@ -1,0 +1,299 @@
+{
+  "date": "2026-12-14T21:38:35.904870+00:00",
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "database": "hermes3.duckdb",
+  "duckdb": "2.0.1",
+  "max_rows": 50,
+  "max_chars": 4000,
+  "samples": [
+    {
+      "case": "python_questions",
+      "trial": 1,
+      "question": "How many questions mention python, ignoring case?",
+      "reference": 36671,
+      "sql": [
+        "SELECT\n  count(*) AS questions_mentioning_python\nFROM QA_PAIRS\nWHERE contains(lower(question), 'python')"
+      ],
+      "chars": [
+        40
+      ],
+      "input": 1305,
+      "output": 57,
+      "total": 1362,
+      "calls": [
+        {
+          "input": 620,
+          "cached": 0,
+          "output": 42,
+          "reasoning": 0
+        },
+        {
+          "input": 685,
+          "cached": 0,
+          "output": 15,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "three_question_conversations",
+      "trial": 1,
+      "question": "How many conversations have exactly three human questions?",
+      "reference": 1470,
+      "sql": [
+        "SELECT\n  COUNT(*) AS conversation_count\nFROM (\n  SELECT conversation_id\n  FROM MESSAGES\n  WHERE role = 'human'\n  GROUP BY conversation_id\n  HAVING COUNT(*) = 3\n)"
+      ],
+      "chars": [
+        30
+      ],
+      "input": 1323,
+      "output": 77,
+      "total": 1400,
+      "calls": [
+        {
+          "input": 620,
+          "cached": 0,
+          "output": 63,
+          "reasoning": 0
+        },
+        {
+          "input": 703,
+          "cached": 0,
+          "output": 14,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "average_messages",
+      "trial": 1,
+      "question": "What is the average number of messages per conversation, rounded to two decimals?",
+      "reference": 2.86,
+      "sql": [
+        "SELECT round(avg(message_count), 2) AS avg_messages_per_conversation\nFROM (\n  SELECT conversation_id, count(*) AS message_count\n  FROM MESSAGES\n  GROUP BY conversation_id\n)"
+      ],
+      "chars": [
+        41
+      ],
+      "input": 1335,
+      "output": 75,
+      "total": 1410,
+      "calls": [
+        {
+          "input": 626,
+          "cached": 0,
+          "output": 59,
+          "reasoning": 0
+        },
+        {
+          "input": 709,
+          "cached": 0,
+          "output": 16,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "python_questions",
+      "trial": 2,
+      "question": "How many questions mention python, ignoring case?",
+      "reference": 36671,
+      "sql": [
+        "SELECT count(*) AS question_count\nFROM QA_PAIRS\nWHERE question ILIKE '%python%'"
+      ],
+      "chars": [
+        27
+      ],
+      "input": 1296,
+      "output": 51,
+      "total": 1347,
+      "calls": [
+        {
+          "input": 620,
+          "cached": 0,
+          "output": 36,
+          "reasoning": 0
+        },
+        {
+          "input": 676,
+          "cached": 0,
+          "output": 15,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "three_question_conversations",
+      "trial": 2,
+      "question": "How many conversations have exactly three human questions?",
+      "reference": 1470,
+      "sql": [
+        "SELECT count(*) AS conversations_with_exactly_three_human_questions\nFROM (\n    SELECT conversation_id\n    FROM MESSAGES\n    WHERE role = 'human'\n    GROUP BY conversation_id\n    HAVING count(*) = 3\n)"
+      ],
+      "chars": [
+        60
+      ],
+      "input": 1334,
+      "output": 81,
+      "total": 1415,
+      "calls": [
+        {
+          "input": 620,
+          "cached": 0,
+          "output": 67,
+          "reasoning": 0
+        },
+        {
+          "input": 714,
+          "cached": 0,
+          "output": 14,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "average_messages",
+      "trial": 2,
+      "question": "What is the average number of messages per conversation, rounded to two decimals?",
+      "reference": 2.86,
+      "sql": [
+        "SELECT round(avg(message_count), 2) AS avg_messages_per_conversation\nFROM (\n  SELECT conversation_id, count(*) AS message_count\n  FROM MESSAGES\n  GROUP BY conversation_id\n)"
+      ],
+      "chars": [
+        41
+      ],
+      "input": 1335,
+      "output": 75,
+      "total": 1410,
+      "calls": [
+        {
+          "input": 626,
+          "cached": 0,
+          "output": 59,
+          "reasoning": 0
+        },
+        {
+          "input": 709,
+          "cached": 0,
+          "output": 16,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "python_questions",
+      "trial": 3,
+      "question": "How many questions mention python, ignoring case?",
+      "reference": 36671,
+      "sql": [
+        "SELECT\n  count(*) AS question_count\nFROM QA_PAIRS\nWHERE lower(question) LIKE '%python%'"
+      ],
+      "chars": [
+        27
+      ],
+      "input": 1299,
+      "output": 56,
+      "total": 1355,
+      "calls": [
+        {
+          "input": 620,
+          "cached": 0,
+          "output": 39,
+          "reasoning": 0
+        },
+        {
+          "input": 679,
+          "cached": 0,
+          "output": 17,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "three_question_conversations",
+      "trial": 3,
+      "question": "How many conversations have exactly three human questions?",
+      "reference": 1470,
+      "sql": [
+        "SELECT count(*) AS conversations_with_exactly_three_human_questions\nFROM (\n    SELECT conversation_id\n    FROM QA_PAIRS\n    GROUP BY conversation_id\n    HAVING count(*) = 3\n)"
+      ],
+      "chars": [
+        60
+      ],
+      "input": 1327,
+      "output": 74,
+      "total": 1401,
+      "calls": [
+        {
+          "input": 620,
+          "cached": 0,
+          "output": 60,
+          "reasoning": 0
+        },
+        {
+          "input": 707,
+          "cached": 0,
+          "output": 14,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    },
+    {
+      "case": "average_messages",
+      "trial": 3,
+      "question": "What is the average number of messages per conversation, rounded to two decimals?",
+      "reference": 2.86,
+      "sql": [
+        "SELECT round(avg(message_count), 2) AS average_messages_per_conversation\nFROM (\n  SELECT conversation_id, count(*) AS message_count\n  FROM MESSAGES\n  GROUP BY conversation_id\n)"
+      ],
+      "chars": [
+        45
+      ],
+      "input": 1335,
+      "output": 75,
+      "total": 1410,
+      "calls": [
+        {
+          "input": 626,
+          "cached": 0,
+          "output": 59,
+          "reasoning": 0
+        },
+        {
+          "input": 709,
+          "cached": 0,
+          "output": 16,
+          "reasoning": 0
+        }
+      ],
+      "tools": [
+        "run_sql"
+      ]
+    }
+  ]
+}

@@ -78,6 +78,7 @@ class Run:
     steps: list[Step] = field(default_factory=list)
     input_tokens: int = 0
     output_tokens: int = 0
+    usage: list[dict[str, int]] = field(default_factory=list)
 
 
 def answer(
@@ -110,6 +111,12 @@ def answer(
 
     def respond(**kwargs):
         response = client.responses.create(**request, **kwargs)
+        run.usage.append({
+            "input": response.usage.input_tokens,
+            "cached": response.usage.input_tokens_details.cached_tokens,
+            "output": response.usage.output_tokens,
+            "reasoning": response.usage.output_tokens_details.reasoning_tokens,
+        })
         run.input_tokens += response.usage.input_tokens
         run.output_tokens += response.usage.output_tokens
         return response

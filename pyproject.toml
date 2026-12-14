@@ -10,7 +10,7 @@ dependencies = ["duckdb>=2.0.1", "openai", "python-dotenv", "rich", "tiktoken", 
 
 [project.optional-dependencies]
 test = ["pytest"]
-eval = ["pydantic-evals"]
+eval = ["pydantic-evals", "pyyaml"]
 
 [project.scripts]
 cad = "cad.cli:app"
