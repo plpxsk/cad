@@ -3,12 +3,14 @@
 ## P1 — Simplify the agent and fix known errors
 
 - [ ] Consider making search entirely opt-in. Compare a SQL-only default with the current agent on counts and example-finding questions in both execution modes. Check answer quality, tool selection and input tokens before changing the default.
+- [ ] Run the same SQL questions in direct and code mode. Adapt the grader to check queries executed inside scripts, then compare accuracy, token usage, latency and SQL calls.
 - [ ] Fix `missing_system_share`. Count conversations with no system message separately from those with an empty prompt. Add a regression test covering all three prompt states. The expected share is 25.00%, not 67.76%.
 - [ ] Replay the [saved hard cases](evals/baselines/hard.json) locally. Accept correct final answers when SQL fetched extra candidates, returned counts vertically, or found no matching conversation. Test that wrong counts, omitted ties and invented citations still fail.
 - [ ] Clarify whether `answer_only_sql` counts standalone words or substrings such as SQLite. Align the question, count and example checks, then review all six failures against the [original results](docs/reports/improvements.md#live-verification).
 
-## P2 — Validate tags and search quality
+## P2 — Improve reporting and validate tags and search
 
+- [ ] Show `Run.sql_calls` alongside model steps in the CLI and eval summaries. Verify that a script running three queries reports one step and three SQL calls.
 - [ ] Hand-label the 100 sampled conversations using the [category definitions](cad/categories.py). Compare against Jev by category and confidence, including the 17 predictions below 0.70. Record ambiguous cases separately.
 - [ ] Add agent evals for tagged questions. Check that answers distinguish sample counts from dataset totals and explain how the opening task was classified.
 - [ ] Test the new ranking on fresh exact-term and paraphrase queries. Compare BM25, vector and hybrid search on the same pairs. Measure distinct relevant hits, first-match rank and latency.
