@@ -54,6 +54,12 @@ include conversation text.
 
 ## Usage
 
+Add `--tokens` to include token counts across all model responses in the final status line.
+
+```text
+1 tool call · 3.0s · 1,302 input + 25 output = 1,327 tokens
+```
+
 ```bash
 cad agent "Which conversations have the most human messages? Include ties."
 cad agent --code-mode "Find the three longest conversations and show the first question in each."

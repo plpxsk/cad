@@ -119,7 +119,11 @@ def show_step(name: str, arguments: str, result: str) -> None:
     console.print()
 
 
-def show_answer(text: str, tool_calls: int, seconds: float) -> None:
+def show_answer(text: str, tool_calls: int, seconds: float, tokens: tuple[int, int] | None = None) -> None:
     console.rule(style="dim")
     console.print(Markdown(text))
-    console.print(f"\n[dim]{plural(tool_calls, 'tool call')} · {seconds:.1f}s[/]")
+    status = f"{plural(tool_calls, 'tool call')} · {seconds:.1f}s"
+    if tokens is not None:
+        inputs, outputs = tokens
+        status += f" · {inputs:,} input + {outputs:,} output = {inputs + outputs:,} tokens"
+    console.print(f"\n[dim]{status}[/]")

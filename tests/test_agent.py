@@ -76,3 +76,18 @@ def test_hybrid_search_embeds_the_query(monkeypatch, tmp_path, code_mode):
     assert result.exit_code == 0, result.output
     assert "photosynthesis" in client.responses.create.call_args.kwargs["input"][0]["output"]
     assert client.embeddings.create.call_args.kwargs["input"] == ["sunlight"]
+
+
+@pytest.mark.parametrize("flags", [[], ["--tokens"], ["--code-mode", "--tokens"]])
+def test_token_footer(monkeypatch, flags):
+    monkeypatch.setattr(db, "connect", lambda: duckdb.connect())
+    run = agent.Run(answer="Done", input_tokens=1302, output_tokens=25)
+    monkeypatch.setattr(agent, "answer", Mock(return_value=run))
+    result = CliRunner().invoke(cli.app, ["agent", *flags, "question"])
+    assert result.exit_code == 0, result.output
+    footer = result.output.strip().splitlines()[-1]
+    assert footer.startswith("0 tool calls · ")
+    if "--tokens" in flags:
+        assert footer.endswith("s · 1,302 input + 25 output = 1,327 tokens")
+    else:
+        assert "tokens" not in footer
