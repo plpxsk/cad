@@ -17,11 +17,12 @@ INSTRUCTIONS = """You answer questions about the Hermes 3 dataset of AI chat con
 Tools:
 - run_sql for counts, lengths and other numbers, and to read conversations by id. Write DuckDB SQL with one
   clause per line, and round decimals in SQL. To read text, select left(text, 300), not whole messages, and
-  fetch several conversations in one query. If truncated is true, narrow the query before drawing conclusions.
+  fetch several conversations in one query.
 - search to find examples. {search_hint}
 - describe_schema only if the schema below seems out of date; it returns the same text.
 
-Use both run_sql and search when a question needs numbers and examples. You have at most {max_calls} tool calls.
+Use both run_sql and search when a question needs numbers and examples.
+{limits}
 When a category isn't a column, state how you defined it in your answer. Check the top candidates' text
 against that definition. Exclude false positives from the ranking even if they match a keyword.
 Include ties at the cutoff and describe any gaps in coverage.
@@ -76,6 +77,7 @@ class Step:
 class Run:
     answer: str = ""
     steps: list[Step] = field(default_factory=list)
+    sql_calls: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
     usage: list[dict[str, int]] = field(default_factory=list)
@@ -95,19 +97,21 @@ def answer(
     mode = "hybrid" if hybrid else "bm25"
     if hybrid:
         search_hint = "Use a short phrase. Search combines keywords with semantic matches from the embedded sample."
+    specs = TOOL_SPECS
+    limits = f"You have up to {MAX_TOOL_CALLS} tool calls. If truncated is true, narrow the SQL query."
+    if code_mode:
+        limits = f"You can run up to {MAX_TOOL_CALLS} scripts.\n{CODE_INSTRUCTIONS}"
+        specs = [
+            function("run_code", "Run Python and return its printed summary.", {"code": {"type": "string"}})
+        ]
     request = {
         "model": model,
         "reasoning": {"effort": effort},
         "instructions": INSTRUCTIONS.format(
-            max_calls=MAX_TOOL_CALLS, schema=tools.describe_schema(conn), search_hint=search_hint
+            limits=limits, schema=tools.describe_schema(conn), search_hint=search_hint
         ),
-        "tools": TOOL_SPECS,
+        "tools": specs,
     }
-    if code_mode:
-        request["instructions"] += CODE_INSTRUCTIONS.format(chars=tools.RESULT_CHARS, calls=MAX_TOOL_CALLS)
-        request["tools"] = [
-            function("run_code", "Run Python and return its printed summary.", {"code": {"type": "string"}})
-        ]
     run = Run()
 
     def respond(**kwargs):
@@ -134,9 +138,11 @@ def answer(
                 if hybrid and call.name == "search":
                     args["mode"] = mode
                 if code_mode and call.name == "run_code":
-                    code = args.get("code")
-                    result = run_code(conn, code, MAX_TOOL_CALLS, mode=mode) if code else "ERROR: missing code"
+                    result, sql_calls = run_code(conn, args.get("code"), mode=mode)
+                    run.sql_calls += sql_calls
                 else:
+                    if call.name == "run_sql":
+                        run.sql_calls += 1
                     result = tools.run_tool(conn, call.name, args)
                 run.steps.append(Step(call.name, call.arguments, result))
                 if on_step:

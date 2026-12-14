@@ -1,70 +1,54 @@
 # Code mode
 
-Code mode lets a model write a program that calls tools, rather than requesting each tool call separately. The program can loop, branch, filter results, and combine data before returning a compact result to the model. This can reduce model round trips and the amount of intermediate data carried in its context.
+Use `cad agent --code-mode "your question"` to let the model batch related
+queries in a Python script. A script can loop, filter and combine rows locally
+before printing a short summary. This can save model round trips and keep
+intermediate results out of the conversation.
 
-Cloudflare describes this as code that composes tools. Anthropic describes a similar approach in which tools become code APIs and intermediate data is processed in the execution environment. The pattern does not require MCP or a particular programming language.
+## Example
 
-## Implementation
-
-Run `cad agent "your question" --code-mode` to enable it. In `cad/agent.py`, this replaces the model's individual tool definitions with a single `run_code` tool and adds instructions for writing Python scripts.
-
-`cad/code_mode.py` executes each script in a fresh Pydantic Monty sandbox with three host-provided functions:
-
-- `run_sql(sql)` returns a list of row dictionaries from DuckDB.
-- `search(query)` returns a list of search hits using the default BM25 search.
-- `describe_schema()` returns schema text.
-
-SQL still executes in DuckDB through the existing data tools. Python coordinates calls and processes their results. Scripts can use loops and comprehensions to combine results, then print a summary with supporting counts and IDs. Only printed output returns to the model; script variables do not persist between calls.
-
-The sandbox gives generated Python access to these functions without exposing files, network access, or third-party imports. Host functions execute outside the sandbox and retain their own query timeout. Monty is configured with a 32 MiB memory limit, the tool timeout as its feed-duration limit, and a limit of 64 suspensions.
-
-## Architecture
-
-The integration follows this path: model → `run_code` → Monty sandbox → host data functions → DuckDB. Printed output travels back through the agent's existing tool-response loop, where the model can request another script or write its final answer.
-
-In `cad/agent.py`, enabling code mode changes the tool interface presented to the model:
+A script can calculate a total from per-role counts and print the share of
+messages in each role.
 
 ```python
-if code_mode:
-    request["instructions"] += CODE_INSTRUCTIONS.format(
-        chars=tools.RESULT_CHARS, calls=MAX_TOOL_CALLS
-    )
-    request["tools"] = [
-        function("run_code", "Run Python and return its printed summary.",
-                 {"code": {"type": "string"}})
-    ]
+rows = run_sql("SELECT role, count(*) AS n FROM MESSAGES GROUP BY role ORDER BY role")
+total = sum(row["n"] for row in rows)
+for row in rows:
+    print(row["role"], row["n"], round(100 * row["n"] / total, 2))
 ```
 
-The agent dispatches the generated script to `run_code(conn, code, MAX_TOOL_CALLS)` using its existing database connection. In `cad/code_mode.py`, explicit bindings connect sandbox calls to host functions:
+This uses one script and one SQL call. For a single aggregate, a direct SQL
+call is usually simpler. Scripts are useful when the next query depends on
+what the previous one returned.
 
-```python
-functions = {
-    "run_sql": lambda sql: call(tools.run_sql, sql=sql),
-    "search": lambda query: call(tools.search, query=query),
-    "describe_schema": lambda: call(tools.describe_schema),
-}
-with Monty() as pool, pool.checkout(limits=limits) as session:
-    session.feed_run(code, external_lookup=functions, print_callback=capture)
-```
+## Inside a script
 
-The shared `call` wrapper decrements the script's tool budget, applies the query timeout, and converts complete JSON data results into Python values. Schema calls return text directly. The `capture` callback collects printed output for the tool response.
+[The agent](../cad/agent.py) exposes only `run_code` to the model. The
+[Monty sandbox](../cad/code_mode.py) gives the script three host functions.
 
-For example, a model-generated script can query data and summarize it within one execution:
+- `run_sql(sql)` uses the same [DuckDB query](../cad/tools.py) as direct mode.
+  It returns row dictionaries. Values such as dates and decimals keep their
+  Python types. A result over 50 rows raises `ValueError`. Aggregate or narrow
+  the query before retrying.
+- `search(query)` returns up to eight ranked hits. The default is local BM25.
+  With `--hybrid`, each search also requests a query embedding from OpenAI.
+- `describe_schema()` returns the table definitions and usage notes as text.
 
-```python
-rows = run_sql("SELECT role, count(*) AS total FROM MESSAGES GROUP BY role")
-print({row["role"]: row["total"] for row in rows})
-```
+Each script starts fresh. Monty limits memory to 32 MiB, feed duration to
+30 seconds and suspensions to 64. Scripts have no direct access to files,
+network or third-party packages. The host applies a separate 30-second
+timeout to each DuckDB query.
 
-The resulting text is recorded as an agent step and returned as the `function_call_output` for `run_code`. The surrounding Responses API loop remains responsible for continuing the conversation and producing the final answer.
+## What reaches the model
 
-## Results and limits
+The model receives up to 4,000 characters per script. Errors appear first,
+followed by output printed before the failure. Clipped output ends with
+`[truncated]`. A successful script that prints nothing gets a reminder to
+use `print()`.
 
-Code mode requests complete tool results so scripts do not silently calculate over truncated data. SQL results exceeding 50 rows and searches exceeding 8 hits raise errors; the model is instructed to aggregate in SQL or narrow the search. These intermediate results are not subject to the normal tool-output character limit.
-
-Printed output is limited to 4,000 characters and receives a truncation marker when clipped. Empty output prompts the model to use `print()`. Missing code and execution errors return error text so the model can correct its next attempt.
-
-Each script has a data-tool call budget equal to the agent's configured tool-call limit. The outer agent limit counts script calls, while the inner budget counts SQL, search, and schema calls within each script. `cad/display.py` displays code execution steps, and `tests/test_code_mode.py` covers sandbox execution, output handling, and complete-result limits.
+The agent allows six scripts per question. Each script can make six calls
+across all three functions. [Run accounting](architecture.md#reading-a-run)
+tracks the number of SQL calls separately from the number of scripts.
 
 ## References
 

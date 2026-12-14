@@ -104,7 +104,7 @@ def test_hybrid_combines_ranks_and_keeps_single_source_matches(conn):
 
 
 def test_sql_exact_limit_is_complete(conn):
-    rows = json.loads(tools.run_sql(conn, f"SELECT idx FROM MESSAGES LIMIT {tools.MAX_ROWS}"))
+    rows = tools.run_sql(conn, f"SELECT idx FROM MESSAGES LIMIT {tools.MAX_ROWS}")
     assert len(rows) == tools.MAX_ROWS
 
 
@@ -117,7 +117,7 @@ def test_oversized_single_row_is_an_actionable_error(conn):
 def test_partial_result_is_visible_in_cli(conn, capsys):
     from cad import display
 
-    display.show_result(tools.run_sql(conn, "SELECT idx FROM MESSAGES"))
+    display.show_result(tools.run_tool(conn, "run_sql", {"sql": "SELECT idx FROM MESSAGES"}))
     assert "Partial SQL result" in capsys.readouterr().out
 
 

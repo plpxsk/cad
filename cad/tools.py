@@ -55,13 +55,16 @@ ORDER BY table_name
 """
 
 
-def rows_as_json(cursor: duckdb.DuckDBPyConnection, *, limit: int | None = None) -> str:
-    columns = [d[0] for d in cursor.description]
-    rows = [dict(zip(columns, row)) for row in cursor.fetchall()]
-    if limit is not None:
-        if len(rows) > limit:
-            raise ValueError(f"Result exceeds {limit} rows. Narrow the search or aggregate in SQL.")
-        return json.dumps(rows, default=str)
+def run_sql(conn: duckdb.DuckDBPyConnection, sql: str) -> list[dict]:
+    sql = sql.strip().rstrip(";")
+    # One extra row lets both callers detect overflow without counting the whole result.
+    with query_timeout(conn):
+        cursor = conn.execute(f"SELECT * FROM (\n{sql}\n) LIMIT {MAX_ROWS + 1}")
+        columns = [d[0] for d in cursor.description]
+        return [dict(zip(columns, row)) for row in cursor.fetchall()]
+
+
+def rows_as_json(rows: list[dict]) -> str:
     text = json.dumps(rows, default=str, ensure_ascii=False)
     if len(rows) <= MAX_ROWS and len(text) <= RESULT_CHARS:
         return text
@@ -85,12 +88,6 @@ def sql_rows(result: str, *, allow_partial: bool = False) -> list[dict]:
     raise ValueError("Expected a complete SQL result")
 
 
-def run_sql(conn: duckdb.DuckDBPyConnection, sql: str, *, complete: bool = False) -> str:
-    sql = sql.strip().rstrip(";")
-    with query_timeout(conn):
-        return rows_as_json(conn.execute(f"SELECT * FROM (\n{sql}\n) LIMIT {MAX_ROWS + 1}"), limit=MAX_ROWS if complete else None)
-
-
 def search(conn: duckdb.DuckDBPyConnection, query: str, mode="bm25", vector=None) -> str:
     params = {"hits": SEARCH_HITS}
     if mode != "vector":
@@ -110,9 +107,6 @@ def describe_schema(conn: duckdb.DuckDBPyConnection) -> str:
     return "\n".join(f"- {table}({columns})\n  {TABLES[table]}" for table, columns in rows)
 
 
-TOOLS = {"run_sql": run_sql, "search": search, "describe_schema": describe_schema}
-
-
 @contextmanager
 def query_timeout(conn: duckdb.DuckDBPyConnection):
     timer = threading.Timer(TIMEOUT_SECONDS, conn.interrupt)
@@ -123,11 +117,16 @@ def query_timeout(conn: duckdb.DuckDBPyConnection):
         timer.cancel()
 
 
+TOOLS = {"run_sql": run_sql, "search": search, "describe_schema": describe_schema}
+
+
 def run_tool(conn: duckdb.DuckDBPyConnection, name: str, args: dict) -> str:
     if name not in TOOLS:
         return f"ERROR: unknown tool {name!r}"
     try:
         result = TOOLS[name](conn, **args)
+        if name == "run_sql":
+            return rows_as_json(result)
     # The error goes back to the model as the tool result, so it can fix its query and retry.
     except Exception as exc:
         result = f"ERROR: {type(exc).__name__}: {exc}"

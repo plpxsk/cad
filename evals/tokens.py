@@ -26,6 +26,7 @@ def measure(conn, question, on_step=None):
         "output": run.output_tokens,
         "total": run.input_tokens + run.output_tokens,
         "calls": run.usage,
+        "sql_calls": run.sql_calls,
         "tools": [step.name for step in run.steps],
     }, run.steps
 

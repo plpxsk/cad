@@ -26,6 +26,7 @@ def test_usage_across_sql_call(monkeypatch):
 
     metrics, steps = measure(None, "Run SELECT 1")
     assert len(steps) == 1
+    assert metrics["sql_calls"] == 1
     assert metrics["total"] == 270
     assert metrics["calls"] == [
         {"input": tokens, "cached": 20, "output": 10, "reasoning": 4}

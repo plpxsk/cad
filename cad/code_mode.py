@@ -5,29 +5,43 @@ from pydantic_monty import Monty
 
 from cad import tools
 
+MAX_CALLS_PER_SCRIPT = 6
+
 INSTRUCTIONS = f"""
-Use run_code to batch related queries in one sandboxed Python script. Each script starts fresh.
-Call run_sql(sql) and search(query) directly. Both return lists of row dictionaries and raise
-ValueError on tool errors or more than {tools.MAX_ROWS} SQL rows. Search returns up to {tools.SEARCH_HITS} top hits.
-Aggregate in SQL or narrow your search if needed. describe_schema() returns text. Use loops and comprehensions to
-combine results. Print only a compact summary with supporting counts and IDs. Only printed
-text is returned (up to {{chars}} characters). No files, network or third-party imports.
-You can make up to {{calls}} data tool calls per script. The overall call limit counts scripts.
+Use run_code to batch related queries in a fresh Python sandbox. Each script can make up to
+{MAX_CALLS_PER_SCRIPT} calls across these functions:
+- run_sql(sql) returns row dictionaries. SQL errors and results over {tools.MAX_ROWS} rows raise ValueError.
+- search(query) returns up to {tools.SEARCH_HITS} ranked hits as dictionaries.
+- describe_schema() returns text.
+Print a compact summary with supporting counts and IDs. You receive up to {tools.RESULT_CHARS} characters
+of printed output and errors. No files, network or third-party imports.
 """
 
 
-def run_code(conn: duckdb.DuckDBPyConnection, code: str, max_calls: int, *, mode: str = "bm25") -> str:
+def run_code(
+    conn: duckdb.DuckDBPyConnection, code: str | None, max_calls: int = MAX_CALLS_PER_SCRIPT, *, mode: str = "bm25"
+) -> tuple[str, int]:
+    if not code:
+        return "ERROR: missing code", 0
     remaining = max_calls
+    sql_calls = 0
     output = ""
 
-    def call(tool, **arguments):
+    def run_sql(sql):
+        nonlocal sql_calls
+        sql_calls += 1
+        rows = tools.run_sql(conn, sql)
+        if len(rows) > tools.MAX_ROWS:
+            raise ValueError(f"Result exceeds {tools.MAX_ROWS} rows. Aggregate in SQL.")
+        return rows
+
+    def call(tool, *args):
         nonlocal remaining
         if remaining <= 0:
             raise ValueError("Tool call limit reached")
         remaining -= 1
         try:
-            result = tool(conn, **arguments)
-            return result if tool is tools.describe_schema else json.loads(result)
+            return tool(*args)
         except duckdb.Error as exc:
             raise ValueError(str(exc)) from exc
 
@@ -36,9 +50,9 @@ def run_code(conn: duckdb.DuckDBPyConnection, code: str, max_calls: int, *, mode
         output += text[:tools.RESULT_CHARS + 1 - len(output)]
 
     functions = {
-        "run_sql": lambda sql: call(tools.run_sql, sql=sql, complete=True),
-        "search": lambda query: call(tools.search, query=query, mode=mode),
-        "describe_schema": lambda: call(tools.describe_schema),
+        "run_sql": lambda sql: call(run_sql, sql),
+        "search": lambda query: json.loads(call(tools.search, conn, query, mode)),
+        "describe_schema": lambda: call(tools.describe_schema, conn),
     }
     limits = {
         "max_memory": 32 * 1024 * 1024,
@@ -52,5 +66,6 @@ def run_code(conn: duckdb.DuckDBPyConnection, code: str, max_calls: int, *, mode
         error = f"ERROR: {exc}"
         output = f"{error}\n{output}" if output else error
     if len(output) > tools.RESULT_CHARS:
-        return output[:tools.RESULT_CHARS - 12] + "\n[truncated]"
-    return output.strip() or "No output. Use print() to return a summary."
+        output = output[:tools.RESULT_CHARS - 12] + "\n[truncated]"
+    summary = output.strip() or "No output. Use print() to return a summary."
+    return summary, sql_calls
