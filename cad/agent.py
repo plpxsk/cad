@@ -6,6 +6,7 @@ import duckdb
 from openai import OpenAI
 
 from cad import tools
+from cad.code_mode import INSTRUCTIONS as CODE_INSTRUCTIONS, run_code
 
 MODEL = "gpt-6-luna"
 EFFORT = "low"
@@ -86,6 +87,7 @@ def answer(
     model: str = MODEL,
     effort: str = EFFORT,
     hybrid: bool = False,
+    code_mode: bool = False,
 ) -> Run:
     client = OpenAI()
     search_hint = "For BM25 keyword search, pass 2-5 distinctive words."
@@ -99,6 +101,11 @@ def answer(
         ),
         "tools": TOOL_SPECS,
     }
+    if code_mode:
+        request["instructions"] += CODE_INSTRUCTIONS.format(chars=tools.RESULT_CHARS, calls=MAX_TOOL_CALLS)
+        request["tools"] = [
+            function("run_code", "Run Python and return its printed summary.", {"code": {"type": "string"}})
+        ]
     run = Run()
 
     def respond(**kwargs):
@@ -118,7 +125,11 @@ def answer(
                 args = json.loads(call.arguments)
                 if hybrid and call.name == "search":
                     args["mode"] = "hybrid"
-                result = tools.run_tool(conn, call.name, args)
+                if code_mode and call.name == "run_code":
+                    code = args.get("code")
+                    result = run_code(conn, code, MAX_TOOL_CALLS) if code else "ERROR: missing code"
+                else:
+                    result = tools.run_tool(conn, call.name, args)
                 run.steps.append(Step(call.name, call.arguments, result))
                 if on_step:
                     on_step(call.name, call.arguments, result)

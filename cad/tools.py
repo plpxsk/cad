@@ -1,5 +1,6 @@
 import json
 import threading
+from contextlib import contextmanager
 
 import duckdb
 from openai import OpenAI
@@ -54,9 +55,13 @@ ORDER BY table_name
 """
 
 
-def rows_as_json(cursor: duckdb.DuckDBPyConnection) -> str:
+def rows_as_json(cursor: duckdb.DuckDBPyConnection, *, limit: int | None = None) -> str:
     columns = [d[0] for d in cursor.description]
     rows = [dict(zip(columns, row)) for row in cursor.fetchall()]
+    if limit is not None:
+        if len(rows) > limit:
+            raise ValueError(f"Result exceeds {limit} rows. Narrow the search or aggregate in SQL.")
+        return json.dumps(rows, default=str)
     text = json.dumps(rows, default=str, ensure_ascii=False)
     if len(rows) <= MAX_ROWS and len(text) <= RESULT_CHARS:
         return text
@@ -71,13 +76,13 @@ def rows_as_json(cursor: duckdb.DuckDBPyConnection) -> str:
     return "ERROR: First row too large. Select fewer columns or shorten text with left()."
 
 
-def run_sql(conn: duckdb.DuckDBPyConnection, sql: str) -> str:
+def run_sql(conn: duckdb.DuckDBPyConnection, sql: str, *, complete: bool = False) -> str:
     sql = sql.strip().rstrip(";")
-    return rows_as_json(conn.execute(f"SELECT * FROM (\n{sql}\n) LIMIT {MAX_ROWS + 1}"))
+    return rows_as_json(conn.execute(f"SELECT * FROM (\n{sql}\n) LIMIT {MAX_ROWS + 1}"), limit=MAX_ROWS if complete else None)
 
 
-def search(conn: duckdb.DuckDBPyConnection, query: str, mode="bm25", vector=None) -> str:
-    params = {"hits": SEARCH_HITS}
+def search(conn: duckdb.DuckDBPyConnection, query: str, mode="bm25", vector=None, *, complete: bool = False) -> str:
+    params = {"hits": SEARCH_HITS + 1 if complete else SEARCH_HITS}
     if mode != "vector":
         params["query"] = query
     if mode != "bm25":
@@ -85,6 +90,8 @@ def search(conn: duckdb.DuckDBPyConnection, query: str, mode="bm25", vector=None
             vector = embeddings.embed(OpenAI(timeout=TIMEOUT_SECONDS, max_retries=0), [query])[0]
         params["vector"] = vector
     rows = conn.execute(search_sql(mode), params).fetchall()
+    if complete and len(rows) > SEARCH_HITS:
+        raise ValueError(f"Result exceeds {SEARCH_HITS} rows. Narrow the search.")
     return json.dumps([search_hit(row, query) for row in rows], ensure_ascii=False)
 
 
@@ -96,18 +103,25 @@ def describe_schema(conn: duckdb.DuckDBPyConnection) -> str:
 TOOLS = {"run_sql": run_sql, "search": search, "describe_schema": describe_schema}
 
 
-def run_tool(conn: duckdb.DuckDBPyConnection, name: str, args: dict) -> str:
-    if name not in TOOLS:
-        return f"ERROR: unknown tool {name!r}"
+@contextmanager
+def query_timeout(conn: duckdb.DuckDBPyConnection):
     timer = threading.Timer(TIMEOUT_SECONDS, conn.interrupt)
     timer.start()
     try:
-        result = TOOLS[name](conn, **args)
+        yield
+    finally:
+        timer.cancel()
+
+
+def run_tool(conn: duckdb.DuckDBPyConnection, name: str, args: dict) -> str:
+    if name not in TOOLS:
+        return f"ERROR: unknown tool {name!r}"
+    try:
+        with query_timeout(conn):
+            result = TOOLS[name](conn, **args)
     # The error goes back to the model as the tool result, so it can fix its query and retry.
     except Exception as exc:
         result = f"ERROR: {type(exc).__name__}: {exc}"
-    finally:
-        timer.cancel()
     if (name == "describe_schema" or result.startswith("ERROR:")) and len(result) > RESULT_CHARS:
         return result[:RESULT_CHARS - 1] + "…"
     return result

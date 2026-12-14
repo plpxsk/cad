@@ -102,7 +102,12 @@ def show_result(result: str, columns: list[str] | None = None) -> None:
 
 def show_step(name: str, arguments: str, result: str) -> None:
     args = json.loads(arguments)
-    if name == "run_sql":
+    if name == "run_code":
+        console.print("[bold green]●[/] [bold]run_code[/]")
+        if args.get("code"):
+            print_indented(Syntax(args["code"], "python", background_color="default", word_wrap=True))
+        print_indented(Text(result))
+    elif name == "run_sql":
         console.print("[bold cyan]●[/] [bold]run_sql[/]")
         print_indented(Syntax(args["sql"], "sql", background_color="default", word_wrap=True))
         show_result(result)

@@ -83,6 +83,14 @@ cad agent "Show me examples of reversing a linked list"
 cad agent "How long are answers about recursion on average? Show one."
 ```
 
+Add `--code-mode` to batch queries in a sandboxed Python subprocess, for example
+`cad agent --code-mode "Compare answer lengths for recursion and sorting and show examples."`
+In Python, pass `code_mode=True` to `agent.answer`. Each script can call the existing tools
+up to six times. Only its printed summary (up to 4,000 characters) or an error goes back
+to the model. Scripts receive complete rows even when they exceed 4,000 characters.
+Queries returning more than 50 SQL rows or 8 search hits raise an error so the script
+can retry with a narrower query. The six-call limit per question then counts scripts.
+
 It prints each tool call and a preview of its result, then the answer.
 
 - Model: OpenAI `gpt-6-luna` with low reasoning effort, through the Responses API, set in `cad/agent.py`.
