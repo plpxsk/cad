@@ -100,3 +100,23 @@ The last configuration returned 14 more distinct relevant questions than baselin
 I reviewed 45 opening requests in hash order and the endings of 10 long requests. The sample included algebra word problems, debugging requests, sentence editing, passage questions, sentiment classification and character chat. The earlier seven-way prototype grouped several distinct language tasks into “other.” The [new taxonomy](../../cad/categories.py) separates translation, editing, summarization, reading, extraction and classification. It assigns one primary task, so a request to translate a math problem should count as translation.
 
 The final line of a long prompt often specifies the task. For example, a build log ended with a request to fix the error and a long review ended with a sentiment question. The Jev input keeps both ends of long questions. A local check confirmed that the default sample contains 100 unique conversations. The previous prototype’s accuracy applies only to its own categories.
+
+## Live verification
+
+The first 40-case hard run passed **34/40 cases (85%)** on all applicable automated checks. It ran before the sample tags were installed. The roleplay answer included Bastion and all three ties. This run used the quick checks without the LLM judge.
+
+| Failed case | Review |
+|---|---|
+| Missing conversation | The agent correctly reported that the supplied id did not exist. The grader expected a zero-count row and rejected the repeated id. |
+| Top message ties and top human turns | Both answers selected the correct results from ten candidates. The grader expected the SQL itself to return only the winners. |
+| Prompt breakdown | All three counts were correct. SQL returned three rows and the reference used three columns. |
+| SQL in answer only | Whole-word matching found 4,077 pairs. The reference counted substrings and found 3,919. The question should specify the convention. |
+| Missing system share | The agent counted empty prompts as missing and reported 67.76%. Only 25.00% lack a system message entirely. |
+
+The saved baseline retains the original scores. The four grading mismatches suggest testing the final answer separately from the shape of the SQL result.
+
+### Jev sample
+
+The first build made 100 calls to Jev 1.14.0 and stored 100 distinct conversation labels. Math (32), programming (14), classification (13) and knowledge (10) were the largest groups. The sample also contained creative (8), reasoning (6), reading (5), planning (3), editing (3), translation (3), extraction (2) and roleplay (1).
+
+Mean reported confidence was 0.878, with 17 labels below 0.70. I reviewed the eight lowest-confidence examples. Finding a misspelling could fit editing or extraction, and the engine comparison request combined a factual table with creative writing. These labels describe the opening task only. Confidence does not measure verified accuracy, and these counts cover just the sample.
