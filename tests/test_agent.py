@@ -1,7 +1,9 @@
+import json
 from types import SimpleNamespace
 from unittest.mock import Mock
 
 import duckdb
+import pytest
 from typer.testing import CliRunner
 
 from cad import agent, cli, db, embeddings
@@ -36,7 +38,8 @@ def test_parallel_calls_share_one_budget(monkeypatch):
     assert run.answer == "done"
 
 
-def test_hybrid_search_embeds_the_query(monkeypatch, tmp_path):
+@pytest.mark.parametrize("code_mode", [False, True])
+def test_hybrid_search_embeds_the_query(monkeypatch, tmp_path, code_mode):
     client = Mock()
     monkeypatch.setattr(agent, "OpenAI", lambda: client)
     monkeypatch.setattr(agent.tools, "OpenAI", lambda **kwargs: client)
@@ -64,7 +67,12 @@ def test_hybrid_search_embeds_the_query(monkeypatch, tmp_path):
             f"CREATE TABLE QA_VECTORS AS SELECT 'id' AS pair_id, ?::FLOAT[{embeddings.DIMENSIONS}] AS embedding",
             [vector],
         )
-    result = CliRunner().invoke(cli.app, ["agent", "--hybrid", "plants"])
+    args = ["agent", "--hybrid"]
+    if code_mode:
+        args.append("--code-mode")
+        call.name = "run_code"
+        call.arguments = json.dumps({"code": 'print(search("sunlight"))'})
+    result = CliRunner().invoke(cli.app, [*args, "plants"])
     assert result.exit_code == 0, result.output
     assert "photosynthesis" in client.responses.create.call_args.kwargs["input"][0]["output"]
     assert client.embeddings.create.call_args.kwargs["input"] == ["sunlight"]

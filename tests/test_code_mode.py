@@ -53,7 +53,7 @@ def test_sql_preserves_wide_rows_and_rejects_overflow():
         assert f"exceeds {tools.MAX_ROWS} rows" in run_code(conn, f'run_sql("{sql}")', 1)
 
 
-def test_search_preserves_all_hits_and_rejects_overflow(monkeypatch):
+def test_search_returns_top_hits(monkeypatch):
     monkeypatch.setattr(tools, "search_sql", lambda mode: "SELECT repeat($query, 300) AS question FROM hits LIMIT $hits")
     monkeypatch.setattr(tools, "search_hit", lambda row, query: {"question": row[0]})
     with duckdb.connect() as conn:
@@ -61,4 +61,13 @@ def test_search_preserves_all_hits_and_rejects_overflow(monkeypatch):
         code = 'print(len(search("keyword")))'
         assert run_code(conn, code, 1) == str(tools.SEARCH_HITS)
         conn.execute("INSERT INTO hits VALUES (99)")
-        assert f"exceeds {tools.SEARCH_HITS} rows" in run_code(conn, code, 1)
+        assert run_code(conn, code, 1) == str(tools.SEARCH_HITS)
+
+
+def test_error_preserves_output(monkeypatch):
+    monkeypatch.setattr(tools, "search", Mock(side_effect=RuntimeError("offline")))
+    with duckdb.connect() as conn:
+        result = run_code(conn, 'print("progress")\nsearch("keyword")', 1)
+    assert result.startswith("ERROR:")
+    assert "offline" in result
+    assert "progress" in result

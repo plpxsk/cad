@@ -76,27 +76,37 @@ def rows_as_json(cursor: duckdb.DuckDBPyConnection, *, limit: int | None = None)
     return "ERROR: First row too large. Select fewer columns or shorten text with left()."
 
 
+def sql_rows(result: str, *, allow_partial: bool = False) -> list[dict]:
+    rows = json.loads(result)
+    if isinstance(rows, list):
+        return rows
+    if allow_partial and rows.get("truncated"):
+        return rows["rows"]
+    raise ValueError("Expected a complete SQL result")
+
+
 def run_sql(conn: duckdb.DuckDBPyConnection, sql: str, *, complete: bool = False) -> str:
     sql = sql.strip().rstrip(";")
-    return rows_as_json(conn.execute(f"SELECT * FROM (\n{sql}\n) LIMIT {MAX_ROWS + 1}"), limit=MAX_ROWS if complete else None)
+    with query_timeout(conn):
+        return rows_as_json(conn.execute(f"SELECT * FROM (\n{sql}\n) LIMIT {MAX_ROWS + 1}"), limit=MAX_ROWS if complete else None)
 
 
-def search(conn: duckdb.DuckDBPyConnection, query: str, mode="bm25", vector=None, *, complete: bool = False) -> str:
-    params = {"hits": SEARCH_HITS + 1 if complete else SEARCH_HITS}
+def search(conn: duckdb.DuckDBPyConnection, query: str, mode="bm25", vector=None) -> str:
+    params = {"hits": SEARCH_HITS}
     if mode != "vector":
         params["query"] = query
     if mode != "bm25":
         if vector is None:
             vector = embeddings.embed(OpenAI(timeout=TIMEOUT_SECONDS, max_retries=0), [query])[0]
         params["vector"] = vector
-    rows = conn.execute(search_sql(mode), params).fetchall()
-    if complete and len(rows) > SEARCH_HITS:
-        raise ValueError(f"Result exceeds {SEARCH_HITS} rows. Narrow the search.")
+    with query_timeout(conn):
+        rows = conn.execute(search_sql(mode), params).fetchall()
     return json.dumps([search_hit(row, query) for row in rows], ensure_ascii=False)
 
 
 def describe_schema(conn: duckdb.DuckDBPyConnection) -> str:
-    rows = conn.execute(SCHEMA_SQL, {"tables": list(TABLES)}).fetchall()
+    with query_timeout(conn):
+        rows = conn.execute(SCHEMA_SQL, {"tables": list(TABLES)}).fetchall()
     return "\n".join(f"- {table}({columns})\n  {TABLES[table]}" for table, columns in rows)
 
 
@@ -117,8 +127,7 @@ def run_tool(conn: duckdb.DuckDBPyConnection, name: str, args: dict) -> str:
     if name not in TOOLS:
         return f"ERROR: unknown tool {name!r}"
     try:
-        with query_timeout(conn):
-            result = TOOLS[name](conn, **args)
+        result = TOOLS[name](conn, **args)
     # The error goes back to the model as the tool result, so it can fix its query and retry.
     except Exception as exc:
         result = f"ERROR: {type(exc).__name__}: {exc}"

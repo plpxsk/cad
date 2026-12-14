@@ -92,6 +92,7 @@ def answer(
 ) -> Run:
     client = OpenAI()
     search_hint = "For BM25 keyword search, pass 2-5 distinctive words."
+    mode = "hybrid" if hybrid else "bm25"
     if hybrid:
         search_hint = "Use a short phrase. Search combines keywords with semantic matches from the embedded sample."
     request = {
@@ -131,10 +132,10 @@ def answer(
             else:
                 args = json.loads(call.arguments)
                 if hybrid and call.name == "search":
-                    args["mode"] = "hybrid"
+                    args["mode"] = mode
                 if code_mode and call.name == "run_code":
                     code = args.get("code")
-                    result = run_code(conn, code, MAX_TOOL_CALLS) if code else "ERROR: missing code"
+                    result = run_code(conn, code, MAX_TOOL_CALLS, mode=mode) if code else "ERROR: missing code"
                 else:
                     result = tools.run_tool(conn, call.name, args)
                 run.steps.append(Step(call.name, call.arguments, result))

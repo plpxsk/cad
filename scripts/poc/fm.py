@@ -86,7 +86,7 @@ def rows(conn, sql: str) -> list[list]:
     result = tools.run_tool(conn, "run_sql", {"sql": sql})
     if result.startswith("ERROR"):
         raise ValueError(result)
-    return sorted((list(row.values()) for row in json.loads(result)), key=str)
+    return sorted((list(row.values()) for row in tools.sql_rows(result)), key=str)
 
 
 def same(a: list[list], b: list[list]) -> bool:

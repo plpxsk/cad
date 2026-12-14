@@ -31,3 +31,13 @@ def test_reject_text_before_followup():
     rows[0]["n"] = "sample text"
     with pytest.raises(ValueError):
         aggregates_only("run_sql", "{}", json.dumps(rows))
+
+
+def test_half_percentages_round_up():
+    with duckdb.connect() as conn:
+        conn.execute("""
+            CREATE TABLE messages AS
+            SELECT i AS conversation_id FROM range(800) t(i)
+            UNION ALL SELECT i FROM range(1, 800) t(i)
+        """)
+        assert reference(conn)[0][2:] == ["0.13%", "0.13%"]

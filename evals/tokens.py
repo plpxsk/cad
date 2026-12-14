@@ -38,18 +38,18 @@ def benchmark(conn, repeats=3):
             if len(steps) != 1 or steps[0].name != "run_sql":
                 raise ValueError((name, metrics))
             executed = json.loads(steps[0].arguments)["sql"]
-            if executed.lower().rstrip(";").split() != sql.lower().split():
+            if executed.lower().strip().rstrip(";").split() != sql.lower().split():
                 raise ValueError(executed)
             result = steps[0].result
             yield dict(case=name, trial=trial, sql=executed, rows=rows,
-                       delivered=len(json.loads(result)), chars=len(result), **metrics)
+                       delivered=len(tools.sql_rows(result, allow_partial=True)), chars=len(result), **metrics)
 
 
 def verify_aggregate(expected):
     def check(name, arguments, result):
         if name != "run_sql" or result.startswith("ERROR:"):
             raise ValueError("Expected a successful SQL aggregate")
-        rows = json.loads(result)
+        rows = tools.sql_rows(result)
         if len(rows) != 1 or list(rows[0].values()) != [expected]:
             raise ValueError(f"Expected only the reference aggregate for {arguments}")
 

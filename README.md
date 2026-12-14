@@ -86,10 +86,11 @@ cad agent "How long are answers about recursion on average? Show one."
 Add `--code-mode` to batch queries in a sandboxed Python subprocess, for example
 `cad agent --code-mode "Compare answer lengths for recursion and sorting and show examples."`
 In Python, pass `code_mode=True` to `agent.answer`. Each script can call the existing tools
-up to six times. Only its printed summary (up to 4,000 characters) or an error goes back
-to the model. Scripts receive complete rows even when they exceed 4,000 characters.
-Queries returning more than 50 SQL rows or 8 search hits raise an error so the script
-can retry with a narrower query. The six-call limit per question then counts scripts.
+up to six times, and each question allows six scripts. The model receives up to 4,000
+characters of printed output, including any error. SQL returns complete rows even when
+they exceed 4,000 characters and raises an error above 50 rows. Search returns the top
+eight hits. Combine `--code-mode` with `--hybrid` (or set both Python flags to `True`)
+to use hybrid ranking inside scripts. Each search still makes an embedding request.
 
 It prints each tool call and a preview of its result, then the answer.
 

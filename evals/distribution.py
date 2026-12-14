@@ -1,7 +1,7 @@
 import json
 import re
 from datetime import datetime, timezone
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from itertools import accumulate
 
 import duckdb
@@ -28,10 +28,15 @@ GROUP BY 1
 def reference(conn):
     counts = dict(conn.execute(REFERENCE).fetchall())
     total = sum(counts.values())
+
+    def percentage(count):
+        value = Decimal(100 * count) / total
+        return f"{value.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)}%"
+
     values = [counts.get(i, 0) for i in range(1, 22)]
     return [
         [str(i) if i < 21 else "21+", str(n),
-         f"{Decimal(100 * n) / total:.2f}%", f"{Decimal(100 * running) / total:.2f}%"]
+         percentage(n), percentage(running)]
         for i, (n, running) in enumerate(zip(values, accumulate(values)), 1)
     ]
 
@@ -39,7 +44,7 @@ def reference(conn):
 def aggregates_only(name, arguments, result):
     if name != "run_sql" or result.startswith("ERROR:"):
         raise ValueError("Expected a successful SQL query")
-    rows = json.loads(result)
+    rows = tools.sql_rows(result)
     if len(rows) != 21 or any(
         len(row) != 4 or any(not re.fullmatch(r"\d+(?:\.\d+)?[%+]?", str(v)) for v in row.values())
         for row in rows

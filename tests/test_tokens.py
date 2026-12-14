@@ -42,3 +42,16 @@ def test_only_reference_aggregate_reaches_followup():
         check("run_sql", "{}", '[{"count":43}]')
     with pytest.raises(ValueError):
         check("search", "{}", '[{"count":42}]')
+
+
+def test_partial_result_counts_only_delivered_rows(monkeypatch):
+    from evals import tokens
+
+    result = '{"truncated":true,"rows":[{"n":42}]}'
+    step = agent.Step("run_sql", '{"sql":"SELECT 42;  "}', result)
+    monkeypatch.setattr(tokens, "QUERIES", {"wide": "SELECT 42"})
+    monkeypatch.setattr(tokens, "measure", lambda *args: ({}, [step]))
+    with tokens.duckdb.connect() as conn:
+        assert next(tokens.benchmark(conn))["delivered"] == 1
+    with pytest.raises(ValueError):
+        verify_aggregate(42)("run_sql", "{}", result)
